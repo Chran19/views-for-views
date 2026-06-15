@@ -1,0 +1,55 @@
+import Link from "next/link";
+import { tools, categories, getToolsByCategory } from "@/lib/tools";
+
+export default function Footer() {
+  return (
+    <footer className="mt-auto border-t border-border bg-surface">
+      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
+        {/* Tool Links Grid */}
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+          {categories.map((cat) => (
+            <div key={cat}>
+              <h3 className="mb-3 text-sm font-semibold text-foreground">
+                {cat}
+              </h3>
+              <ul className="space-y-2">
+                {getToolsByCategory(cat).map((tool) => (
+                  <li key={tool.slug}>
+                    <Link
+                      href={`/${tool.slug}`}
+                      className="text-sm text-muted-foreground no-underline hover:text-primary"
+                    >
+                      {tool.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-sm text-primary-foreground">
+              ⚡
+            </span>
+            <span className="font-semibold text-foreground">ToolPilot</span>
+            <span>© {new Date().getFullYear()}</span>
+          </div>
+          <div className="flex gap-6 text-sm text-muted-foreground">
+            <Link href="/" className="no-underline hover:text-primary">
+              Privacy Policy
+            </Link>
+            <Link href="/" className="no-underline hover:text-primary">
+              About
+            </Link>
+            <Link href="/" className="no-underline hover:text-primary">
+              Contact
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
