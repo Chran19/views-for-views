@@ -8,11 +8,24 @@ export default function UuidGeneratorPage() {
   const [count, setCount] = useState(1);
   const [copied, setCopied] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
+  const [uppercase, setUppercase] = useState(false);
+  const [braces, setBraces] = useState(false);
+  const [hyphens, setHyphens] = useState(true);
+
+  const formatUuid = (uuid: string) => {
+    let result = uuid;
+    if (!hyphens) result = result.replace(/-/g, "");
+    if (uppercase) result = result.toUpperCase();
+    if (braces) result = `{${result}}`;
+    return result;
+  };
 
   const generate = () => {
     const newUuids = Array.from({ length: count }, () => crypto.randomUUID());
     setUuids(newUuids);
   };
+
+  const displayUuids = uuids.map(formatUuid);
 
   const copyOne = async (uuid: string, index: number) => {
     await navigator.clipboard.writeText(uuid);
@@ -21,7 +34,7 @@ export default function UuidGeneratorPage() {
   };
 
   const copyAll = async () => {
-    await navigator.clipboard.writeText(uuids.join("\n"));
+    await navigator.clipboard.writeText(displayUuids.join("\n"));
     setCopiedAll(true);
     setTimeout(() => setCopiedAll(false), 2000);
   };
@@ -109,9 +122,40 @@ export default function UuidGeneratorPage() {
         </button>
       </div>
 
+      {/* Formatting Toggles */}
+      <div className="mb-6 flex flex-wrap gap-4">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground">
+          <input
+            type="checkbox"
+            checked={uppercase}
+            onChange={(e) => setUppercase(e.target.checked)}
+            className="accent-primary"
+          />
+          Uppercase
+        </label>
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground">
+          <input
+            type="checkbox"
+            checked={braces}
+            onChange={(e) => setBraces(e.target.checked)}
+            className="accent-primary"
+          />
+          Include Braces {"{ }"}
+        </label>
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground">
+          <input
+            type="checkbox"
+            checked={hyphens}
+            onChange={(e) => setHyphens(e.target.checked)}
+            className="accent-primary"
+          />
+          Include Hyphens
+        </label>
+      </div>
+
       {/* UUID List */}
       <div className="max-h-[400px] overflow-y-auto rounded-xl border border-border bg-surface">
-        {uuids.map((uuid, i) => (
+        {displayUuids.map((uuid, i) => (
           <div
             key={i}
             className="flex items-center justify-between border-b border-border px-4 py-3 last:border-0 hover:bg-surface-hover"

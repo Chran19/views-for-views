@@ -19,6 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://toolpilot.site"),
   title: {
     default: "ToolPilot - Free Online Tools for Everyday Tasks",
     template: "%s | ToolPilot",
@@ -35,6 +36,9 @@ export const metadata: Metadata = {
     "calculator",
   ],
   authors: [{ name: "ToolPilot" }],
+  alternates: {
+    canonical: "https://toolpilot.site",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -42,6 +46,7 @@ export const metadata: Metadata = {
     title: "ToolPilot - Free Online Tools for Everyday Tasks",
     description:
       "Free online tools: word counter, QR generator, password generator, JSON formatter, calculators and more.",
+    url: "https://toolpilot.site",
   },
   twitter: {
     card: "summary_large_image",
@@ -59,6 +64,18 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "ToolPilot",
+    "url": "https://toolpilot.site",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://toolpilot.site/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  };
+
   return (
     <html
       lang="en"
@@ -67,6 +84,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>

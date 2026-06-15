@@ -9,6 +9,7 @@ export default function PasswordGeneratorPage() {
   const [lowercase, setLowercase] = useState(true);
   const [numbers, setNumbers] = useState(true);
   const [symbols, setSymbols] = useState(true);
+  const [excludeAmbiguous, setExcludeAmbiguous] = useState(false);
   const [password, setPassword] = useState("");
   const [copied, setCopied] = useState(false);
   const [bulkCount, setBulkCount] = useState(5);
@@ -20,6 +21,10 @@ export default function PasswordGeneratorPage() {
     if (lowercase) chars += "abcdefghijklmnopqrstuvwxyz";
     if (numbers) chars += "0123456789";
     if (symbols) chars += "!@#$%^&*()_+-=[]{}|;:,.<>?";
+
+    if (excludeAmbiguous) {
+      chars = chars.replace(/[ilI1LoO0]/g, "");
+    }
 
     if (chars === "") chars = "abcdefghijklmnopqrstuvwxyz";
 
@@ -52,7 +57,7 @@ export default function PasswordGeneratorPage() {
   useEffect(() => {
     setPassword(generatePassword());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [length, uppercase, lowercase, numbers, symbols]);
+  }, [length, uppercase, lowercase, numbers, symbols, excludeAmbiguous]);
 
   const handleCopy = async (text: string) => {
     await navigator.clipboard.writeText(text);
@@ -190,6 +195,7 @@ export default function PasswordGeneratorPage() {
             { label: "Lowercase (a-z)", checked: lowercase, set: setLowercase },
             { label: "Numbers (0-9)", checked: numbers, set: setNumbers },
             { label: "Symbols (!@#$)", checked: symbols, set: setSymbols },
+            { label: "Exclude Ambiguous", checked: excludeAmbiguous, set: setExcludeAmbiguous },
           ].map((opt) => (
             <label
               key={opt.label}

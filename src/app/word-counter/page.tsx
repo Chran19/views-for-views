@@ -19,6 +19,33 @@ export default function WordCounterPage() {
   const readingTime = Math.ceil(words / 225);
   const speakingTime = Math.ceil(words / 150);
 
+  // Keyword Density
+  const getKeywordDensity = () => {
+    if (text.trim() === "") return [];
+    const stopWords = new Set(["the", "and", "a", "an", "in", "to", "of", "is", "it", "that", "on", "for", "with", "as", "was", "at", "by", "this", "but", "from"]);
+    const wordsList = text.toLowerCase().match(/\b[a-z']+\b/g) || [];
+    const counts: Record<string, number> = {};
+    let validWordsCount = 0;
+    
+    for (const w of wordsList) {
+      if (!stopWords.has(w) && w.length > 2) {
+        counts[w] = (counts[w] || 0) + 1;
+        validWordsCount++;
+      }
+    }
+    
+    return Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5)
+      .map(([word, count]) => ({
+        word,
+        count,
+        percentage: ((count / validWordsCount) * 100).toFixed(1)
+      }));
+  };
+
+  const topKeywords = getKeywordDensity();
+
   const stats = [
     { label: "Words", value: words, color: "text-primary" },
     { label: "Characters", value: characters, color: "text-accent" },
@@ -119,6 +146,24 @@ export default function WordCounterPage() {
           </button>
         )}
       </div>
+
+      {/* Keyword Density */}
+      {topKeywords.length > 0 && (
+        <div className="mt-6 rounded-xl border border-border bg-surface p-4">
+          <h3 className="mb-3 text-sm font-semibold text-foreground">Top Keywords</h3>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {topKeywords.map((kw, i) => (
+              <div key={i} className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2">
+                <span className="font-medium text-foreground">{kw.word}</span>
+                <div className="flex gap-2 text-xs text-muted-foreground">
+                  <span>{kw.count}x</span>
+                  <span className="text-primary">{kw.percentage}%</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </ToolLayout>
   );
 }

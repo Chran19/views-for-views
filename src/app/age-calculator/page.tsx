@@ -46,6 +46,7 @@ export default function AgeCalculatorPage() {
     dayOfBirth: string;
     nextBirthday: number;
     zodiac: { sign: string; emoji: string };
+    dogYears: number;
   } | null>(null);
 
   const calculate = () => {
@@ -95,6 +96,9 @@ export default function AgeCalculatorPage() {
     );
 
     const zodiac = getZodiac(birth.getMonth() + 1, birth.getDate());
+    
+    // Simplistic dog years calculation (1 human year = 7 dog years, though early years are actually faster)
+    const dogYears = parseFloat(((years * 365 + months * 30 + days) / 365 * 7).toFixed(1));
 
     setResult({
       years,
@@ -106,6 +110,7 @@ export default function AgeCalculatorPage() {
       dayOfBirth: getDayName(birth),
       nextBirthday,
       zodiac,
+      dogYears,
     });
   };
 
@@ -193,7 +198,7 @@ export default function AgeCalculatorPage() {
           </div>
 
           {/* Stats Grid */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             <div className="rounded-xl border border-border bg-surface p-4 text-center">
               <div className="text-2xl font-bold text-primary">
                 {result.totalDays.toLocaleString()}
@@ -224,6 +229,14 @@ export default function AgeCalculatorPage() {
               </div>
               <div className="text-xs text-muted-foreground">
                 Days to Birthday 🎂
+              </div>
+            </div>
+            <div className="rounded-xl border border-border bg-surface p-4 text-center">
+              <div className="text-2xl font-bold text-orange-500">
+                {result.dogYears}
+              </div>
+              <div className="text-xs text-muted-foreground">
+                Dog Years 🐶
               </div>
             </div>
           </div>
