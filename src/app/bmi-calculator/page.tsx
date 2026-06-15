@@ -71,41 +71,54 @@ export default function BmiCalculatorPage() {
       description="Calculate your Body Mass Index (BMI) with metric or imperial units. Get your BMI category and healthy weight range."
       slug="bmi-calculator"
       howToUse={[
-        "Select your preferred unit system (metric or imperial).",
-        "Enter your height and weight.",
-        "Click 'Calculate BMI' to see your result.",
-        "View your BMI category and healthy weight range.",
+        "Select your preferred measurement system: Metric (kg/cm) or Imperial (lbs/ft).",
+        "Enter your current height accurately. For Metric, use centimeters. For Imperial, use feet and inches.",
+        "Enter your current weight. For Metric, use kilograms. For Imperial, use pounds.",
+        "Click the 'Calculate BMI' button to instantly process your inputs.",
+        "Review your numerical BMI score displayed in the results box.",
+        "Check the visual gauge to see where you fall on the World Health Organization (WHO) BMI scale.",
+        "Review the calculated 'Healthy Weight' range specific to your exact height.",
       ]}
       features={[
-        "Metric and imperial unit support",
-        "BMI category classification",
-        "Visual BMI gauge",
-        "Healthy weight range calculation",
-        "BMI category reference chart",
-        "Works completely offline",
-        "No data sent anywhere",
-        "Instant calculation",
+        "Seamlessly toggle between Metric (kg/cm) and Imperial (lbs/ft) units",
+        "Accurate Body Mass Index calculation based on standard WHO formulas",
+        "Instant categorization (Underweight, Normal, Overweight, Obese)",
+        "Visual color-coded gauge indicating where you sit on the spectrum",
+        "Calculates your ideal, healthy weight range based on your specific height",
+        "Includes a reference chart for all standard BMI categories",
+        "Works completely offline - no internet connection required after loading",
+        "100% Privacy guaranteed - your height and weight data never leaves your device",
       ]}
       faqs={[
         {
-          question: "What is BMI?",
+          question: "What is BMI and how is it calculated?",
           answer:
-            "Body Mass Index (BMI) is a measure of body fat based on height and weight. It applies to adult men and women and is used as a screening tool for weight categories.",
+            "BMI (Body Mass Index) is a screening tool that estimates body fat based on height and weight. The formula is your weight in kilograms divided by your height in meters squared (kg/m²). For imperial units, it's weight (lb) divided by height (in) squared, multiplied by 703.",
         },
         {
-          question: "How accurate is BMI?",
+          question: "What are the standard BMI categories?",
           answer:
-            "BMI is a useful screening tool but doesn't directly measure body fat. It may not be accurate for athletes (higher muscle mass) or elderly individuals. Consult a healthcare provider for a comprehensive assessment.",
+            "According to the World Health Organization (WHO), the standard categories for adults are: Underweight (less than 18.5), Normal/Healthy Weight (18.5 to 24.9), Overweight (25.0 to 29.9), and Obese (30.0 and above).",
         },
         {
-          question: "What is a normal BMI range?",
+          question: "Are BMI calculators completely accurate?",
           answer:
-            "A normal BMI is between 18.5 and 24.9. Below 18.5 is considered underweight, 25-29.9 is overweight, and 30 or above is obese.",
+            "BMI is a reliable general screening tool for populations, but it has limitations for individuals. It does not distinguish between muscle mass and fat mass. Therefore, highly muscular athletes may be classified as 'overweight' despite having very low body fat.",
         },
         {
-          question: "Does BMI apply to children?",
+          question: "Is BMI the same for adults, children, and teens?",
           answer:
-            "This calculator is designed for adults aged 18 and older. BMI for children and teens uses age and sex-specific percentiles.",
+            "No. This calculator uses the standard adult formula (ages 20+). For children and teenagers (ages 2–19), BMI must be calculated using age and sex-specific percentiles because their body fat changes significantly as they grow.",
+        },
+        {
+          question: "Does high muscle mass affect BMI results?",
+          answer:
+            "Yes, significantly. Because muscle is denser than fat, muscular individuals often weigh more, leading to a higher BMI. If you lift weights or are an athlete, you should use body fat percentage calipers or DEXA scans rather than relying solely on BMI.",
+        },
+        {
+          question: "Is a BMI result considered medical advice?",
+          answer:
+            "No. Our BMI calculator is for informational and educational purposes only. It is not a diagnostic tool. Always consult a doctor or a certified nutritionist for a comprehensive health and body composition assessment.",
         },
       ]}
     >

@@ -123,41 +123,54 @@ export default function ColorPickerPage() {
       description="Pick colors and convert between HEX, RGB, and HSL formats. Generate color palettes and check contrast ratios."
       slug="color-picker"
       howToUse={[
-        "Use the color picker or enter a HEX value to select a color.",
-        "View the color in HEX, RGB, and HSL formats.",
-        "Click any value to copy it to your clipboard.",
-        "Check contrast ratio with another color for accessibility.",
+        "Click the large color square to open your device's native visual color picker.",
+        "Alternatively, paste a specific HEX code (e.g., #FF5733) directly into the input box.",
+        "Click 'Random Color' to generate a completely new, mathematically random hex color.",
+        "Review the generated values for HEX, RGB, and HSL formats in the list on the right.",
+        "Click on any format (e.g., the RGB value) to instantly copy it to your clipboard.",
+        "Use the Contrast Checker by selecting a background color. The tool will calculate the exact WCAG contrast ratio.",
+        "Click on any square in the 'Shade Palette' to copy slightly lighter or darker variations of your chosen color.",
       ]}
       features={[
-        "Visual color picker",
-        "HEX, RGB, HSL conversion",
-        "One-click copy color values",
-        "Color shade palette generation",
-        "Contrast ratio checker (WCAG)",
-        "Accessibility rating (AA/AAA)",
-        "Works completely offline",
-        "No data sent anywhere",
+        "Visual color picker integrated with your operating system",
+        "Automatic conversion between HEX, RGB, and HSL color models",
+        "Generates CSS-ready string formats (e.g., rgb(255, 0, 0)) and data arrays",
+        "Instantly generates a 10-step monochromatic shade palette (10% to 90% lightness)",
+        "Built-in Accessibility Contrast Checker (calculates WCAG ratios)",
+        "Validates AA and AAA compliance for normal and large text",
+        "One-click copy to clipboard for all color codes and shades",
+        "100% Client-side processing — works instantly offline with no server delays",
       ]}
       faqs={[
         {
-          question: "What is a HEX color code?",
+          question: "What is the difference between HEX, RGB, and HSL color codes?",
           answer:
-            "A HEX color code is a 6-digit code preceded by # that represents a color. The first two digits represent red, the middle two green, and the last two blue.",
+            "HEX (#FF0000) is a base-16 format primarily used in HTML and CSS. RGB (255, 0, 0) stands for Red, Green, and Blue, representing screen light intensity. HSL (0, 100%, 50%) stands for Hue, Saturation, and Lightness, making it much easier for humans to intuitively adjust how bright or vivid a color is.",
         },
         {
-          question: "What is a good contrast ratio?",
+          question: "How do I find the hex code of a color on my screen?",
           answer:
-            "WCAG 2.0 recommends a minimum contrast ratio of 4.5:1 for normal text (AA) and 7:1 for enhanced contrast (AAA). Large text requires only 3:1 (AA).",
+            "You can use our visual color picker tool. Many modern browsers (like Chrome or Edge) also have a built-in 'eyedropper' tool inside our color picker window, allowing you to click anywhere on your screen to extract the exact HEX code of that pixel.",
         },
         {
-          question: "What is HSL?",
+          question: "What is a good contrast ratio for web accessibility?",
           answer:
-            "HSL stands for Hue, Saturation, and Lightness. It is an alternative color model that is often more intuitive for designers than RGB or HEX.",
+            "According to the Web Content Accessibility Guidelines (WCAG 2.0), you need a minimum contrast ratio of 4.5:1 for normal text (AA compliance) and 7:1 for enhanced contrast (AAA compliance). For large text (18pt or 14pt bold), the minimum ratio drops to 3:1.",
         },
         {
-          question: "Why does contrast ratio matter?",
+          question: "Why does color contrast ratio matter?",
           answer:
-            "Good contrast ratios ensure that text is readable by people with visual impairments. It is a key requirement for web accessibility (WCAG compliance).",
+            "Good contrast ensures that your text is readable by everyone, including people with visual impairments or color blindness. It is a critical requirement for accessible web design and can even impact your SEO rankings as search engines favor accessible sites.",
+        },
+        {
+          question: "What is a monochromatic shade palette?",
+          answer:
+            "A monochromatic palette takes one base color (like blue) and creates variations by simply altering its lightness (adding white or black) while keeping the hue and saturation exactly the same. Our tool generates 9 perfect shades of your chosen color automatically.",
+        },
+        {
+          question: "Is there a built-in color picker for Windows or Mac?",
+          answer:
+            "Yes, Windows has the 'PowerToys ColorPicker' utility, and Mac has the 'Digital Color Meter'. However, using an online tool like ours allows you to instantly generate palettes, convert to HSL, and check WCAG contrast ratios all in one place.",
         },
       ]}
     >

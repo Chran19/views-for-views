@@ -109,28 +109,44 @@ export default function CountdownTimerPage() {
       description="Set a countdown timer for your tasks, study sessions, or workouts. Rings an alarm when the time is up."
       slug="countdown-timer"
       howToUse={[
-        "Click on the Hours, Minutes, or Seconds boxes to set your desired time.",
-        "Click 'Start' to begin the countdown.",
-        "You can pause the timer at any time by clicking 'Pause'.",
-        "When the timer reaches zero, an alarm will sound.",
+        "Click directly into the Hours, Minutes, or Seconds boxes to type your desired time.",
+        "Click the green 'Start Timer' button to begin the countdown.",
+        "The timer will count down precisely. You can click 'Pause' at any time if you need a break.",
+        "When the timer reaches exactly 00:00:00, a loud alarm will sound.",
+        "Click 'Stop Alarm' to silence the ringing, or 'Reset' to clear the timer completely.",
       ]}
       features={[
-        "Set any duration up to 99 hours",
-        "Loud alarm sounds when time is up",
-        "Accurate background tracking (doesn't pause if you change tabs)",
-        "Clean, distraction-free interface",
-        "100% free online utility",
+        "Set any exact duration from 1 second up to 99 hours",
+        "Loud, clear alarm sound ensures you never miss a deadline",
+        "Precision background tracking calculating off the system clock",
+        "Clean, fullscreen-friendly digital display ideal for classrooms or presentations",
+        "No installation or login required - runs instantly in your web browser",
       ]}
       faqs={[
         {
-          question: "Will the timer sound if I switch tabs?",
+          question: "What is an online countdown timer used for?",
           answer:
-            "Yes! The timer calculates based on system time rather than browser intervals, so it will continue counting down accurately even if the browser tries to suspend the tab. However, browsers may restrict audio playing in background tabs, so we recommend keeping the tab visible for critical alarms.",
+            "Countdown timers are versatile tools used to track time remaining toward a deadline. Popular uses include Pomodoro study sessions (25 minutes), baking/cooking, timed classroom exams, presentation tracking, or workout intervals.",
         },
         {
-          question: "How do I turn off the alarm?",
+          question: "Will the alarm still sound if I switch to another browser tab?",
           answer:
-            "When the alarm is ringing, click the 'Stop Alarm' or 'Reset' button to silence it.",
+            "Yes! Our timer calculates time based on your computer's internal clock, meaning the countdown is always accurate. However, modern browsers sometimes block audio in background tabs to save power. For critical alarms, we recommend keeping this tab visible or in its own window.",
+        },
+        {
+          question: "How do I set up a Pomodoro timer?",
+          answer:
+            "The Pomodoro technique involves working for 25 minutes and taking a 5-minute break. Simply set the Minutes box to '25' and click Start. When the alarm rings, set it to '05' for your break.",
+        },
+        {
+          question: "Do I need to download an app to use this?",
+          answer:
+            "No. This is a fully web-based utility. It requires zero downloads, no installation, and works flawlessly on desktop computers, tablets, and mobile phones right from the browser.",
+        },
+        {
+          question: "Why does my countdown timer pause when my phone locks?",
+          answer:
+            "Mobile operating systems (like iOS and Android) aggressively freeze web pages when the screen is locked to save battery. The timer will visually 'catch up' perfectly when you unlock the phone, but the alarm sound may be delayed. Keep your screen on for exact alarm timing.",
         },
       ]}
     >

@@ -101,30 +101,52 @@ export default function LoremIpsumPage() {
       description="Generate standard dummy text for your designs. Choose between paragraphs, words, or sentences, with HTML wrapping support."
       slug="lorem-ipsum"
       howToUse={[
-        "Select what you want to generate: Paragraphs, Words, or Sentences.",
-        "Enter the desired count (e.g., 3 paragraphs).",
-        "Toggle whether to start with 'Lorem ipsum dolor sit amet'.",
-        "Toggle 'Wrap in HTML <p> tags' if you are pasting directly into code.",
-        "Click Copy to Clipboard to use the text in your project.",
+        "Use the number input to specify how much placeholder text you need.",
+        "Select your preferred generation type from the dropdown: Paragraphs, Sentences, or exact Words.",
+        "Check the 'Start with Lorem ipsum' box if you want the classic opening line.",
+        "Check 'Wrap in HTML <p> tags' if you are pasting this directly into a website's code or CMS.",
+        "The text automatically generates in real-time. Review it in the large output box.",
+        "Click the 'Copy to Clipboard' button to instantly copy the text for your mockups.",
       ]}
       features={[
-        "Generate random paragraphs, sentences, or words",
-        "Start with standard 'Lorem ipsum' text",
-        "Wrap output in HTML <p> tags for developers",
-        "One-click copy to clipboard",
-        "Clean formatting with proper capitalization",
-        "100% offline - fast and secure",
+        "Generate natural-looking paragraphs, sentences, or precise word counts",
+        "Optionally begin with the universally recognized 'Lorem ipsum dolor sit amet'",
+        "One-click HTML <p> tag wrapping for fast web development workflows",
+        "Algorithmically generated from a dictionary of 50+ classical Latin words",
+        "Perfect distribution of letters and sentence lengths to mimic real English",
+        "Lightning fast generation with instant copy-to-clipboard functionality",
+        "Works 100% offline - generate placeholder text even without internet",
       ]}
       faqs={[
         {
-          question: "What is Lorem Ipsum?",
+          question: "What is Lorem Ipsum placeholder text?",
           answer:
-            "Lorem Ipsum is dummy text used by the design and typesetting industry. It looks like standard readable text but has no meaning, which keeps reviewers focused on the visual design rather than the content.",
+            "Lorem Ipsum is 'dummy' text used by the design and typesetting industry. It looks like standard readable text but has no real meaning, which keeps clients and reviewers focused on the visual design, fonts, and layout rather than the actual content.",
         },
         {
-          question: "Where does it come from?",
+          question: "Where does Lorem Ipsum come from?",
           answer:
-            "Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. It comes from Cicero's 'de Finibus Bonorum et Malorum'.",
+            "Contrary to popular belief, Lorem Ipsum is not simply random gibberish. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. It specifically comes from sections of Cicero's philosophical work 'de Finibus Bonorum et Malorum'.",
+        },
+        {
+          question: "Why do designers use Lorem Ipsum instead of real English?",
+          answer:
+            "If you use 'Content goes here' repeated over and over, it creates an unnatural block of text. Lorem Ipsum has a normal, natural distribution of letters and word lengths (long and short words mixed together), making it look exactly like a real English paragraph.",
+        },
+        {
+          question: "Is it bad for SEO to leave Lorem Ipsum on my website?",
+          answer:
+            "Yes! While great for the design phase, you must remove all placeholder text before launching your website. Google will index the Latin text, which can lead to 'thin content' penalties and confuse your users. Always replace it with final, keyword-optimized content.",
+        },
+        {
+          question: "Is this generated text completely random?",
+          answer:
+            "It uses a randomized algorithm to select from a pool of authentic Latin-derived words. This ensures that every paragraph looks unique, preventing repeating chunks of text while maintaining the visual flow of actual paragraphs.",
+        },
+        {
+          question: "Can I use Lorem Ipsum for commercial design projects?",
+          answer:
+            "Absolutely. Standard Lorem Ipsum text is in the public domain and is universally accepted as the standard for commercial wireframing, UI mockups, and typographic demonstrations.",
         },
       ]}
     >

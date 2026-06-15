@@ -49,46 +49,59 @@ export default function QrGeneratorPage() {
       description="Generate fully functional QR codes from any text or URL. Customize colors, size, error correction, and download as PNG or SVG."
       slug="qr-generator"
       howToUse={[
-        "Enter your text, URL, WiFi credentials, or contact info in the input field.",
-        "Adjust the size, error correction level, and colors.",
-        "Toggle the quiet zone (margin) based on your needs.",
-        "Click 'Download PNG' or 'Download SVG' to save the generated QR code.",
+        "Enter your text, website URL, WiFi credentials, or contact info into the main input field.",
+        "Adjust the size slider to generate a QR code anywhere from 128px up to 512px.",
+        "Select an Error Correction Level (L, M, Q, or H) depending on how dense you want the code to be.",
+        "Customize the Foreground and Background colors to match your brand or design.",
+        "Toggle the 'Include Margin' option to add or remove the standard white quiet zone around the code.",
+        "Click 'Download PNG' for a standard image, or 'Download SVG' for a scalable vector graphic perfect for printing.",
       ]}
       features={[
-        "Real, scannable QR Code generation",
-        "Supports URLs, text, and data formats",
-        "Adjustable size and quiet zone margins",
-        "Customizable foreground and background colors",
-        "Configurable error correction levels (L, M, Q, H)",
-        "Download as PNG or SVG",
-        "Works completely offline",
-        "No data sent to any server",
+        "Generate 100% real, instantly scannable QR Codes without any expiration dates",
+        "Supports URLs, plain text, vCards, WiFi networks, and any string data format",
+        "Fully adjustable size and quiet zone margins for professional printing",
+        "Customizable foreground and background hex colors via native color picker",
+        "Configurable error correction levels (L-7%, M-15%, Q-25%, H-30%)",
+        "High-resolution PNG export for digital sharing and websites",
+        "Scalable SVG export for infinite scaling in Adobe Illustrator or print media",
+        "Works completely offline - no internet connection required after loading",
+        "No data is sent to any server, guaranteeing the privacy of your links and data",
       ]}
       faqs={[
         {
+          question: "What is a QR code generator and how does it work?",
+          answer:
+            "A QR code generator is a tool that converts text, URLs, or other data into a two-dimensional barcode. Smartphones and barcode scanners can read this image to quickly open a website, connect to WiFi, or view text.",
+        },
+        {
+          question: "What is the difference between static and dynamic QR codes?",
+          answer:
+            "Our tool generates Static QR codes. Static codes embed the data directly into the image itself, meaning they never expire and do not require a subscription. Dynamic codes use a redirect URL, which allows tracking but relies on a third-party server staying online.",
+        },
+        {
           question: "Can I scan these QR codes?",
           answer:
-            "Yes! These are fully functional, standard-compliant QR codes that can be scanned by any smartphone camera or QR reader app.",
+            "Yes! These are fully functional, standard-compliant QR codes that can be scanned instantly by any modern smartphone camera (iOS or Android) or dedicated QR reader app.",
         },
         {
           question: "What is Error Correction Level?",
           answer:
-            "Error correction allows a QR code to be readable even if part of it is damaged or covered. 'L' (Low) recovers 7%, while 'H' (High) recovers up to 30% of data. Higher levels result in a denser QR code.",
+            "Error correction allows a QR code to be readable even if part of it is damaged, dirty, or covered by a logo. 'L' (Low) recovers 7%, while 'H' (High) recovers up to 30% of data. Higher levels result in a denser, more complex looking QR code.",
         },
         {
-          question: "Are the QR codes free to use?",
+          question: "Are the QR codes free to use commercially?",
           answer:
-            "Absolutely. All QR codes generated here are 100% free for both personal and commercial use without any restrictions or expiration.",
+            "Absolutely. All QR codes generated here are 100% free for both personal and commercial use without any restrictions, watermarks, or expiration dates.",
         },
         {
-          question: "Is my data secure?",
+          question: "Are free online QR code generators safe?",
           answer:
-            "Yes. The QR code is generated entirely in your browser. Your text or URL is never sent to our servers.",
+            "Many free generators secretly inject tracking redirects or sell your data. Our tool is 100% safe because the QR code is generated entirely in your local browser using JavaScript. Your text or URL is never sent to our servers.",
         },
         {
           question: "Should I download PNG or SVG?",
           answer:
-            "PNG is an image format that works well for sharing digitally. SVG is a vector format that can be scaled infinitely without losing quality, making it ideal for high-quality printing.",
+            "PNG is an image format that works perfectly for sharing digitally, embedding in emails, or using on websites. SVG is a vector format that can be scaled infinitely without losing quality, making it the preferred choice for billboards, business cards, and professional printing.",
         },
       ]}
     >

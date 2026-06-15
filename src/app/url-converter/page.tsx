@@ -63,34 +63,52 @@ export default function UrlConverterPage() {
       description="Safely encode URLs with percent-encoding or decode URL strings into readable text instantly online."
       slug="url-converter"
       howToUse={[
-        "Select whether you want to Encode or Decode.",
-        "Paste your URL or text into the top input box.",
-        "The converted URL string will instantly appear in the bottom box.",
-        "Click 'Copy Output' to save the result to your clipboard.",
+        "Click the toggle buttons to select whether you want to 'Encode URL' or 'Decode URL'.",
+        "Paste your unformatted URL (or raw parameters) into the top input box.",
+        "The perfectly formatted percent-encoded string will instantly appear in the bottom box.",
+        "If you see a 'Malformed URI sequence' error, check your input for invalid characters.",
+        "Click the 'Swap' (↕️) button to instantly flip the input and output boxes.",
+        "Click 'Copy Output' to save the sanitized URL to your clipboard.",
       ]}
       features={[
-        "Real-time URL encoding and decoding",
-        "Uses standard percent-encoding (RFC 3986)",
-        "Handles complex query parameters and special characters",
-        "Auto-detects malformed URI sequences",
-        "One-click copy to clipboard",
-        "100% secure - runs locally in your browser",
+        "Instant, real-time URL encoding and decoding as you type",
+        "Utilizes standard RFC 3986 percent-encoding rules via encodeURIComponent",
+        "Flawlessly handles complex query parameters, spaces, and special symbols",
+        "Auto-detects malformed or broken URI sequences to prevent server errors",
+        "One-click swapping between encode and decode modes",
+        "One-click copy to clipboard for developers",
+        "100% secure client-side execution — your URLs never leave your browser",
       ]}
       faqs={[
         {
-          question: "What is URL Encoding?",
+          question: "What is URL encoding?",
           answer:
-            "URL encoding (or percent-encoding) converts characters that have special meaning in URLs into a valid format. For example, a space becomes '%20' and a question mark becomes '%3F'.",
+            "URL encoding (officially known as percent-encoding) is a mechanism for converting characters that have special meaning or cannot be safely transmitted over the internet into a valid, globally accepted format.",
+        },
+        {
+          question: "Why is my URL full of % signs?",
+          answer:
+            "This means the URL has been encoded. Because URLs can only be sent over the internet using the ASCII character-set, special characters are replaced with a '%' followed by their two-digit hexadecimal equivalent. For example, a space becomes '%20'.",
         },
         {
           question: "Why do I need to encode URLs?",
           answer:
-            "URLs can only be sent over the Internet using the ASCII character-set. If your URL contains spaces or special characters, it must be encoded so the web browser and server can understand it correctly.",
+            "If your URL contains spaces, foreign characters, or reserved symbols (like & or ? used in data transmission), it will break the link or confuse the server. Encoding ensures the web browser and server understand exactly where the link points.",
         },
         {
           question: "What does encodeURIComponent do?",
           answer:
-            "This tool uses the standard encodeURIComponent function, which escapes all characters except: A-Z a-z 0-9 - _ . ! ~ * ' ( ). This makes it perfect for encoding query string parameters.",
+            "This tool uses JavaScript's standard encodeURIComponent function, which escapes all characters except: A-Z a-z 0-9 - _ . ! ~ * ' ( ). This ensures that query string parameters (like ?name=John&Doe) are transmitted flawlessly without breaking the API.",
+        },
+        {
+          question: "How do I fix a broken URL?",
+          answer:
+            "Often, broken URLs occur because they contain unencoded spaces or illegal symbols. Paste the broken URL into our 'Encode' tool to sanitize it, or paste a gibberish URL into the 'Decode' tool to read the underlying text.",
+        },
+        {
+          question: "Does URL encoding change the actual data?",
+          answer:
+            "No, percent-encoding is a completely reversible transformation process. The server that receives the encoded URL will instantly decode it back to its original state before processing.",
         },
       ]}
     >

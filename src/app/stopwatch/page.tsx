@@ -59,28 +59,45 @@ export default function StopwatchPage() {
       description="A free, easy-to-use online stopwatch with split lap times. Perfect for sports, studying, workouts, and cooking."
       slug="stopwatch"
       howToUse={[
-        "Click 'Start' to begin the stopwatch timer.",
-        "Click 'Lap' to record your current split time without stopping the clock.",
-        "Click 'Stop' to pause the timer.",
-        "Click 'Reset' to clear all times and start over.",
+        "Click the green 'Start' button to begin tracking time instantly.",
+        "While the stopwatch is running, click 'Lap' to record a split time without stopping the main clock.",
+        "Your recorded laps and overall times will appear in a neat list below the stopwatch.",
+        "Click the red 'Stop' button to pause the timer.",
+        "Once paused, you can click 'Resume' to keep going, or 'Reset' to clear all data and start over.",
       ]}
       features={[
-        "Accurate to the millisecond",
-        "Record infinite lap and split times",
-        "Clean, distraction-free digital display",
-        "Keeps running in the background while the tab is open",
-        "100% free and works entirely in your browser",
+        "Perfect millisecond precision calculated against your device's core system clock",
+        "Infinite lap and split time recording with a scrollable history",
+        "Runs flawlessly in the background—even if you switch browser tabs",
+        "Clean, distraction-free digital display ideal for presentations and studying",
+        "100% free web-based utility with no downloads or installation required",
+        "Completely offline capable after the page has loaded",
       ]}
       faqs={[
         {
-          question: "Is this stopwatch accurate?",
+          question: "What is the difference between a stopwatch and a countdown timer?",
           answer:
-            "Yes. Unlike standard JavaScript timers which can drift, this stopwatch calculates time by comparing the exact current system time against your start time, ensuring perfect precision down to the millisecond.",
+            "A stopwatch counts *up* from zero to track how long an event takes (like a running race or a task). A countdown timer counts *down* from a specific set time to zero (like an oven timer or a pomodoro study session).",
         },
         {
-          question: "Will it run if I change tabs?",
+          question: "Are online stopwatches accurate?",
           answer:
-            "Yes! Because it calculates based on system time, the stopwatch will show the perfectly accurate time when you return to the tab, even if your browser paused the background tab.",
+            "Yes! Older stopwatches used basic JavaScript loops that would 'drift' and lose time. Our modern stopwatch calculates the exact difference between the starting system time and the current system time, guaranteeing perfect millisecond accuracy.",
+        },
+        {
+          question: "What is a 'Lap' or 'Split' time?",
+          answer:
+            "A lap time records how long a specific segment of an event took (like running one lap around a track). A split time shows the total elapsed time from the very beginning up to that specific point. Our tool records both simultaneously.",
+        },
+        {
+          question: "Will the stopwatch keep running if I switch tabs?",
+          answer:
+            "Yes. Because it calculates elapsed time based on your computer's internal clock rather than browser animations, it will remain perfectly accurate even if your browser suspends the tab to save memory.",
+        },
+        {
+          question: "What are the best uses for this tool?",
+          answer:
+            "It is perfect for timing workouts, tracking freelance work hours, measuring presentation lengths, managing classroom activities, or timing study sessions.",
         },
       ]}
     >

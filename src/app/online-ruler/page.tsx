@@ -161,41 +161,55 @@ export default function OnlineRulerPage() {
       description="Measure objects on your screen with an accurate online ruler. Supports cm, inches, and pixel measurements with calibration."
       slug="online-ruler"
       howToUse={[
-        "Place an object against your screen to measure it.",
-        "Switch between centimeters and inches using the toggle.",
-        "For accurate measurements, calibrate using a credit card or coin.",
-        "The ruler adjusts automatically when you resize the window.",
+        "Select your preferred measurement unit by toggling between 'Centimeters' and 'Inches' at the top.",
+        "Place the object you want to measure gently against your computer or phone screen.",
+        "Read the measurement by aligning the edge of your object with the zero mark on the left side.",
+        "For maximum accuracy, click the '⚙️ Calibrate' button.",
+        "During calibration, place a standard credit card, ID card, or driver's license against the blue bar on screen.",
+        "Drag the slider left or right until the blue bar is exactly the same width as your physical card.",
+        "Click 'Done'. The ruler is now perfectly scaled to your exact screen size!",
       ]}
       features={[
-        "Centimeter and inch scales",
-        "Screen calibration support",
-        "Credit card size reference",
-        "Responsive to window size",
-        "High-DPI screen support",
-        "Works completely offline",
-        "No data sent anywhere",
-        "Mobile-friendly interface",
+        "Accurate Centimeter (cm) and Millimeter (mm) scales",
+        "Accurate Inch scale with standard 1/16th fractional markings",
+        "Advanced manual screen calibration support using a physical reference (credit card)",
+        "Automatically attempts to detect device pixel ratio (PPI) for out-of-the-box accuracy",
+        "Dynamically redraws and adapts perfectly when you resize the browser window",
+        "High-DPI / Retina screen support for crisp, non-blurry markings",
+        "Works completely offline - no internet connection required after the page loads",
+        "100% Privacy - no camera access required and no data is sent anywhere",
+        "Fully responsive mobile-friendly interface for measuring on the go",
       ]}
       faqs={[
         {
-          question: "How accurate is this online ruler?",
+          question: "How accurate is an online ruler compared to a physical one?",
           answer:
-            "Accuracy depends on your screen's PPI (pixels per inch). Use the calibration feature with a credit card for the most accurate measurements.",
+            "An online ruler can be just as accurate as a physical tape measure, provided your screen's pixel density (PPI) is known. By using our built-in calibration tool with a standard credit card, you force the ruler to match real-world dimensions perfectly.",
         },
         {
-          question: "How do I calibrate the ruler?",
+          question: "Why do I need to use a credit card to calibrate?",
           answer:
-            "Click 'Calibrate', place a credit card against the calibration bar on screen, and adjust until it matches. This teaches the ruler your screen's actual size.",
+            "Every monitor, laptop, and smartphone screen has a different physical size and resolution. Because software cannot always reliably detect your physical screen size, using a universally standardized object (a credit card is exactly 85.6mm wide worldwide) provides a perfect physical reference to scale the ruler.",
         },
         {
-          question: "Does this work on mobile devices?",
+          question: "Is it safe to use my credit card on the screen?",
           answer:
-            "Yes! The ruler works on any device with a screen. Just remember that screen sizes vary, so calibration is recommended for precise measurements.",
+            "Yes, it is perfectly safe! We are not using the camera, and we do not scan, read, or upload anything. You are simply holding the plastic card against the glass of your screen as a visual size reference.",
         },
         {
-          question: "Why are my measurements slightly off?",
+          question: "Does browser zoom affect the accuracy of the ruler?",
           answer:
-            "Screens have different pixel densities. The default PPI might not match your screen exactly. Use the calibration feature for precise results.",
+            "Yes, if you use CTRL+ / CMD+ to zoom in or out on your browser, it will distort the physical size of the pixels. For accurate measurements, ensure your browser zoom is set to exactly 100%.",
+        },
+        {
+          question: "Can online rulers actually measure things properly?",
+          answer:
+            "Absolutely! Online rulers are excellent for measuring small items like jewelry, screws, ring sizes, coins, or crafting materials when you don't have a physical tape measure handy.",
+        },
+        {
+          question: "Do I need to download an app to use this online ruler?",
+          answer:
+            "No download is required! This virtual ruler works entirely within your web browser on both desktop and mobile devices. You can bookmark the page for instant access anytime.",
         },
       ]}
     >

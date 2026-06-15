@@ -60,29 +60,46 @@ export default function SortLinesPage() {
       description="Easily sort lists of text alphabetically or numerically (A-Z or Z-A). Supports natural number sorting and case-insensitivity."
       slug="sort-lines"
       howToUse={[
-        "Paste your list of text into the input box.",
-        "Select your sorting preferences (A-Z or Z-A, Natural sorting, etc.).",
-        "Click 'Sort Lines'.",
-        "The sorted list will appear in the output box, ready to copy.",
+        "Paste your unordered list of text or data into the 'Original Text' box.",
+        "Select your sorting direction: 'A-Z (Asc)' for ascending, or 'Z-A (Desc)' for descending.",
+        "Configure advanced rules like Natural Sorting, Case Sensitivity, or Removing Empty Lines.",
+        "Click the 'Sort Lines' button.",
+        "Your neatly organized list will instantly appear in the 'Sorted Text' output box.",
+        "Click 'Copy Result' to easily grab the formatted text.",
       ]}
       features={[
-        "Sort alphabetically (A-Z or Z-A)",
-        "Natural Sorting: Treats numbers logically (e.g., 'Item 2' comes before 'Item 10')",
-        "Option to sort case-sensitively or case-insensitively",
-        "Optionally remove blank/empty lines automatically",
-        "One-click copy to clipboard",
-        "Works 100% locally in your browser for privacy and speed",
+        "Instantly alphabetize massive lists of text (A-Z or Z-A)",
+        "Advanced 'Natural Sorting' algorithm handles complex number strings logically",
+        "Option for strict case-sensitive sorting (grouping capitals before lowercase)",
+        "Automatically strips blank or empty lines during the sorting process",
+        "Works flawlessly for developers sorting CSS properties or config files",
+        "100% secure client-side execution—your data is never uploaded to a server",
       ]}
       faqs={[
         {
-          question: "What is Natural Sorting?",
+          question: "How do I sort a list alphabetically online?",
           answer:
-            "Standard alphabetical sorting treats numbers character-by-character, meaning 'Item 10' would be placed before 'Item 2' (because 1 comes before 2). Natural sorting looks at the whole number, correctly placing 'Item 2' before 'Item 10'.",
+            "Simply paste your unordered list into the input box and click 'Sort Lines'. The tool will automatically reorganize every line into strict alphabetical order (A to Z). You can also click 'Z-A' to reverse the alphabetization.",
         },
         {
-          question: "Is this tool safe for sensitive data?",
+          question: "What is the difference between standard sorting and Natural Sorting?",
           answer:
-            "Yes! Your data never leaves your device. All sorting is done using JavaScript running locally within your browser.",
+            "Standard computer sorting goes character-by-character. Because '1' comes before '2', a computer will incorrectly sort 'File 10' before 'File 2'. Natural Sorting intelligently reads the whole number, correctly organizing them as 'File 2', then 'File 10'.",
+        },
+        {
+          question: "How does Case Sensitivity affect alphabetical sorting?",
+          answer:
+            "By default (case-insensitive), 'apple' and 'Apple' are treated equally. If you enable Case Sensitivity, the tool uses strict ASCII/Unicode values, meaning all uppercase letters (A-Z) will be sorted and grouped before any lowercase letters (a-z).",
+        },
+        {
+          question: "Does sorting a list alphabetically remove duplicates?",
+          answer:
+            "No, this specific tool only changes the order of the lines. If you have three lines that say 'Apple', they will simply be grouped together. If you want to delete repeats, use our 'Remove Duplicate Lines' tool instead.",
+        },
+        {
+          question: "Is this tool safe for sensitive office data?",
+          answer:
+            "Yes! This tool is entirely browser-based. All text sorting is executed locally on your computer's CPU. Your data is completely private and is never uploaded, stored, or processed on an external server.",
         },
       ]}
     >

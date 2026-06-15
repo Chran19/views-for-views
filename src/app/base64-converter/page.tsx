@@ -92,34 +92,52 @@ export default function Base64ConverterPage() {
       description="Encode text to Base64 format or decode Base64 back into readable text instantly. Supports UTF-8 and file uploads."
       slug="base64-converter"
       howToUse={[
-        "Select whether you want to Encode (text to Base64) or Decode (Base64 to text).",
-        "Type or paste your content into the top box.",
-        "The converted result will instantly appear in the bottom box.",
-        "Use the File Upload button to encode files (like images) into Base64 strings.",
+        "Click the toggle buttons to select whether you want to 'Encode to Base64' or 'Decode from Base64'.",
+        "Type or paste your raw text into the top input box.",
+        "The processed Base64 string (or decoded text) will instantly appear in the bottom output box.",
+        "To convert a file (like an image) into a Base64 string, select 'Encode', then click the 'Upload File' button.",
+        "Click the 'Swap' (↕️) button to instantly flip the input and output boxes.",
+        "Click the 'Copy Output' button to save the result to your clipboard.",
       ]}
       features={[
-        "Real-time Base64 encoding and decoding",
-        "Full UTF-8 support (emoji and special characters)",
-        "File upload support for encoding images to Base64 data URIs",
-        "Auto-detects invalid Base64 strings",
-        "One-click copy to clipboard",
-        "100% secure - runs locally in your browser",
+        "Instant, real-time Base64 encoding and decoding as you type",
+        "Full UTF-8 support ensures emojis and special characters encode flawlessly",
+        "File upload support allows encoding images directly to Base64 Data URIs",
+        "Automatic syntax validation detects malformed or invalid Base64 strings",
+        "One-click swapping between encode and decode modes",
+        "One-click copy to clipboard for developers",
+        "100% secure client-side execution — your data never leaves your browser",
       ]}
       faqs={[
         {
-          question: "What is Base64?",
+          question: "What is Base64 encoding?",
           answer:
-            "Base64 is an encoding scheme that converts binary data into an ASCII string format. It is commonly used to embed image files directly into CSS or HTML, or to send data safely over text-based protocols like email.",
+            "Base64 is a binary-to-text encoding scheme that represents binary data (like images or complex text) in a safe ASCII string format. It uses exactly 64 characters (A-Z, a-z, 0-9, +, and /) ensuring data transmits safely across networks.",
         },
         {
-          question: "Is my data sent to a server?",
+          question: "Is Base64 considered encryption?",
           answer:
-            "No! All encoding and decoding happens locally in your web browser. We do not transmit or save any of your text or files.",
+            "No, absolutely not. Base64 is an encoding format, not encryption. It is easily reversible by anyone and provides no confidentiality, security, or hashing. Never use Base64 to 'hide' sensitive information like passwords.",
         },
         {
-          question: "Can I encode an image?",
+          question: "When should developers use Base64?",
           answer:
-            "Yes! Ensure you are in 'Encode' mode, then click the 'Upload File' button to select an image. The result will be a Base64 string that you can use in an <img> tag's src attribute.",
+            "Base64 is heavily used to embed small binary files (like image icons or fonts) directly into HTML/CSS files (Data URIs), store complex binary payloads inside JSON APIs, or safely transmit data via legacy email protocols.",
+        },
+        {
+          question: "Does Base64 encoding increase file size?",
+          answer:
+            "Yes. Because Base64 uses 4 ASCII characters to represent every 3 bytes of raw binary data, encoding an image or file will predictably increase its size by approximately 33%.",
+        },
+        {
+          question: "Why does my Base64 string end with an equals sign (=)?",
+          answer:
+            "The '=' sign is used for padding. The Base64 specification requires the final output length to be a multiple of 4. If the raw data doesn't divide evenly, '=' signs are appended to fill the empty space, allowing the decoder to read it correctly.",
+        },
+        {
+          question: "Is my text or image data sent to a server?",
+          answer:
+            "No. All encoding and decoding happens locally in your web browser using JavaScript's native btoa() and atob() functions. We do not transmit, log, or save any of your text or files.",
         },
       ]}
     >

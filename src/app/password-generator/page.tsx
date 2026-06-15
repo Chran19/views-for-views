@@ -80,41 +80,54 @@ export default function PasswordGeneratorPage() {
       description="Generate strong, secure passwords with customizable length and character options. Uses cryptographic randomness for maximum security."
       slug="password-generator"
       howToUse={[
-        "Adjust the password length using the slider.",
-        "Toggle character types: uppercase, lowercase, numbers, symbols.",
-        "Click 'Generate' for a new password or copy the current one.",
-        "Use bulk generate to create multiple passwords at once.",
+        "Adjust the password length using the slider, ranging from 4 up to 128 characters.",
+        "Toggle specific character types on or off: uppercase letters, lowercase letters, numbers, and symbols.",
+        "Check 'Exclude Ambiguous' to remove characters that look similar (like 'l', '1', 'O', and '0').",
+        "Click the circular '↻' button to instantly generate a new random password.",
+        "Use the visual strength indicator to ensure your configuration is highly secure.",
+        "Use the Bulk Generate feature at the bottom to create dozens of passwords instantly for team setups or massive resets.",
       ]}
       features={[
-        "Cryptographically secure random generation",
-        "Customizable length (4-128 characters)",
-        "Toggle character types",
-        "Password strength indicator",
-        "One-click copy to clipboard",
-        "Bulk password generation",
-        "Works completely offline",
-        "No passwords stored anywhere",
+        "Cryptographically secure random generation using the Web Crypto API",
+        "Highly customizable length ranging from 4 up to 128 characters",
+        "Toggle character types: Uppercase, Lowercase, Numbers, and Special Symbols",
+        "Visual password strength indicator based on complexity and entropy",
+        "Option to exclude ambiguous characters (i, l, 1, L, o, 0, O) to prevent typing mistakes",
+        "One-click copy to clipboard functionality",
+        "Bulk password generation tool for IT admins generating up to 100 passwords at once",
+        "Works completely offline - ensuring absolute privacy and security",
+        "Zero-knowledge architecture: no passwords are ever stored, logged, or transmitted",
       ]}
       faqs={[
         {
-          question: "Are the generated passwords truly random?",
+          question: "How do password generators work?",
           answer:
-            "Yes! We use the Web Crypto API (crypto.getRandomValues) which provides cryptographically secure random numbers, the same standard used by security applications.",
+            "Our password generator uses the browser's cryptographically secure algorithms (Web Crypto API) to generate random sequences of characters (letters, numbers, symbols) that are mathematically impossible to predict or crack via brute force.",
         },
         {
-          question: "Are my passwords stored or sent anywhere?",
+          question: "Are online password generators safe?",
           answer:
-            "No. All password generation happens entirely in your browser. We never store, transmit, or log any generated passwords.",
-        },
-        {
-          question: "How long should my password be?",
-          answer:
-            "We recommend at least 16 characters for strong security. For maximum security, use 20+ characters with all character types enabled.",
+            "Yes, provided they generate passwords locally. Our tool generates your password entirely on your local device inside your browser. We do not use servers to generate the password, meaning nothing is ever transmitted over the internet or logged in a database.",
         },
         {
           question: "What makes a password strong?",
           answer:
-            "A strong password is long (16+ characters), uses a mix of uppercase, lowercase, numbers, and symbols, and is randomly generated rather than based on dictionary words.",
+            "A strong password is typically at least 16 characters long, completely unique to each account, and contains a complex mix of uppercase/lowercase letters, numbers, and special characters. It should not contain predictable patterns, birthdays, or dictionary words.",
+        },
+        {
+          question: "Why should I use a password generator instead of making my own?",
+          answer:
+            "Human-generated passwords often follow predictable patterns (like replacing 'a' with '@' or appending '123' to a common word). Hackers use dictionaries and automated scripts that crack these patterns in seconds. A generated password has high entropy, making it immune to these attacks.",
+        },
+        {
+          question: "Do I need a password manager if I use a generator?",
+          answer:
+            "Yes! Because cryptographically secure passwords look like 'Xy7$kP9!mQv2L@z', they are impossible to memorize. You should use a trusted password manager (like Bitwarden, 1Password, or your browser's built-in manager) to store and autofill them for you.",
+        },
+        {
+          question: "What does 'Exclude Ambiguous' do?",
+          answer:
+            "Ambiguous characters are letters and numbers that look similar depending on the font, such as a lowercase 'l', a capital 'I', and the number '1', or the letter 'O' and the number '0'. Excluding them makes it much easier to manually type the password if needed.",
         },
       ]}
     >

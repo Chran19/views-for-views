@@ -74,34 +74,47 @@ export default function CaseConverterPage() {
       description="Convert text instantly to UPPERCASE, lowercase, Title Case, camelCase, snake_case, and more. Free online tool with live character count."
       slug="case-converter"
       howToUse={[
-        "Type or paste your text into the input box.",
-        "Click any of the case conversion buttons (e.g., UPPERCASE, Title Case).",
-        "The text will instantly update to the selected format.",
-        "Click the 'Copy' button to copy the converted text to your clipboard.",
+        "Type or paste your text directly into the main input box.",
+        "Select your desired text format from the buttons below (e.g., 'Sentence case', 'Title Case', 'UPPER CASE').",
+        "The text will instantly transform without reloading the page.",
+        "Check the real-time word count and character count in the bottom right corner.",
+        "Click the 'Copy to Clipboard' button to instantly grab your newly formatted text.",
+        "Click 'Clear' if you want to wipe the input box and start over.",
       ]}
       features={[
-        "Instant text case conversion",
-        "Supports Sentence case, Title Case, UPPERCASE, lowercase",
-        "Developer formats: camelCase, PascalCase, snake_case, kebab-case",
-        "Live character and word count",
-        "One-click copy to clipboard",
-        "100% secure - everything runs locally in your browser",
+        "Standard formatting: Sentence case, lower case, UPPER CASE, and Title Case",
+        "Programming variables: camelCase, PascalCase, snake_case, and kebab-case",
+        "Real-time live word and character counting as you type",
+        "Instantly fixes accidental CAPS LOCK text",
+        "One-click copy to clipboard for lightning-fast workflows",
+        "100% Client-side processing - ensuring absolute privacy of your text",
+        "Works completely offline with zero server delays",
       ]}
       faqs={[
         {
-          question: "What is Title Case?",
+          question: "What is a case converter tool?",
           answer:
-            "Title Case capitalizes the first letter of every word. It is commonly used for article titles, book titles, and headings.",
+            "A case converter is a free online utility that allows you to instantly change the capitalization of text into formats like UPPERCASE, lowercase, Title Case, or Sentence case without manually re-typing it.",
         },
         {
-          question: "What is camelCase?",
+          question: "What is the difference between Title Case and Sentence case?",
           answer:
-            "camelCase is a naming convention often used in programming where the first letter of each word is capitalized except for the first word, and all spaces are removed (e.g., 'thisIsCamelCase').",
+            "Title Case capitalizes the first letter of major words while keeping minor words (like 'and', 'the', 'of') lowercase. Sentence case only capitalizes the very first letter of the sentence, and the first letter after periods or exclamation marks, just like a standard book.",
         },
         {
-          question: "Is my text sent to a server?",
+          question: "What are programming specific cases like camelCase?",
           answer:
-            "No, all text conversions happen entirely within your browser. None of your text is ever uploaded or saved, ensuring complete privacy.",
+            "Developers use specific formats so computers can read multi-word variables without spaces. 'camelCase' capitalizes the first letter of every word except the first (e.g., thisIsCamelCase). 'snake_case' uses underscores (this_is_snake_case). 'kebab-case' uses hyphens (this-is-kebab-case).",
+        },
+        {
+          question: "Is it safe to paste sensitive documents here?",
+          answer:
+            "Yes! Most online text tools send your data to a server to process it. Our tool is different; it uses local JavaScript to format your text entirely inside your browser. Your text never leaves your device.",
+        },
+        {
+          question: "How do I fix accidental CAPS LOCK text?",
+          answer:
+            "Simply paste your accidental ALL CAPS text into the box and click the 'Sentence case' or 'lower case' button. It will instantly fix the capitalization for you.",
         },
       ]}
     >

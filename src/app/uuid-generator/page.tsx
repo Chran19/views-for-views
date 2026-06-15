@@ -45,41 +45,54 @@ export default function UuidGeneratorPage() {
       description="Generate random UUID v4 identifiers instantly. Bulk generate up to 100 UUIDs and copy them with one click."
       slug="uuid-generator"
       howToUse={[
-        "Click 'Generate' to create a new UUID.",
-        "Adjust the count to generate multiple UUIDs at once.",
-        "Click on any UUID to copy it to your clipboard.",
-        "Use 'Copy All' to copy all generated UUIDs.",
+        "To generate a single UUID, simply click the 'Generate' button.",
+        "If you need multiple IDs for database seeding, enter a number (up to 100) in the 'Count' field before clicking Generate.",
+        "Toggle 'Uppercase' to format the output with capital letters (e.g., A-F instead of a-f).",
+        "Toggle 'Include Braces' to wrap your UUIDs in curly brackets like {xxxxxxxx-xxxx-xxxx...}.",
+        "Uncheck 'Include Hyphens' to generate a raw 32-character hexadecimal string.",
+        "Click on any individual generated UUID in the list to instantly copy it to your clipboard.",
+        "Click 'Copy All' to copy the entire batch of generated UUIDs separated by newlines.",
       ]}
       features={[
-        "UUID v4 generation (RFC 4122)",
-        "Bulk generate up to 100 UUIDs",
-        "One-click copy individual UUIDs",
-        "Copy all UUIDs at once",
-        "Cryptographically secure",
-        "Works completely offline",
-        "No UUIDs stored anywhere",
-        "Instant generation",
+        "Generates standard, RFC 4122 compliant UUID Version 4 (Random) identifiers",
+        "Bulk generation support — create up to 100 UUIDs instantly",
+        "Cryptographically secure generation using the browser's Web Crypto API",
+        "Toggle uppercase or lowercase hexadecimal characters",
+        "Option to include or remove standard hyphens (dashes)",
+        "Option to wrap UUIDs in curly braces for specific programming languages",
+        "One-click copy for individual IDs or bulk copy for the entire list",
+        "100% Client-Side — no backend servers, ensuring your IDs are completely private",
       ]}
       faqs={[
         {
           question: "What is a UUID?",
           answer:
-            "A UUID (Universally Unique Identifier) is a 128-bit identifier that is unique across all devices and time. UUID v4 uses random numbers, making collisions virtually impossible.",
+            "A UUID (Universally Unique Identifier) is a 128-bit number used to uniquely identify objects or entities on the internet or in databases. A standard UUID is a 36-character string of letters and numbers separated by hyphens (e.g., 123e4567-e89b-12d3-a456-426614174000).",
         },
         {
-          question: "Are these UUIDs truly unique?",
+          question: "What is the difference between a UUID and a GUID?",
           answer:
-            "Yes! UUID v4 uses cryptographic random numbers. The probability of generating duplicate UUIDs is astronomically low — about 1 in 5.3 × 10^36.",
+            "Practically, they are exactly the same thing. GUID (Globally Unique Identifier) is simply the term developed and used by Microsoft, while UUID is the standard term used by the rest of the software engineering world (RFC 4122).",
         },
         {
-          question: "What format are the UUIDs in?",
+          question: "Are UUIDs truly unique and safe from collisions?",
           answer:
-            "The UUIDs follow the standard format: xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx, where '4' indicates version 4 and 'y' is one of 8, 9, a, or b.",
+            "Yes! UUID version 4 uses cryptographically secure random numbers. The probability of generating a duplicate UUID is astronomically low. To put it in perspective, you would need to generate 1 billion UUIDs every second for 85 years to have a 50% chance of a single collision.",
         },
         {
-          question: "When should I use UUIDs?",
+          question: "Why use a UUID instead of an auto-incrementing integer?",
           answer:
-            "UUIDs are commonly used as database primary keys, API identifiers, session tokens, and anywhere you need a unique identifier without a central authority.",
+            "Auto-incrementing integers (like 1, 2, 3) require a central database to keep track of the last number used. UUIDs can be generated independently on any computer, anywhere in the world, without checking a central database, making them perfect for distributed systems, microservices, and offline apps.",
+        },
+        {
+          question: "Can I generate multiple UUIDs at once?",
+          answer:
+            "Yes, our bulk UUID generator allows you to create up to 100 unique identifiers simultaneously. This is highly useful for developers mocking API responses, seeding databases, or generating test data.",
+        },
+        {
+          question: "Are UUIDs secure enough to use as passwords or tokens?",
+          answer:
+            "No. UUIDs are identifiers, not secrets. While they are very hard to guess, they were not designed for security. For session tokens, API keys, or passwords, you should use our dedicated Password Generator or specific cryptographic token generators.",
         },
       ]}
     >

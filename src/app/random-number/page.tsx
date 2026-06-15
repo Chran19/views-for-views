@@ -73,34 +73,51 @@ export default function RandomNumberPage() {
       description="Generate random numbers instantly. Set your minimum and maximum limits, pick multiple numbers at once, and optionally prevent duplicates."
       slug="random-number"
       howToUse={[
-        "Enter your desired Minimum and Maximum values (e.g., 1 to 100).",
-        "Select how many numbers you want to generate at once.",
-        "Check 'Prevent duplicates' if you are doing a giveaway or raffle.",
-        "Click 'Generate Numbers' to see your results instantly.",
+        "Enter your desired Minimum and Maximum values (e.g., 1 to 100, or -50 to 50).",
+        "Select exactly how many random numbers you want to generate at once.",
+        "Check 'Prevent duplicates' if you are doing a giveaway, raffle, or drawing names from a hat.",
+        "Click the large 'Generate Numbers' button.",
+        "The numbers will instantly appear in the Results box.",
+        "Click 'Copy All' to copy the generated numbers directly to your clipboard.",
       ]}
       features={[
-        "Generate numbers within any custom range",
-        "Pick multiple numbers at the same time",
-        "Option to prevent duplicate numbers (unique results)",
-        "Handles huge number ranges effortlessly",
-        "One-click copy to clipboard",
+        "Generate random numbers within any custom range (including negatives)",
+        "Pick multiple numbers at the same time (up to 10,000 at once)",
+        "Option to prevent duplicate numbers for strict raffles and lotteries",
+        "Advanced algorithm handles huge number ranges effortlessly",
+        "Clean, visual display of results with one-click copy to clipboard",
         "Works 100% offline securely in your browser",
       ]}
       faqs={[
         {
-          question: "Are these numbers truly random?",
+          question: "How does a random number generator work?",
           answer:
-            "This tool uses the browser's built-in Math.random() function, which provides pseudo-random numbers that are statistically random enough for nearly all casual uses like giveaways, games, and lotteries.",
+            "Our online tool uses the browser's built-in Math.random() algorithm to generate pseudo-random numbers. It takes these mathematical outputs and mathematically scales them to precisely fit between your chosen Minimum and Maximum values.",
+        },
+        {
+          question: "What is the difference between true random and pseudo-random?",
+          answer:
+            "Pseudo-Random Number Generators (PRNGs), like this tool, use mathematical formulas to produce sequences that appear random. True Random Number Generators (TRNGs) use physical hardware phenomena (like atmospheric noise or radioactive decay) to generate absolute randomness.",
+        },
+        {
+          question: "Are these computer-generated numbers truly random?",
+          answer:
+            "While they are technically pseudo-random, they are statistically random enough for nearly all casual, everyday uses. This tool is perfect for selecting giveaway winners, playing games, simulating dice rolls, and creating lottery numbers.",
         },
         {
           question: "Can I generate negative random numbers?",
           answer:
-            "Yes! You can set the Minimum value to a negative number (e.g., -100 to 100).",
+            "Yes! You can set the Minimum value to a negative number and the Maximum to a positive number (e.g., -100 to +100). The algorithm will seamlessly generate numbers across the zero threshold.",
         },
         {
           question: "Why do I get an error when preventing duplicates?",
           answer:
-            "If you ask for 10 unique numbers between 1 and 5, the tool will show an error because there are only 5 possible unique numbers in that range.",
+            "If you ask the tool to generate 10 unique numbers between 1 and 5, it will throw an error because there are mathematically only 5 possible unique numbers in that range. You must increase your range or decrease your count.",
+        },
+        {
+          question: "Are random number generators secure?",
+          answer:
+            "Standard web RNGs are great for utilities but are not considered 'Cryptographically Secure' (CSPRNG). If you need to generate high-security passwords, encryption keys, or secure tokens, use our dedicated Password Generator tool instead.",
         },
       ]}
     >

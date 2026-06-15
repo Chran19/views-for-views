@@ -74,41 +74,54 @@ export default function WordCounterPage() {
       description="Count words, characters, sentences, and paragraphs instantly. Get reading time and speaking time estimates for your text."
       slug="word-counter"
       howToUse={[
-        "Type or paste your text into the text area below.",
-        "View real-time word, character, sentence, and paragraph counts.",
-        "Check the estimated reading and speaking times.",
-        "Use the clear button to reset and start over.",
+        "Type or paste your text directly into the main text area below.",
+        "View real-time word, character, sentence, and paragraph counts updated instantly as you type.",
+        "Check the estimated reading time (based on 225 words per minute) to see how long it takes to read your article.",
+        "Check the speaking time (based on 150 words per minute) which is perfect for speech writing or presentations.",
+        "Use the Keyword Density tool automatically generated at the bottom to optimize your SEO content.",
+        "Click the clear button to instantly reset all metrics and start a new document.",
       ]}
       features={[
-        "Real-time word counting",
-        "Character count with and without spaces",
-        "Sentence and paragraph counting",
-        "Reading time estimation (225 wpm)",
-        "Speaking time estimation (150 wpm)",
-        "Works completely offline",
-        "No data sent to any server",
-        "Mobile-friendly interface",
+        "Real-time word counting without any delay or page reloads",
+        "Character count with and without spaces for strict social media limits (X/Twitter, LinkedIn)",
+        "Sentence and paragraph counting for readability analysis",
+        "Accurate Reading time estimation (225 wpm average adult speed)",
+        "Speaking time estimation (150 wpm average presentation speed)",
+        "Built-in Keyword Density analyzer to help you avoid keyword stuffing",
+        "Works completely offline - no internet connection required after loading",
+        "100% Privacy - your text is processed in your browser and never sent to any server",
+        "Mobile-friendly interface that works perfectly on iOS and Android devices",
       ]}
       faqs={[
         {
+          question: "Does word count matter for SEO?",
+          answer:
+            "While Google has stated that word count is not a direct ranking factor, comprehensive, high-quality content tends to rank better. The ideal word count depends on user intent; if a topic requires 2,000 words to be fully answered, longer is better. If it can be answered in 300 words, don't pad it with fluff.",
+        },
+        {
           question: "How does the word counter work?",
           answer:
-            "The word counter splits your text by whitespace to count words. Characters are counted individually, sentences are split by period, exclamation, and question marks, and paragraphs are separated by blank lines.",
+            "Our word counter uses advanced JavaScript algorithms to split your text by whitespace and punctuation to count words. Characters are counted individually, sentences are detected by periods, exclamation, and question marks, and paragraphs are separated by blank lines.",
         },
         {
           question: "Is my text stored or sent anywhere?",
           answer:
-            "No. All processing happens entirely in your browser. Your text never leaves your device.",
+            "Absolutely not. All text processing happens entirely within your local browser. Your data never leaves your device, ensuring complete privacy for sensitive documents or proprietary content.",
         },
         {
           question: "How is reading time calculated?",
           answer:
-            "Reading time is calculated based on an average reading speed of 225 words per minute, which is the standard for adult readers.",
+            "Reading time is calculated based on the widely accepted average reading speed of 225 words per minute for adult readers. Speaking time uses a slower metric of 150 words per minute to account for pauses and articulation.",
         },
         {
           question: "Can I use this for essays and assignments?",
           answer:
-            "Yes! This tool is perfect for checking word counts for essays, blog posts, social media content, and any other writing.",
+            "Yes! This tool is perfect for students checking essay word counts, bloggers optimizing SEO content, authors tracking manuscript progress, and social media managers checking character limits.",
+        },
+        {
+          question: "What is keyword density?",
+          answer:
+            "Keyword density is the percentage of times a specific word appears in your text compared to the total word count. It helps SEO professionals ensure they are targeting the right terms without engaging in spammy 'keyword stuffing'.",
         },
       ]}
     >

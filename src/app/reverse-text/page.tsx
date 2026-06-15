@@ -53,29 +53,45 @@ export default function ReverseTextPage() {
       description="Reverse text backwards, flip word order, or reverse the order of lines instantly. Supports emojis and complex characters."
       slug="reverse-text"
       howToUse={[
-        "Paste your text into the Original Text box.",
-        "Choose what you want to reverse: Text (backwards), Word order, or Line order.",
-        "Click 'Reverse'.",
-        "The flipped text will appear in the Output box.",
+        "Paste your paragraph, sentence, or list into the 'Original Text' box.",
+        "Select your desired mode: 'Reverse Text' (backwards letters), 'Reverse Wording' (swaps word positions), or 'Reverse Line Order'.",
+        "Click the large 'Reverse' button at the bottom.",
+        "The perfectly flipped text will instantly generate in the output box.",
+        "Click 'Copy Result' to copy the text to your clipboard for Instagram, gaming, or coding.",
       ]}
       features={[
-        "Reverse text character by character (txet sdrawkcab)",
-        "Reverse word order (order word Reverse)",
-        "Reverse line order (bottom line becomes top line)",
-        "Safe emoji handling (won't break emojis into garbage characters)",
-        "One-click copy to clipboard",
-        "100% secure - everything runs locally in your browser",
+        "Reverse text character by character (e.g., 'Hello' becomes 'olleH')",
+        "Reverse word order while keeping letters intact (e.g., 'Hello World' becomes 'World Hello')",
+        "Reverse line order (flips a list upside down so the bottom item is first)",
+        "Advanced surrogate pair handling ensures Emojis (🔥) don't break or glitch",
+        "Lightning-fast processing with zero character limits",
+        "100% secure client-side execution—your data is entirely private",
       ]}
       faqs={[
         {
-          question: "Can it reverse emojis properly?",
+          question: "What is a reverse text generator used for?",
           answer:
-            "Yes! Standard text reversers often break emojis because emojis are made up of multiple hidden characters (surrogate pairs). This tool uses modern JavaScript features to safely reverse emojis without breaking them.",
+            "Reverse text generators are incredibly popular for social media (creating unique Instagram bios or Twitter posts), creating secret cryptic messages, generating puzzle hints, or for developers debugging array data and string reversals.",
         },
         {
-          question: "What is 'Reverse Word Order'?",
+          question: "What is the difference between Reverse Text and Reverse Word Order?",
           answer:
-            "If you type 'Hello World', reversing the text makes it 'dlroW olleH'. Reversing the word order makes it 'World Hello'.",
+            "If you enter the sentence 'I love pizza'. 'Reverse Text' literally flips every character backwards, resulting in 'azzip evol I'. 'Reverse Word Order' simply swaps the positions of the words, resulting in 'pizza love I'.",
+        },
+        {
+          question: "Is reverse text the same as mirror text?",
+          answer:
+            "No. Reverse text simply flips the order of standard letters backwards (from right to left). Mirror text actually uses special Unicode symbols to make the letters themselves look physically flipped horizontally or upside down.",
+        },
+        {
+          question: "Will reversing text break my emojis?",
+          answer:
+            "In poorly coded tools, yes. Emojis are complex 'surrogate pairs' made of multiple hidden characters. If you reverse them blindly, the emoji breaks into garbage text. Our tool uses advanced array mapping to safely reverse text while keeping emojis perfectly intact.",
+        },
+        {
+          question: "How do I reverse a list from bottom to top?",
+          answer:
+            "Simply paste your list into the input box and click the 'Reverse Line Order' button. This will instantly flip the entire list upside down without changing the spelling of the words themselves.",
         },
       ]}
     >

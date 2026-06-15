@@ -120,41 +120,55 @@ export default function AgeCalculatorPage() {
       description="Calculate your exact age in years, months, and days. Find out your next birthday countdown, day of birth, and zodiac sign."
       slug="age-calculator"
       howToUse={[
-        "Enter your date of birth using the date picker.",
-        "Click 'Calculate Age' to see your results.",
-        "View your exact age, total days lived, and more.",
-        "Check your zodiac sign and next birthday countdown.",
+        "Click the date input field to open the native calendar picker on your device.",
+        "Select your exact date of birth (Year, Month, and Day).",
+        "Click the 'Calculate Age' button to process the dates instantly.",
+        "View your chronological age broken down into years, months, and days.",
+        "Check the statistics grid to see your total days lived, total weeks, and total months.",
+        "Look at the countdown to see exactly how many days are left until your next birthday.",
+        "Find out your astrological Zodiac sign and fun trivia like your age in 'Dog Years'.",
       ]}
       features={[
-        "Exact age in years, months, and days",
-        "Total days and weeks lived",
-        "Day of birth (e.g., Monday)",
-        "Next birthday countdown",
-        "Zodiac sign detection",
-        "Works completely offline",
-        "No data sent anywhere",
-        "Instant calculation",
+        "Calculates exact chronological age in years, months, and days",
+        "Accounts for complex date math including leap years and varying month lengths",
+        "Calculates total elapsed days, weeks, and months since birth",
+        "Displays the day of the week you were born on (e.g., Monday, Tuesday)",
+        "Live countdown timer indicating exact days until your next birthday",
+        "Automatic Western Zodiac sign detection with emoji representation",
+        "Calculates your approximate age in 'Dog Years' (1 human year = 7 dog years)",
+        "100% Privacy guaranteed - date processing happens locally in your browser",
+        "No servers involved, meaning your birth date is never recorded or tracked",
       ]}
       faqs={[
         {
-          question: "How is the age calculated?",
+          question: "How do I calculate my exact age?",
           answer:
-            "Age is calculated by comparing your date of birth with today's date, accounting for varying month lengths and leap years.",
+            "To calculate your exact age, our tool compares your date of birth with today's current date. It subtracts the years, then adjusts for the exact months and days, taking into account varying month lengths (like February's 28 days) and leap years.",
         },
         {
-          question: "Does this account for leap years?",
+          question: "Does the age calculator account for leap years?",
           answer:
-            "Yes! The calculation uses JavaScript's Date object which correctly handles leap years and varying month lengths.",
+            "Yes! The calculation uses standard chronological time mapping. It perfectly accounts for leap years, meaning every extra February 29th you have lived through is accurately counted in your 'Total Days' metric.",
+        },
+        {
+          question: "What is the difference between my chronological age and my biological age?",
+          answer:
+            "Chronological age is the exact amount of time you have been alive since birth, which is what this calculator measures. Biological age (or physiological age) refers to how your cells and body function compared to average populations, which can be influenced by diet, exercise, and genetics.",
+        },
+        {
+          question: "How do you calculate age as of a specific date?",
+          answer:
+            "Currently, this calculator compares your birth date against today's real-time date automatically. It is perfect for answering 'How old am I today?'.",
+        },
+        {
+          question: "Is my birth date saved or sent to a server?",
+          answer:
+            "Absolutely not. Dates of birth are considered sensitive personal data. This tool processes the calculation entirely on your device using Client-Side JavaScript. We do not store, track, or transmit your birth date anywhere.",
         },
         {
           question: "How is the zodiac sign determined?",
           answer:
-            "Your zodiac sign is determined by your birth month and day, based on the traditional Western zodiac date ranges.",
-        },
-        {
-          question: "What is the reading time based on?",
-          answer:
-            "Reading time is based on the average adult reading speed of approximately 225 words per minute.",
+            "Your zodiac sign is determined strictly by your birth month and day, based on the traditional Western astrological calendar (e.g., Aries, Taurus, Gemini).",
         },
       ]}
     >

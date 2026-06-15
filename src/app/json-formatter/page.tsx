@@ -89,41 +89,55 @@ export default function JsonFormatterPage() {
       description="Format, validate, and beautify JSON data online. Minify or prettify JSON with syntax highlighting and error detection."
       slug="json-formatter"
       howToUse={[
-        "Paste your JSON data into the input field on the left.",
-        "Click 'Format' to prettify or 'Minify' to compress.",
-        "If there are errors, they will be shown below the input.",
-        "Copy the formatted output using the 'Copy' button.",
+        "Paste your raw JSON string or data directly into the left Input field.",
+        "Alternatively, click 'Upload JSON' to select a local .json file from your computer.",
+        "Select your preferred indentation size (2 spaces or 4 spaces) from the top dropdown.",
+        "Click the 'Format' button to instantly beautify and properly indent the JSON data.",
+        "Click the 'Minify' button to strip all whitespace and compress the JSON data into a single line.",
+        "If your JSON contains syntax errors (like missing quotes or trailing commas), an error message will display highlighting the issue.",
+        "Once formatted, click 'Copy' to copy the result, or 'Download JSON' to save it as a local file.",
       ]}
       features={[
-        "JSON formatting & prettifying",
-        "JSON minification",
-        "Syntax error detection",
-        "Adjustable indentation (2 or 4 spaces)",
+        "Advanced JSON formatting and prettifying with perfect indentation",
+        "Instant JSON minification and compression for production environments",
+        "Strict JSON syntax error detection and validation with helpful error messages",
+        "Adjustable indentation settings (supports 2 or 4 spaces)",
+        "Local file upload support for formatting massive JSON documents",
+        "Export functionality to download the formatted output as a .json file",
         "One-click copy to clipboard",
-        "Sample JSON data for testing",
-        "Works completely offline",
-        "No data sent to any server",
+        "100% Client-Side Processing ensures maximum privacy and security",
+        "Works completely offline with no API calls or server requests",
       ]}
       faqs={[
         {
-          question: "What is JSON?",
+          question: "What is a JSON formatter?",
           answer:
-            "JSON (JavaScript Object Notation) is a lightweight data format used for storing and exchanging data. It is easy for humans to read and write and easy for machines to parse and generate.",
+            "A JSON formatter (also known as a JSON beautifier or JSON pretty printer) is a tool that takes messy, unreadable, or minified JSON data and organizes it with proper line breaks, spacing, and indentation, making it easy for humans to read and debug.",
         },
         {
-          question: "What does formatting JSON do?",
+          question: "How do I format minified JSON?",
           answer:
-            "Formatting (or prettifying) JSON adds proper indentation and line breaks, making it much easier to read and understand the structure of the data.",
+            "Simply paste your compressed, single-line minified JSON string into the input box and click 'Format'. The tool will automatically parse the string and rebuild it with perfect indentation.",
+        },
+        {
+          question: "Is it safe to use online JSON formatters?",
+          answer:
+            "Many online tools send your pasted JSON to a remote backend server, which is a massive security risk if your data contains API keys, passwords, or PII. Our tool is 100% safe because it processes everything client-side in your browser. Your JSON never leaves your device.",
+        },
+        {
+          question: "How can I validate my JSON to check for syntax errors?",
+          answer:
+            "Our tool automatically validates your JSON when you click 'Format'. If you missed a comma, forgot a quotation mark, or left a trailing comma, the parser will instantly catch the error and display an alert below the input box.",
         },
         {
           question: "What does minifying JSON do?",
           answer:
-            "Minifying removes all unnecessary whitespace, making the JSON data as compact as possible. This is useful for reducing file size in production.",
+            "Minifying JSON removes all unnecessary whitespace, line breaks, and tabs. This compresses the data, making the file size as small as possible, which is highly recommended for optimizing API payloads in production web applications.",
         },
         {
-          question: "Is my JSON data secure?",
+          question: "What is the difference between JSON and XML?",
           answer:
-            "Yes. All processing happens entirely in your browser. Your JSON data never leaves your device.",
+            "JSON (JavaScript Object Notation) is a lightweight, key-value data format that is natively understood by JavaScript. XML is a much older, heavier markup language that relies on opening and closing tags. JSON is faster to parse and vastly preferred in modern REST APIs.",
         },
       ]}
     >

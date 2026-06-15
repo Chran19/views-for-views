@@ -62,34 +62,52 @@ export default function RemoveDuplicateLinesPage() {
       description="Clean up your text lists by instantly removing duplicate lines. Supports case-insensitivity, trimming whitespace, and removing empty lines."
       slug="remove-duplicate-lines"
       howToUse={[
-        "Paste your list of text into the input box.",
-        "Select your desired options (e.g., Case Sensitive, Trim whitespace).",
-        "Click 'Remove Duplicates'.",
-        "The cleaned list will appear in the output box along with exact statistics of how many lines were removed.",
+        "Paste your raw list of text into the 'Original Text' input box.",
+        "Configure your formatting rules using the checkboxes above (e.g., 'Trim whitespace').",
+        "Click the 'Remove Duplicates' button.",
+        "Your deduplicated list will instantly generate in the 'Cleaned Text' box.",
+        "Review the statistics at the bottom to see exactly how many duplicate lines were removed.",
+        "Click 'Copy Result' to save your clean list to your clipboard.",
       ]}
       features={[
-        "Instantly remove identical lines from any text or list",
-        "Optionally trim leading and trailing whitespace before comparing",
-        "Option to ignore letter casing (treat 'Apple' and 'apple' as duplicates)",
-        "Automatically remove empty or blank lines",
-        "Clear statistics showing exactly how many lines were deleted",
-        "100% secure - everything runs locally in your browser",
+        "Instantly remove identical entries from massive text lists and databases",
+        "Advanced 'Trim whitespace' ensures hidden spaces don't bypass duplication checks",
+        "Optional Case-Insensitivity treats 'Email@Test.com' and 'email@test.com' as duplicates",
+        "Automatically strips blank or empty lines to compress your data",
+        "Maintains original list order while stripping out the repeats",
+        "Processes thousands of lines in milliseconds via local browser sets",
+        "100% secure client-side execution—your lists never touch a server",
       ]}
       faqs={[
         {
+          question: "How do I remove duplicate lines from a text file?",
+          answer:
+            "Simply copy the contents of your text file, paste it into our Original Text box, and hit 'Remove Duplicates'. The tool will automatically scan every line, discard identical repeats, and output a clean, consolidated list you can copy back to your file.",
+        },
+        {
+          question: "Does this tool preserve the original order of my list?",
+          answer:
+            "Yes. Unlike some database deduplicators that scramble data, our tool scans from top to bottom. It keeps the very first instance of a line exactly where it was and simply deletes any subsequent matches it finds below it.",
+        },
+        {
           question: "What does 'Trim whitespace' do?",
           answer:
-            "If you have a line that says 'Apple ' (with a space at the end) and another that says 'Apple', they are technically different. Trimming whitespace removes invisible spaces so they are properly detected as duplicates.",
+            "Often, copying data from Excel or PDFs adds invisible spaces to the end of lines. If Line 1 is 'Apple' and Line 2 is 'Apple ' (with a trailing space), they look identical but are technically different. Trimming removes these invisible spaces so true duplicates are caught.",
         },
         {
-          question: "Are empty lines considered duplicates?",
+          question: "Is this tool case-sensitive?",
           answer:
-            "Yes, if you have multiple empty lines, all but one will be removed. However, if you check 'Remove empty lines', all of them will be deleted completely.",
+            "By default, yes ('Apple' and 'apple' are treated as two different lines). However, you can uncheck the 'Case sensitive' box to force the tool to treat all capitalization variations as duplicates.",
         },
         {
-          question: "Can this handle very large lists?",
+          question: "Is my private data safe here?",
           answer:
-            "Yes! This tool uses highly optimized Set data structures in JavaScript, allowing it to easily process lists with tens of thousands of lines in milliseconds.",
+            "Absolutely. Whether you are cleaning email marketing lists, server logs, or sensitive databases, your data is 100% private. All processing happens locally inside your browser via JavaScript. No data is ever uploaded or saved.",
+        },
+        {
+          question: "Can this handle large datasets?",
+          answer:
+            "Yes, this tool is highly optimized using JavaScript 'Set' data structures, allowing it to process and deduplicate lists containing hundreds of thousands of lines in milliseconds without crashing your browser.",
         },
       ]}
     >

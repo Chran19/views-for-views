@@ -73,41 +73,54 @@ export default function PercentageCalculatorPage() {
       description="Calculate percentages easily — find X% of Y, percentage increase/decrease, and more with this free online tool."
       slug="percentage-calculator"
       howToUse={[
-        "Select a calculation mode from the tabs above.",
-        "Enter the required values in the input fields.",
-        "Click 'Calculate' to see the result.",
-        "Switch between modes for different percentage calculations.",
+        "Select the type of calculation you want to perform from the four tabs at the top.",
+        "To find a percentage of a number, select 'What is X% of Y?'.",
+        "To find the ratio between two numbers, select 'X is what % of Y?'.",
+        "To calculate a markup or tax, select 'Percentage Increase'.",
+        "To calculate a discount or sale price, select 'Percentage Decrease'.",
+        "Enter your numbers into the two input fields.",
+        "Click the 'Calculate' button to instantly see the mathematical result highlighted below.",
       ]}
       features={[
-        "Find X% of any number",
-        "Calculate what percentage X is of Y",
-        "Percentage increase calculation",
-        "Percentage decrease calculation",
-        "Instant results",
-        "Clean and simple interface",
-        "Works completely offline",
-        "No data sent anywhere",
+        "Four calculation modes: Percentage of, Ratio to Percentage, Increase, and Decrease",
+        "Find X% of any number instantly (great for tips and taxes)",
+        "Calculate what percentage X is of Y (great for test scores and grades)",
+        "Percentage increase calculation (great for profit margins and markups)",
+        "Percentage decrease calculation (great for sale discounts and depreciation)",
+        "Handles decimals, large numbers, and fractional percentages with precision",
+        "Works completely offline - no internet connection required after loading",
+        "100% Privacy guaranteed - no data is sent to any server",
       ]}
       faqs={[
         {
-          question: "How do I calculate a percentage?",
+          question: "How do I calculate a percentage of a number?",
           answer:
-            "To find X% of Y, multiply Y by X and divide by 100. For example, 20% of 50 = (50 × 20) / 100 = 10.",
+            "To find a percentage of a number, multiply the number by the percentage and then divide by 100. Alternatively, convert the percentage to a decimal (e.g., 20% becomes 0.20) and multiply. For example, 20% of 80 is calculated as 80 × 0.20 = 16.",
         },
         {
-          question: "How do I calculate percentage increase?",
+          question: "What is the formula for percentage increase or decrease?",
           answer:
-            "Percentage increase formula: New Value = Original + (Original × Percentage / 100). For example, 100 increased by 25% = 100 + 25 = 125.",
+            "To calculate a percentage increase/decrease, use the formula: [(New Value - Original Value) / Original Value] × 100. If the result is positive, it's an increase. If it's negative, it's a decrease.",
         },
         {
-          question: "How do I find what percentage one number is of another?",
+          question: "How do you find what percentage one number is of another?",
           answer:
-            "Divide the part by the whole and multiply by 100. For example, 25 is what % of 200? → (25/200) × 100 = 12.5%.",
+            "Divide the part (the smaller number) by the whole (the larger number), and then multiply the result by 100. For example, to find out what percentage 15 is of 60: 15 / 60 = 0.25. Then, 0.25 × 100 = 25%.",
         },
         {
-          question: "What is the difference between percentage increase and decrease?",
+          question: "How do I calculate a tip or discount?",
           answer:
-            "Percentage increase adds a percentage of the original value, while percentage decrease subtracts it. Both use the original value as the base for calculation.",
+            "To calculate a tip or discount, simply find the percentage of the total. For a 15% tip on a $50 bill, use our 'What is X% of Y?' tool (15% of 50 = 7.5). To find the final price after a 20% discount on a $100 item, use our 'Percentage Decrease' tool (100 decreased by 20% = 80).",
+        },
+        {
+          question: "What exactly is a percentage?",
+          answer:
+            "A percentage is a number or ratio expressed as a fraction of 100, denoted by the '%' symbol. 'Percent' literally translates to 'per hundred'. So, 50% means 50 per 100, or half.",
+        },
+        {
+          question: "Can I use decimals in the percentage calculator?",
+          answer:
+            "Yes! Our calculator fully supports decimal values for both the numbers and the percentages. You can easily calculate highly specific figures like 4.25% of 1,299.99.",
         },
       ]}
     >
