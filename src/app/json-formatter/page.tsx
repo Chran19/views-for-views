@@ -62,6 +62,27 @@ export default function JsonFormatterPage() {
     setError("");
   };
 
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      if (ev.target?.result) setInput(ev.target.result.toString());
+    };
+    reader.readAsText(file);
+  };
+
+  const handleDownload = () => {
+    if (!output) return;
+    const blob = new Blob([output], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.download = "formatted.json";
+    link.href = url;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 100);
+  };
+
   return (
     <ToolLayout
       title="JSON Formatter"
@@ -128,6 +149,18 @@ export default function JsonFormatterPage() {
         >
           Load Sample
         </button>
+        <label className="cursor-pointer rounded-lg bg-muted px-4 py-2 text-sm font-medium text-foreground hover:bg-border">
+          Upload JSON
+          <input type="file" accept=".json" className="hidden" onChange={handleFileUpload} />
+        </label>
+        {output && (
+          <button
+            onClick={handleDownload}
+            className="rounded-lg bg-primary/10 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/20"
+          >
+            Download JSON
+          </button>
+        )}
         <div className="ml-auto flex items-center gap-2">
           <label className="text-sm text-muted-foreground">Indent:</label>
           <select

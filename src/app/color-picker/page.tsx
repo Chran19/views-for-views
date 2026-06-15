@@ -87,6 +87,11 @@ export default function ColorPickerPage() {
   const hsl = rgb ? rgbToHsl(rgb.r, rgb.g, rgb.b) : null;
   const contrast = getContrastRatio(color, contrastColor);
 
+  const generateRandomColor = () => {
+    const randomHex = Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+    setColor(`#${randomHex}`);
+  };
+
   const handleCopy = async (text: string, label: string) => {
     await navigator.clipboard.writeText(text);
     setCopied(label);
@@ -176,6 +181,12 @@ export default function ColorPickerPage() {
             className="w-32 rounded-lg border border-input-border bg-input px-3 py-2 text-center font-mono text-sm text-foreground focus:border-primary focus:outline-none"
             id="hex-input"
           />
+          <button
+            onClick={generateRandomColor}
+            className="rounded-lg bg-muted px-4 py-2 text-sm font-medium text-foreground hover:bg-border"
+          >
+            Random Color
+          </button>
         </div>
 
         {/* Color Values */}
