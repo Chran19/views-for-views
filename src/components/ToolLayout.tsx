@@ -169,7 +169,7 @@ export default function ToolLayout({
                   href={`/${tool.slug}`}
                   className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3 no-underline hover:bg-surface-hover hover:border-border-hover"
                 >
-                  <span className="text-xl">{tool.icon}</span>
+                  <span className="text-xl text-primary">{tool.icon}</span>
                   <div>
                     <div className="text-sm font-medium text-foreground">
                       {tool.name}
