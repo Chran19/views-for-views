@@ -17,7 +17,8 @@ export type ToolCategory =
   | "Developer Tools"
   | "Converter Tools"
   | "Utility Tools"
-  | "Time Tools";
+  | "Time Tools"
+  | "Image Tools";
 
 // SVG Helper for extremely clean inline icons
 const IconWrapper = ({ children }: { children: React.ReactNode }) => (
@@ -34,6 +35,7 @@ export const CATEGORY_ICONS: Record<ToolCategory, React.ReactNode> = {
   "Converter Tools": <IconWrapper><path d="M3 2v6h6"/><path d="M21 12A9 9 0 0 0 6 5.3L3 8"/><path d="M21 22v-6h-6"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/></IconWrapper>,
   "Utility Tools": <IconWrapper><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></IconWrapper>,
   "Time Tools": <IconWrapper><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></IconWrapper>,
+  "Image Tools": <IconWrapper><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></IconWrapper>,
 };
 
 export const tools: Tool[] = [
@@ -351,6 +353,51 @@ export const tools: Tool[] = [
     category: "Generator Tools",
     icon: <IconWrapper><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></IconWrapper>,
     keywords: ["truth or dare", "truth or dare generator", "party games", "random questions"],
+  },
+  {
+    slug: "image-compressor",
+    name: "Image Compressor",
+    description: "Compress JPG, PNG, and WEBP images instantly. Reduce file size locally in your browser without uploading to any server.",
+    shortDescription: "Compress images locally",
+    category: "Image Tools",
+    icon: <IconWrapper><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></IconWrapper>,
+    keywords: ["image compressor", "compress image", "reduce image size", "compress jpg", "compress png"],
+  },
+  {
+    slug: "image-resizer",
+    name: "Image Resizer",
+    description: "Resize images to custom dimensions online. Instantly change the width and height of any image without losing quality.",
+    shortDescription: "Resize images to custom width & height",
+    category: "Image Tools",
+    icon: <IconWrapper><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></IconWrapper>, // Maximize/Resize
+    keywords: ["image resizer", "resize image online", "change image dimensions", "scale image"],
+  },
+  {
+    slug: "png-to-jpg",
+    name: "PNG to JPG Converter",
+    description: "Instantly convert transparent PNG images to solid JPG format directly in your browser.",
+    shortDescription: "Convert PNG to JPG instantly",
+    category: "Image Tools",
+    icon: <IconWrapper><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M11 9h4a2 2 0 0 0 0-4h-4v8"/><path d="M7 15v-4h2"/><path d="M21 15v-4H17v8"/></IconWrapper>, // J P G
+    keywords: ["png to jpg", "convert to jpg", "png converter", "image format converter"],
+  },
+  {
+    slug: "jpg-to-png",
+    name: "JPG to PNG Converter",
+    description: "Losslessly convert standard JPG/JPEG images into the high-quality PNG format online.",
+    shortDescription: "Convert JPG to PNG losslessly",
+    category: "Image Tools",
+    icon: <IconWrapper><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M8 9h4a2 2 0 0 1 0 4H8v4"/><path d="M16 17v-8"/><path d="M20 9h-2a2 2 0 0 0 0 4h2"/></IconWrapper>, // P N G
+    keywords: ["jpg to png", "convert to png", "jpeg to png converter", "image converter"],
+  },
+  {
+    slug: "webp-converter",
+    name: "Convert to WEBP",
+    description: "Modernize your website by converting PNG and JPG images to the Google WebP format for massive SEO gains.",
+    shortDescription: "Convert images to WEBP format",
+    category: "Image Tools",
+    icon: <IconWrapper><path d="m15 15 6-6-6-6"/><path d="M3 9v6h6"/><path d="m3 15 6-6"/></IconWrapper>, // Modernize/Transfer
+    keywords: ["webp converter", "convert to webp", "png to webp", "jpg to webp", "seo image format"],
   },
 ];
 
