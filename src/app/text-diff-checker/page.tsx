@@ -27,35 +27,54 @@ export default function TextDiffCheckerPage() {
       description="Compare two pieces of text to instantly highlight the differences. Perfect for code reviews, document comparison, and content editing."
       slug="text-diff-checker"
       howToUse={[
-        "Paste your original text into the 'Original Text' box on the left.",
-        "Paste your updated text into the 'Modified Text' box on the right.",
-        "Select your preferred comparison mode (Lines, Words, or Characters) from the controls.",
-        "The differences will be instantly highlighted in the 'Differences' view below.",
-        "Red highlights indicate removed text, while green highlights indicate added text.",
+        "Step 1: Paste your original text or code snippet into the 'Original Text' box on the left.",
+        "Step 2: Paste your updated or modified text into the 'Modified Text' box on the right.",
+        "Step 3: Select your preferred comparison mode (Lines, Words, or Characters) from the controls.",
+        "Step 4: The differences will be instantly calculated and highlighted in the 'Differences' view below.",
+        "Step 5: Review the results. Red highlights with a strikethrough indicate removed text, while green highlights indicate newly added text.",
+        "Step 6: You can clear both boxes at any time by clicking 'Clear All' to start a new comparison."
       ]}
       features={[
-        "Instant real-time text comparison with no loading screens",
-        "Supports line-by-line, word-by-word, and character-by-character diffs",
-        "Clear color-coded highlights (Red = Removed, Green = Added)",
-        "Works flawlessly for long documents and source code files",
-        "100% Client-side processing—your private documents never leave your browser",
+        "Instant real-time text comparison with zero loading screens or delays",
+        "Supports line-by-line comparison, perfect for code reviews and programmers",
+        "Supports word-by-word comparison, ideal for essay editing and article revisions",
+        "Supports character-by-character comparison to catch subtle typos and spelling mistakes",
+        "Clear, accessible color-coded highlights (Red = Removed, Green = Added)",
+        "Works flawlessly for massive documents and extremely long source code files",
+        "100% Client-side processing—your private documents, legal text, or proprietary code never leave your browser",
+        "Mobile-friendly responsive design that scales perfectly to any screen size"
       ]}
       faqs={[
         {
           question: "What is a Text Diff Checker?",
           answer:
-            "A 'diff' checker is a tool that takes two bodies of text and mathematically compares them to find the exact differences. It highlights what was added, removed, or changed.",
+            "A 'diff' (difference) checker is a specialized tool that takes two bodies of text and mathematically compares them to find the exact differences. It highlights exactly what was added, removed, or changed, making it effortless to see revisions at a glance.",
         },
         {
           question: "What is the difference between Line, Word, and Character mode?",
           answer:
-            "Line mode compares entire sentences or lines of code, making it great for programming. Word mode breaks the text down by individual words, which is perfect for essays or articles. Character mode is the most granular, highlighting individual letter changes (like fixing a typo).",
+            "Line mode compares entire sentences or lines of code at once, making it the standard for programming. Word mode breaks the text down by individual words, which is perfect for essays or articles. Character mode is the most granular, highlighting individual letter changes (like fixing a typo in a single word).",
         },
         {
-          question: "Is it safe to paste confidential documents here?",
+          question: "Is it safe to paste confidential or legal documents here?",
           answer:
-            "Yes, absolutely. Unlike many online diff tools that send your documents to a remote server for processing, our tool uses a local JavaScript library to calculate the differences entirely within your browser.",
+            "Yes, absolutely. Unlike many online diff tools that send your documents to a remote server for processing, our tool uses a local JavaScript library to calculate the differences entirely within your browser. No data is ever uploaded, saved, or tracked.",
         },
+        {
+          question: "Can I use this tool for coding and programming?",
+          answer:
+            "Yes! In fact, the 'Line' comparison mode operates very similarly to git diff or GitHub's PR review system. You can paste your old code on the left and new code on the right to instantly see exactly which lines of code were modified.",
+        },
+        {
+          question: "Are there any file size limits?",
+          answer:
+            "Because processing happens entirely on your own device's CPU and memory, there are no artificial server limits. You can paste thousands of lines of text and it will diff them instantly.",
+        },
+        {
+          question: "Do I need an account to use this tool?",
+          answer:
+            "No. All tools on ToolPilot are 100% free forever, requiring no account, no sign-up, and no software downloads.",
+        }
       ]}
     >
       <div className="flex flex-col gap-6">

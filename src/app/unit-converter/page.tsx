@@ -154,30 +154,54 @@ export default function UnitConverterPage() {
       description="Instantly convert length, weight, temperature, and data storage units. Fast, free, and completely online."
       slug="unit-converter"
       howToUse={[
-        "Select your measurement category from the top (e.g., Length, Weight, Temperature).",
-        "Select the unit you are converting from using the left dropdown.",
-        "Select the unit you want to convert to using the right dropdown.",
-        "Type your number into either input box. The conversion happens instantly as you type.",
-        "Click the Swap button (↕️) to flip the units quickly.",
+        "Step 1: Select your measurement category from the top tabs (e.g., Length, Weight, Temperature, Data Storage).",
+        "Step 2: Select the starting unit you are converting FROM using the left dropdown menu.",
+        "Step 3: Select the target unit you want to convert TO using the right dropdown menu.",
+        "Step 4: Type your number into the left input box. The exact conversion will instantly appear in the right box as you type.",
+        "Step 5: You can also type backwards! Entering a number in the right box will instantly convert it to the left box.",
+        "Step 6: Click the Swap button (↕️) in the middle to flip the units quickly without having to use the dropdowns again.",
       ]}
       features={[
-        "Supports Length, Weight, Temperature, and Data Storage",
-        "Two-way instant conversion as you type",
-        "Highly precise decimal math up to 8 places",
-        "One-click unit swapping",
-        "Works entirely in your browser without uploading any data",
+        "Supports comprehensive Length, Weight, Temperature, and Data Storage conversions",
+        "Two-way instant conversion—type in either box and watch the other update in real-time",
+        "Highly precise decimal mathematics computing up to 8 decimal places",
+        "Seamless one-click unit swapping for rapid calculations",
+        "Beautiful, distraction-free modern interface with large, easy-to-tap inputs",
+        "Works flawlessly across Metric and Imperial measurement systems",
+        "100% Client-side processing ensures zero latency and immediate results",
+        "Fully functional offline—once the page loads, you don't need internet to convert",
       ]}
       faqs={[
         {
-          question: "How accurate is the Unit Converter?",
+          question: "How accurate is this Unit Converter?",
           answer:
-            "Our tool uses standard international ratios for length, weight, and data, and exact formulas for temperature. It calculates precision up to 8 decimal places for maximum accuracy.",
+            "Our tool uses standard international, mathematically exact ratios for length, weight, and data. For temperatures, we use the precise scientific formulas. It calculates precision up to 8 decimal places, making it suitable for engineering, cooking, and academic use.",
         },
         {
-          question: "Does it support Metric and Imperial systems?",
+          question: "Does it support both Metric and Imperial systems?",
           answer:
-            "Yes! You can seamlessly convert between Metric (Meters, Kilograms, Celsius) and Imperial (Miles, Pounds, Fahrenheit) within the same category.",
+            "Yes! You can seamlessly convert between Metric (Meters, Kilograms, Celsius) and Imperial (Miles, Pounds, Fahrenheit) within the same category without any issues.",
         },
+        {
+          question: "How do I convert Celsius to Fahrenheit?",
+          answer:
+            "Simply click the 'Temperature' tab at the top. Set the left dropdown to 'Celsius' and the right dropdown to 'Fahrenheit'. Type your degrees into the left box, and you'll instantly see the Fahrenheit conversion.",
+        },
+        {
+          question: "Is there a limit to how large the numbers can be?",
+          answer:
+            "There are no artificial limits. You can convert massive astronomical numbers or microscopic decimal fractions, and our JavaScript engine will handle the math instantly.",
+        },
+        {
+          question: "Can I use this unit converter offline?",
+          answer:
+            "Yes. Because all the mathematical logic is handled directly within your browser, you can load this page on your phone, lose your internet connection, and the converter will continue to work perfectly.",
+        },
+        {
+          question: "What is a Terabyte (TB)?",
+          answer:
+            "Under the Data Storage tab, you can convert digital information sizes. A Terabyte (TB) is exactly 1,024 Gigabytes (GB). Our tool uses the standard binary prefixes (base 1024) used by Windows and most operating systems.",
+        }
       ]}
     >
       <div className="flex flex-col gap-6 max-w-2xl mx-auto w-full">
