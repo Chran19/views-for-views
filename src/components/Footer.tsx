@@ -6,9 +6,9 @@ export default function Footer() {
     <footer className="mt-auto border-t border-border bg-surface">
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
         {/* Tool Links Grid */}
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="columns-2 gap-8 sm:columns-3 lg:columns-5">
           {categories.map((cat) => (
-            <div key={cat}>
+            <div key={cat} className="mb-8 break-inside-avoid inline-block w-full">
               <h3 className="mb-3 text-sm font-semibold text-foreground">
                 {cat}
               </h3>

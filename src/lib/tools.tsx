@@ -525,6 +525,51 @@ export const tools: Tool[] = [
     icon: <IconWrapper><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 12h.01"/><path d="M15 12h.01"/></IconWrapper>, // Two chat bubbles / Question
     keywords: ["would you rather", "would you rather game", "hard questions", "fun game online"],
   },
+  {
+    slug: "emi-calculator",
+    name: "EMI Calculator",
+    description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. View detailed repayment schedules.",
+    shortDescription: "Calculate your monthly loan EMI",
+    category: "Calculator Tools",
+    icon: <IconWrapper><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></IconWrapper>,
+    keywords: ["emi calculator", "loan emi", "monthly installment", "mortgage calculator"],
+  },
+  {
+    slug: "scientific-calculator",
+    name: "Scientific Calculator",
+    description: "A free online scientific calculator with advanced mathematical functions including trigonometry, logarithms, and exponents.",
+    shortDescription: "Advanced scientific calculator",
+    category: "Calculator Tools",
+    icon: <IconWrapper><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></IconWrapper>,
+    keywords: ["scientific calculator", "math calculator", "trigonometry calculator", "advanced calculator"],
+  },
+  {
+    slug: "discount-calculator",
+    name: "Discount Calculator",
+    description: "Calculate the final price after a percentage discount and optionally apply tax. Find out exactly how much you're saving.",
+    shortDescription: "Calculate final price after discount",
+    category: "Calculator Tools",
+    icon: <IconWrapper><circle cx="9" cy="9" r="2"/><circle cx="15" cy="15" r="2"/><line x1="18" x2="6" y1="6" y2="18"/></IconWrapper>,
+    keywords: ["discount calculator", "percent off calculator", "sale price calculator", "markup calculator"],
+  },
+  {
+    slug: "loan-calculator",
+    name: "Loan Calculator",
+    description: "Calculate loan payments, total interest, and see exactly how much your loan will cost you over time. Good for auto and personal loans.",
+    shortDescription: "Calculate total loan costs",
+    category: "Calculator Tools",
+    icon: <IconWrapper><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></IconWrapper>,
+    keywords: ["loan calculator", "auto loan calculator", "personal loan calculator", "interest calculator"],
+  },
+  {
+    slug: "compound-interest-calculator",
+    name: "Compound Interest Calculator",
+    description: "Calculate how your money can grow over time with compound interest. See the magic of compounding on your investments.",
+    shortDescription: "Calculate investment growth",
+    category: "Calculator Tools",
+    icon: <IconWrapper><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></IconWrapper>,
+    keywords: ["compound interest calculator", "investment calculator", "apy calculator", "savings calculator"],
+  },
 ];
 
 export function getToolBySlug(slug: string): Tool | undefined {
