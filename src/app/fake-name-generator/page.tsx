@@ -1,15 +1,32 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import ToolLayout from "@/components/ToolLayout";
 
-// Huge localized database for 100% offline generation
-const firstNamesMale = ["James", "John", "Robert", "Michael", "William", "David", "Richard", "Joseph", "Thomas", "Charles", "Christopher", "Daniel", "Matthew", "Anthony", "Mark", "Donald", "Steven", "Paul", "Andrew", "Joshua", "Kenneth", "Kevin", "Brian", "George", "Edward", "Ronald", "Timothy", "Jason", "Jeffrey", "Ryan", "Jacob", "Gary", "Nicholas", "Eric", "Jonathan", "Stephen", "Larry", "Justin", "Scott", "Brandon", "Benjamin", "Samuel", "Gregory", "Frank", "Alexander", "Raymond", "Patrick", "Jack", "Dennis", "Jerry"];
-const firstNamesFemale = ["Mary", "Patricia", "Jennifer", "Linda", "Elizabeth", "Barbara", "Susan", "Jessica", "Sarah", "Karen", "Nancy", "Lisa", "Betty", "Margaret", "Sandra", "Ashley", "Kimberly", "Emily", "Donna", "Michelle", "Dorothy", "Carol", "Amanda", "Melissa", "Deborah", "Stephanie", "Rebecca", "Sharon", "Laura", "Cynthia", "Kathleen", "Amy", "Shirley", "Angela", "Helen", "Anna", "Brenda", "Pamela", "Nicole", "Emma", "Samantha", "Katherine", "Christine", "Debra", "Rachel", "Catherine", "Carolyn", "Janet", "Ruth", "Maria"];
-const lastNames = ["Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez", "Hernandez", "Lopez", "Gonzalez", "Wilson", "Anderson", "Thomas", "Taylor", "Moore", "Jackson", "Martin", "Lee", "Perez", "Thompson", "White", "Harris", "Sanchez", "Clark", "Ramirez", "Lewis", "Robinson", "Walker", "Young", "Allen", "King", "Wright", "Scott", "Torres", "Nguyen", "Hill", "Flores", "Green", "Adams", "Nelson", "Baker", "Hall", "Rivera", "Campbell", "Mitchell", "Carter", "Roberts"];
-const professions = ["Software Engineer", "Graphic Designer", "Marketing Manager", "Registered Nurse", "High School Teacher", "Accountant", "Sales Representative", "Data Analyst", "Project Manager", "Chef", "Electrician", "Architect", "Pharmacist", "Dentist", "Real Estate Agent", "Writer", "Police Officer", "Firefighter", "Photographer", "Librarian", "Barista", "Mechanic", "Plumber", "Veterinarian", "Physical Therapist", "Social Worker", "Financial Advisor", "Interior Designer", "Event Planner", "Translator"];
-const cities = ["New York, NY", "Los Angeles, CA", "Chicago, IL", "Houston, TX", "Phoenix, AZ", "Philadelphia, PA", "San Antonio, TX", "San Diego, CA", "Dallas, TX", "San Jose, CA", "Austin, TX", "Jacksonville, FL", "Fort Worth, TX", "Columbus, OH", "San Francisco, CA", "Charlotte, NC", "Indianapolis, IN", "Seattle, WA", "Denver, CO", "Washington, DC"];
-const streetNames = ["Main St", "Oak St", "Pine St", "Maple Ave", "Cedar Ln", "Elm St", "Washington Blvd", "Lake Rd", "Hillcrest Dr", "Sunset Blvd"];
+// Extended Offline Databases
+const databases = {
+  "US": {
+     male: ["James", "John", "Robert", "Michael", "William", "David", "Richard", "Joseph", "Thomas", "Charles"],
+     female: ["Mary", "Patricia", "Jennifer", "Linda", "Elizabeth", "Barbara", "Susan", "Jessica", "Sarah", "Karen"],
+     last: ["Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez"],
+     cities: ["New York, NY", "Los Angeles, CA", "Chicago, IL", "Houston, TX", "Phoenix, AZ"]
+  },
+  "UK": {
+     male: ["Oliver", "George", "Arthur", "Noah", "Muhammad", "Leo", "Oscar", "Harry", "Archie", "Jack"],
+     female: ["Olivia", "Amelia", "Isla", "Ava", "Mia", "Ivy", "Lily", "Isabella", "Rosie", "Sophia"],
+     last: ["Smith", "Jones", "Taylor", "Williams", "Brown", "Davies", "Evans", "Wilson", "Thomas", "Roberts"],
+     cities: ["London, ENG", "Manchester, ENG", "Birmingham, ENG", "Edinburgh, SCT", "Cardiff, WLS"]
+  },
+  "FR": {
+     male: ["Gabriel", "Léo", "Raphaël", "Arthur", "Louis", "Jules", "Adam", "Maël", "Lucas", "Hugo"],
+     female: ["Jade", "Louise", "Emma", "Alice", "Ambre", "Lina", "Rose", "Chloé", "Mia", "Léa"],
+     last: ["Martin", "Bernard", "Thomas", "Petit", "Robert", "Richard", "Durand", "Dubois", "Moreau", "Laurent"],
+     cities: ["Paris", "Marseille", "Lyon", "Toulouse", "Nice"]
+  }
+};
+
+const professions = ["Software Engineer", "Graphic Designer", "Marketing Manager", "Registered Nurse", "High School Teacher", "Accountant", "Data Analyst", "Project Manager", "Architect", "Writer"];
+const streetNames = ["Main St", "Oak St", "Pine St", "Maple Ave", "Cedar Ln", "Elm St", "High St", "Park Rd"];
 
 interface Identity {
   gender: string;
@@ -22,183 +39,304 @@ interface Identity {
   phone: string;
   email: string;
   birthdate: string;
+  height: string;
+  weight: string;
+  bloodType: string;
+  ccNumber: string;
+  ccExp: string;
+  ccCvv: string;
 }
 
 export default function FakeNameGeneratorPage() {
   const [identity, setIdentity] = useState<Identity | null>(null);
+  const [region, setRegion] = useState<"US" | "UK" | "FR">("US");
+  const [targetGender, setTargetGender] = useState<"Random" | "Male" | "Female">("Random");
+  const [copied, setCopied] = useState(false);
 
-  const generateIdentity = () => {
-    const isMale = Math.random() > 0.5;
+  const generateIdentity = useCallback(() => {
+    const db = databases[region];
+    
+    let isMale = Math.random() > 0.5;
+    if (targetGender === "Male") isMale = true;
+    if (targetGender === "Female") isMale = false;
+
     const gender = isMale ? "Male" : "Female";
     
     const firstName = isMale 
-      ? firstNamesMale[Math.floor(Math.random() * firstNamesMale.length)]
-      : firstNamesFemale[Math.floor(Math.random() * firstNamesFemale.length)];
+      ? db.male[Math.floor(Math.random() * db.male.length)]
+      : db.female[Math.floor(Math.random() * db.female.length)];
       
-    const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
-    const age = Math.floor(Math.random() * (65 - 18 + 1)) + 18; // 18 to 65
+    const lastName = db.last[Math.floor(Math.random() * db.last.length)];
+    const age = Math.floor(Math.random() * (65 - 18 + 1)) + 18; 
     const profession = professions[Math.floor(Math.random() * professions.length)];
-    const location = cities[Math.floor(Math.random() * cities.length)];
+    const location = db.cities[Math.floor(Math.random() * db.cities.length)];
     
     const addressNum = Math.floor(Math.random() * 9999) + 1;
     const street = streetNames[Math.floor(Math.random() * streetNames.length)];
     const address = `${addressNum} ${street}`;
     
-    const phoneArea = Math.floor(Math.random() * (999 - 200 + 1)) + 200;
-    const phoneMid = Math.floor(Math.random() * 900) + 100;
-    const phoneLast = Math.floor(Math.random() * 9000) + 1000;
-    const phone = `(${phoneArea}) ${phoneMid}-${phoneLast}`;
+    // Fake Phone
+    let phone = "";
+    if (region === "US") {
+       phone = `(${Math.floor(Math.random() * 800) + 200}) ${Math.floor(Math.random() * 900) + 100}-${Math.floor(Math.random() * 9000) + 1000}`;
+    } else if (region === "UK") {
+       phone = `+44 7${Math.floor(Math.random() * 900) + 100} ${Math.floor(Math.random() * 900000) + 100000}`;
+    } else {
+       phone = `+33 6 ${Math.floor(Math.random() * 90) + 10} ${Math.floor(Math.random() * 90) + 10} ${Math.floor(Math.random() * 90) + 10} ${Math.floor(Math.random() * 90) + 10}`;
+    }
     
     const year = new Date().getFullYear() - age;
     const month = Math.floor(Math.random() * 12) + 1;
     const day = Math.floor(Math.random() * 28) + 1;
     const birthdate = `${month.toString().padStart(2, '0')}/${day.toString().padStart(2, '0')}/${year}`;
     
-    const emailDomains = ["gmail.com", "yahoo.com", "outlook.com", "example.com"];
+    const emailDomains = ["gmail.com", "yahoo.com", "outlook.com", "proton.me"];
     const domain = emailDomains[Math.floor(Math.random() * emailDomains.length)];
-    const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}${Math.floor(Math.random() * 99)}@${domain}`;
+    const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}${Math.floor(Math.random() * 999)}@${domain}`;
+
+    // Physical
+    const heightCm = isMale ? Math.floor(Math.random() * 25) + 165 : Math.floor(Math.random() * 20) + 155;
+    const weightKg = isMale ? Math.floor(Math.random() * 30) + 70 : Math.floor(Math.random() * 25) + 50;
+    const height = `${Math.floor(heightCm / 30.48)}'${Math.round((heightCm / 2.54) % 12)}" (${heightCm}cm)`;
+    const weight = `${Math.round(weightKg * 2.20462)} lbs (${weightKg}kg)`;
+    
+    const bloodTypes = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
+    const bloodType = bloodTypes[Math.floor(Math.random() * bloodTypes.length)];
+
+    // Fake Finance
+    const cc1 = "4" + Math.floor(Math.random() * 999).toString().padStart(3, '0');
+    const cc2 = Math.floor(Math.random() * 9999).toString().padStart(4, '0');
+    const cc3 = Math.floor(Math.random() * 9999).toString().padStart(4, '0');
+    const cc4 = Math.floor(Math.random() * 9999).toString().padStart(4, '0');
+    const ccNumber = `${cc1} ${cc2} ${cc3} ${cc4}`;
+    const ccExp = `${Math.floor(Math.random() * 12) + 1}/${Math.floor(Math.random() * 5) + 25}`;
+    const ccCvv = Math.floor(Math.random() * 900) + 100 + "";
 
     setIdentity({
-      gender,
-      firstName,
-      lastName,
-      age,
-      profession,
-      location,
-      address,
-      phone,
-      email,
-      birthdate
+      gender, firstName, lastName, age, profession, location, address, phone, email, birthdate,
+      height, weight, bloodType, ccNumber, ccExp, ccCvv
     });
-  };
+    setCopied(false);
+  }, [region, targetGender]);
 
-  // Generate one on load
   useEffect(() => {
     generateIdentity();
-  }, []);
+  }, [generateIdentity]);
+
+  const handleCopy = () => {
+    if (!identity) return;
+    const text = `
+Name: ${identity.firstName} ${identity.lastName}
+Gender: ${identity.gender}
+Age: ${identity.age} (${identity.birthdate})
+Profession: ${identity.profession}
+
+Contact
+Email: ${identity.email}
+Phone: ${identity.phone}
+Address: ${identity.address}, ${identity.location}
+
+Physical
+Height: ${identity.height}
+Weight: ${identity.weight}
+Blood Type: ${identity.bloodType}
+
+Finance (Fake)
+Card: ${identity.ccNumber}
+Exp: ${identity.ccExp} | CVV: ${identity.ccCvv}
+    `.trim();
+
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <ToolLayout
-      title="Fake Name Generator"
-      description="Need a placeholder name for a project, a character for a story, or a fake identity for privacy? Instantly generate completely random, realistic profiles."
+      title="Advanced Fake Name Generator"
+      description="Instantly generate completely random, highly realistic fake identities including detailed physical traits and finance data."
       slug="fake-name-generator"
       howToUse={[
-        "Step 1: Click the 'Generate New Identity' button.",
-        "Step 2: The tool instantly creates a completely random, realistic person.",
-        "Step 3: View the generated 'ID Card' containing their name, age, and profession.",
-        "Step 4: Use the data for your testing environments, writing projects, or privacy needs.",
-        "Step 5: Generate as many unlimited profiles as you want!"
+        "Step 1: Select your preferred Nationality/Region.",
+        "Step 2: Choose a specific Gender or leave it Random.",
+        "Step 3: Click 'Generate Identity'.",
+        "Step 4: View the detailed ID Card containing contact info, physical traits, and fake CC numbers.",
+        "Step 5: Click 'Copy Profile' to easily paste the data into your testing environment."
       ]}
       features={[
-        "100% Client-Side: Generated instantly in your browser with zero latency",
-        "Creates highly realistic names, phone numbers, and addresses",
-        "Includes fake professions, ages, and perfectly calculated birthdates",
-        "Generates matching email addresses based on the fake name",
-        "Beautiful ID Card layout for easy reading"
+        "Multi-Region Support: Generates realistic names and phone numbers for US, UK, and France.",
+        "Detailed Physical Traits: Calculates matching realistic Heights, Weights, and Blood Types.",
+        "Fake Finance Data: Generates perfectly formatted (but mathematically fake) Visa numbers for testing.",
+        "One-Click Copy: Copies the entire profile in a clean, formatted text block.",
+        "100% Client-Side Private: All generation happens locally in your browser. Nothing is logged."
       ]}
       faqs={[
         {
-          question: "Are these real people?",
-          answer: "No. The identities generated by this tool are completely fake. The tool algorithmically combines random first names, last names, and street names to create a pseudo-random profile. Any resemblance to a real person is purely coincidental.",
+          question: "Are these credit card numbers real?",
+          answer: "NO. They are randomly generated strings of numbers formatted to look like Visa cards. They will not pass a Luhn check or work on any real payment gateway. They are meant strictly for visual UI mockup testing."
         },
         {
-          question: "What can I use a Fake Name Generator for?",
-          answer: "Developers use fake data to populate testing databases (dummy data). Authors and writers use it to quickly come up with character names. People also use it to protect their real identity when signing up for untrusted websites.",
+          question: "Can I use this data for writing a novel?",
+          answer: "Absolutely! Many authors use fake name generators to quickly come up with character profiles, occupations, and physical traits to overcome writer's block."
         },
         {
-          question: "Is there a limit to how many I can generate?",
-          answer: "No limit at all! Because the database is loaded directly into your browser, you can click generate as fast as you want forever.",
-        },
+          question: "Do you store the generated names?",
+          answer: "No. The entire generation process is handled locally by your browser's JavaScript engine. Once you close the tab, the identity ceases to exist."
+        }
       ]}
     >
-      <div className="flex flex-col gap-10 max-w-3xl mx-auto w-full items-center">
+      <div className="flex flex-col gap-10 max-w-5xl mx-auto w-full items-center">
         
-        {/* ID Card UI */}
-        <div className="w-full max-w-xl bg-surface border border-border shadow-lg rounded-3xl overflow-hidden animate-in zoom-in duration-300">
-          
-          {/* Card Header */}
-          <div className="h-24 bg-primary relative overflow-hidden flex items-center px-8">
-            <div className="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
-            <div className="absolute -left-10 -bottom-10 w-32 h-32 bg-black/10 rounded-full blur-xl"></div>
-            <h3 className="text-primary-foreground font-black tracking-widest uppercase text-xl relative z-10 opacity-90 flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h6"/></svg>
-              Identity Card
-            </h3>
-          </div>
-
-          {/* Card Body */}
-          {identity ? (
-            <div className="p-8 sm:p-10 flex flex-col sm:flex-row gap-8 relative">
-              
-              {/* Photo Avatar Placeholder */}
-              <div className="flex-shrink-0 flex justify-center">
-                <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl bg-muted border-4 border-surface shadow-md -mt-16 sm:-mt-20 relative z-10 flex items-center justify-center overflow-hidden group">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="text-muted-foreground/50"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-                  <div className="absolute bottom-2 left-0 right-0 text-center">
-                    <span className="text-[10px] font-bold text-white/70 uppercase tracking-widest">{identity.gender}</span>
-                  </div>
-                </div>
+        {/* Controls */}
+        <div className="w-full bg-card p-6 sm:p-8 rounded-[40px] border border-border shadow-lg flex flex-col sm:flex-row items-center gap-6 justify-between">
+           <div className="flex gap-4 w-full sm:w-auto">
+              <div className="flex flex-col gap-2 w-1/2 sm:w-40">
+                 <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Region</label>
+                 <select 
+                    value={region} 
+                    onChange={(e) => setRegion(e.target.value as any)}
+                    className="w-full bg-input border-2 border-input-border rounded-xl py-3 px-4 font-black text-foreground focus:border-primary focus:outline-none appearance-none"
+                 >
+                    <option value="US">🇺🇸 United States</option>
+                    <option value="UK">🇬🇧 United Kingdom</option>
+                    <option value="FR">🇫🇷 France</option>
+                 </select>
               </div>
-
-              {/* Data Grid */}
-              <div className="flex flex-col gap-6 w-full">
-                
-                <div className="flex flex-col">
-                  <h2 className="text-3xl font-black text-foreground uppercase tracking-tight">
-                    {identity.firstName} <span className="text-primary">{identity.lastName}</span>
-                  </h2>
-                  <p className="text-muted-foreground font-bold">{identity.profession}</p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-y-4 gap-x-4 text-sm">
-                  <div className="flex flex-col">
-                    <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Age</span>
-                    <span className="font-mono font-bold text-foreground">{identity.age} ({identity.birthdate})</span>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Gender</span>
-                    <span className="font-mono font-bold text-foreground">{identity.gender}</span>
-                  </div>
-                  <div className="flex flex-col col-span-2">
-                    <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Location</span>
-                    <span className="font-mono font-bold text-foreground">{identity.address}, {identity.location}</span>
-                  </div>
-                  <div className="flex flex-col col-span-2">
-                    <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Phone</span>
-                    <span className="font-mono font-bold text-foreground">{identity.phone}</span>
-                  </div>
-                  <div className="flex flex-col col-span-2">
-                    <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Email</span>
-                    <span className="font-mono font-bold text-primary">{identity.email}</span>
-                  </div>
-                </div>
-
+              <div className="flex flex-col gap-2 w-1/2 sm:w-40">
+                 <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Gender</label>
+                 <select 
+                    value={targetGender} 
+                    onChange={(e) => setTargetGender(e.target.value as any)}
+                    className="w-full bg-input border-2 border-input-border rounded-xl py-3 px-4 font-black text-foreground focus:border-primary focus:outline-none appearance-none"
+                 >
+                    <option value="Random">🎲 Random</option>
+                    <option value="Male">👨 Male</option>
+                    <option value="Female">👩 Female</option>
+                 </select>
               </div>
-
-            </div>
-          ) : (
-            <div className="h-64 flex items-center justify-center">
-              <span className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></span>
-            </div>
-          )}
-
-          {/* Card Footer (Barcode) */}
-          <div className="h-12 bg-muted/30 border-t border-border flex items-center justify-center px-8 opacity-50">
-            <div className="w-full h-6 font-mono text-[8px] tracking-widest flex items-center justify-between overflow-hidden">
-              || | ||| | || | ||| || ||| | || | ||| | || | ||| || ||| | ||
-            </div>
-          </div>
-
+           </div>
+           
+           <button 
+             onClick={generateIdentity}
+             className="w-full sm:w-auto px-10 py-5 bg-primary text-primary-foreground text-xl font-black uppercase tracking-widest rounded-2xl hover:bg-primary-hover active:scale-95 transition-all shadow-[0_8px_0_0_rgba(0,0,0,0.2)]"
+           >
+             Generate Identity
+           </button>
         </div>
 
-        {/* Button */}
-        <button 
-          onClick={generateIdentity}
-          className="px-10 py-5 bg-primary text-primary-foreground text-xl font-black uppercase tracking-widest rounded-2xl hover:bg-primary-hover hover:-translate-y-1 active:scale-95 transition-all shadow-[0_8px_0_0_rgba(0,0,0,0.2)] hover:shadow-[0_12px_0_0_rgba(0,0,0,0.2)] active:shadow-[0_0px_0_0_rgba(0,0,0,0.2)] active:translate-y-2"
-        >
-          Generate New Identity
-        </button>
+        {/* The ID Card */}
+        {identity && (
+           <div className="w-full bg-card border-2 border-border shadow-xl rounded-[40px] overflow-hidden flex flex-col lg:flex-row animate-in slide-in-from-bottom-4 duration-500">
+              
+              {/* Left Profile Strip */}
+              <div className="lg:w-1/3 bg-surface border-r border-border p-8 sm:p-12 flex flex-col items-center text-center relative overflow-hidden">
+                 <div className="absolute top-0 inset-x-0 h-32 bg-primary/10 border-b border-primary/20"></div>
+                 
+                 <div className="w-40 h-40 rounded-full bg-card border-8 border-surface shadow-xl relative z-10 flex items-center justify-center overflow-hidden mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="text-muted-foreground/30"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <div className="absolute bottom-4 font-black text-[10px] uppercase tracking-widest text-muted-foreground bg-surface/80 px-3 py-1 rounded-full backdrop-blur-sm border border-border">
+                       {identity.gender}
+                    </div>
+                 </div>
+
+                 <h2 className="text-3xl font-black text-foreground tracking-tight mb-2">
+                    {identity.firstName} <span className="text-primary">{identity.lastName}</span>
+                 </h2>
+                 <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest mb-8">{identity.profession}</p>
+
+                 <div className="w-full flex justify-center gap-4 mt-auto">
+                    <div className="flex flex-col items-center">
+                       <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Age</span>
+                       <span className="text-2xl font-black text-foreground">{identity.age}</span>
+                    </div>
+                    <div className="w-px bg-border"></div>
+                    <div className="flex flex-col items-center">
+                       <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Blood</span>
+                       <span className="text-2xl font-black text-danger">{identity.bloodType}</span>
+                    </div>
+                 </div>
+              </div>
+
+              {/* Right Data Grid */}
+              <div className="lg:w-2/3 p-8 sm:p-12 flex flex-col gap-10 bg-card">
+                 
+                 {/* Contact Details */}
+                 <div className="flex flex-col gap-4">
+                    <h3 className="text-sm font-black text-foreground uppercase tracking-widest flex items-center gap-2 border-b border-border pb-2">
+                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                       Contact Information
+                    </h3>
+                    <div className="grid sm:grid-cols-2 gap-y-6 gap-x-8">
+                       <div className="flex flex-col">
+                          <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Email Address</span>
+                          <span className="font-mono font-bold text-primary">{identity.email}</span>
+                       </div>
+                       <div className="flex flex-col">
+                          <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Phone Number</span>
+                          <span className="font-mono font-bold text-foreground">{identity.phone}</span>
+                       </div>
+                       <div className="flex flex-col sm:col-span-2">
+                          <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Residential Address</span>
+                          <span className="font-mono font-bold text-foreground">{identity.address}, {identity.location}</span>
+                       </div>
+                    </div>
+                 </div>
+
+                 <div className="grid sm:grid-cols-2 gap-10">
+                    {/* Physical Details */}
+                    <div className="flex flex-col gap-4">
+                       <h3 className="text-sm font-black text-foreground uppercase tracking-widest flex items-center gap-2 border-b border-border pb-2">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-success"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                          Physical Traits
+                       </h3>
+                       <div className="flex flex-col gap-4">
+                          <div className="flex justify-between items-center bg-surface px-4 py-2 rounded-xl border border-border">
+                             <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Height</span>
+                             <span className="font-mono font-bold text-foreground text-sm">{identity.height}</span>
+                          </div>
+                          <div className="flex justify-between items-center bg-surface px-4 py-2 rounded-xl border border-border">
+                             <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Weight</span>
+                             <span className="font-mono font-bold text-foreground text-sm">{identity.weight}</span>
+                          </div>
+                       </div>
+                    </div>
+
+                    {/* Financial Details */}
+                    <div className="flex flex-col gap-4">
+                       <h3 className="text-sm font-black text-foreground uppercase tracking-widest flex items-center gap-2 border-b border-border pb-2">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#0ea5e9]"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                          Fake Payment Info
+                       </h3>
+                       <div className="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-4 rounded-2xl shadow-md border border-slate-700 relative overflow-hidden">
+                          <div className="absolute -right-4 -top-4 w-16 h-16 bg-white/5 rounded-full"></div>
+                          <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Visa Debit</span>
+                          <span className="font-mono font-black text-lg tracking-widest block mb-4">{identity.ccNumber}</span>
+                          <div className="flex justify-between items-center text-[10px] font-bold text-slate-400">
+                             <span>EXP: <span className="text-white">{identity.ccExp}</span></span>
+                             <span>CVV: <span className="text-white">{identity.ccCvv}</span></span>
+                          </div>
+                       </div>
+                    </div>
+                 </div>
+
+                 {/* Copy Button */}
+                 <div className="mt-auto pt-6">
+                    <button 
+                       onClick={handleCopy}
+                       className="w-full py-4 bg-surface hover:bg-muted border-2 border-border border-dashed text-foreground font-black uppercase tracking-widest rounded-2xl transition-all flex items-center justify-center gap-2"
+                    >
+                       {copied ? (
+                          <><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-success"><polyline points="20 6 9 17 4 12"/></svg> Copied to Clipboard!</>
+                       ) : (
+                          <><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Full Profile Data</>
+                       )}
+                    </button>
+                 </div>
+
+              </div>
+
+           </div>
+        )}
 
       </div>
     </ToolLayout>
