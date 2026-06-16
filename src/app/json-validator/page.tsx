@@ -43,35 +43,48 @@ export default function JsonValidatorPage() {
       description="Instantly validate, format, and fix your JSON data. Catch syntax errors exactly where they happen. Works 100% locally for your privacy."
       slug="json-validator"
       howToUse={[
-        "Paste your raw, minified, or broken JSON into the text box.",
-        "Click the 'Validate JSON' button.",
-        "If it is valid, a green success message will appear and your JSON will be beautifully formatted.",
-        "If it is invalid, a red error message will tell you exactly what line or character is causing the problem.",
-        "Click 'Copy' to grab the fixed, formatted JSON.",
+        "Step 1: Paste your raw, minified, or broken JSON text into the large input box.",
+        "Step 2: Click the large 'Validate JSON' button at the bottom of the screen.",
+        "Step 3: If your JSON is perfectly valid, a green success message will appear and your code will be beautifully formatted with 2-space indentation.",
+        "Step 4: If your JSON is invalid, a red error message will appear at the top, telling you exactly what line or character is causing the problem.",
+        "Step 5: Fix the error based on the hint, and click Validate again.",
+        "Step 6: Click the 'Copy' link in the top right corner to grab your fixed, formatted JSON data."
       ]}
       features={[
         "Strict, standard-compliant JSON validation engine",
-        "Pinpoints exact syntax errors (missing quotes, trailing commas, etc.)",
-        "Automatically pretty-prints and formats valid JSON with 2-space indentation",
-        "One-click copy to clipboard",
-        "100% Client-side execution—your sensitive API payloads never leave your browser",
+        "Pinpoints exact syntax errors (e.g., missing quotes, trailing commas, unexpected characters)",
+        "Automatically pretty-prints and formats valid JSON with clean 2-space indentation",
+        "Instantly un-minifies compressed JSON API payloads into readable formats",
+        "Secure one-click copy to clipboard",
+        "100% Client-side execution—your sensitive API payloads and private data never leave your browser",
+        "Large, distraction-free coding area optimized for massive JSON files"
       ]}
       faqs={[
         {
+          question: "What is JSON?",
+          answer:
+            "JSON (JavaScript Object Notation) is a lightweight data-interchange format. It is easy for humans to read and write, and easy for machines to parse and generate. It is the global standard for sending data between web servers and web applications.",
+        },
+        {
           question: "What makes JSON invalid?",
           answer:
-            "Common JSON errors include: using single quotes (') instead of double quotes (\"), forgetting to wrap property keys in quotes, leaving a trailing comma at the end of an array or object, or missing a closing bracket.",
+            "JSON has very strict formatting rules. Common errors that break JSON include: using single quotes (') instead of double quotes (\"), forgetting to wrap property keys in quotes, leaving a trailing comma at the end of an array or object, or forgetting a closing bracket.",
         },
         {
           question: "Is this tool safe for sensitive API payloads?",
           answer:
-            "Yes! Developer privacy is our top priority. We use native browser APIs (JSON.parse) to validate your data locally. Absolutely zero data is sent to a server.",
+            "Yes! Developer privacy is our top priority. We use native browser APIs (JSON.parse) to validate and format your data locally. Absolutely zero data is uploaded, sent to a server, or saved in any database.",
         },
         {
           question: "Can it format unreadable, minified JSON?",
           answer:
-            "Yes. As soon as you click Validate on valid JSON, the tool will automatically un-minify it, adding proper line breaks and 2-space indentation to make it perfectly readable.",
+            "Yes. Often when you copy JSON from an API response, it is 'minified' (crammed onto a single line) to save space. When you paste it here and click Validate, our tool will automatically un-minify it, adding proper line breaks and indentation to make it perfectly readable.",
         },
+        {
+          question: "Does this tool work offline?",
+          answer:
+            "Yes. Once the web page has loaded in your browser, all the validation and formatting logic runs locally. You can disconnect from the internet and continue formatting your JSON files securely.",
+        }
       ]}
     >
       <div className="flex flex-col gap-6 max-w-4xl mx-auto w-full">

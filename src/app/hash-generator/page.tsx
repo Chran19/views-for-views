@@ -30,39 +30,51 @@ export default function HashGeneratorPage() {
       description="Instantly generate cryptographic hashes from your text. Supports MD5, SHA-1, SHA-256, and SHA-512. Runs entirely in your browser for complete privacy."
       slug="hash-generator"
       howToUse={[
-        "Type or paste your text into the 'Input Text' box.",
-        "As you type, the tool instantly calculates the hashes below.",
-        "Click the 'Copy' button next to the specific hash algorithm you need (e.g., SHA-256).",
-        "Clear the input box to start over.",
+        "Step 1: Type or paste your plain text, string, or password into the 'Input Text' box.",
+        "Step 2: As you type, our engine instantly calculates the cryptographic hashes in real-time.",
+        "Step 3: Scroll down to view the generated MD5, SHA-1, SHA-256, and SHA-512 hashes.",
+        "Step 4: Click the blue 'Copy' button next to the specific hash algorithm you need to use in your code.",
+        "Step 5: Click the 'Clear' button in the top right to instantly wipe your input and start over securely."
       ]}
       features={[
-        "Instant real-time hash generation without clicking submit",
-        "Supports 4 major algorithms: MD5, SHA-1, SHA-256, SHA-512",
-        "One-click copy for easy integration into your code",
-        "100% Client-side processing—your passwords/text never leave your device",
-        "Works offline and requires zero server communication",
+        "Instant, real-time hash generation that calculates as you type without clicking submit",
+        "Supports the 4 most common cryptographic algorithms: MD5, SHA-1, SHA-256, SHA-512",
+        "Secure one-click copy functionality for easy integration into your database or source code",
+        "100% Client-side processing—your sensitive passwords and secret keys never leave your device",
+        "Zero server dependencies: works completely offline once the page has loaded",
+        "Mobile-optimized responsive design with easily selectable text fields",
       ]}
       faqs={[
         {
-          question: "What is a hash function?",
+          question: "What is a cryptographic hash function?",
           answer:
-            "A hash function is a mathematical algorithm that converts an input string of any length into a fixed-length string of characters. It acts as a unique digital fingerprint for that specific data.",
+            "A hash function is a mathematical algorithm that converts an input string of any length into a fixed-length string of characters. It acts as a unique, irreversible digital fingerprint for that specific data.",
         },
         {
-          question: "Can a hash be decrypted back into text?",
+          question: "Can a hash be decrypted back into plain text?",
           answer:
-            "No. Hashing is a 'one-way' function. Unlike encryption, which can be decrypted with a key, a hash cannot be reversed. This makes it ideal for securely storing passwords.",
+            "No. Hashing is a 'one-way' function. Unlike encryption, which can be decrypted if you have a secret key, a hash cannot be mathematically reversed. This makes it the global standard for securely storing user passwords.",
         },
         {
           question: "Is MD5 still safe to use?",
           answer:
-            "For cryptography and passwords, no. MD5 is considered mathematically broken because of 'collisions' (two different inputs producing the same hash). However, MD5 is still perfectly fine and widely used for checking file integrity (checksums).",
+            "For cryptography and password storage, no. MD5 is considered mathematically broken because of 'collisions' (where two different inputs can produce the same hash). However, MD5 is still perfectly fine and widely used for checking file integrity (checksums).",
         },
         {
           question: "Is it safe to type my real password here?",
           answer:
-            "Yes! This tool uses a local JavaScript library (`crypto-js`) to compute the hash entirely within your browser. Nothing you type is ever sent over the internet or saved to a server.",
+            "Yes! Developer privacy is our priority. This tool uses a local JavaScript cryptography library (`crypto-js`) to compute the hash entirely within your browser's memory. Absolutely nothing you type is ever sent over the internet or saved to our servers.",
         },
+        {
+          question: "What is SHA-256?",
+          answer:
+            "SHA-256 (Secure Hash Algorithm 256-bit) is a highly secure hashing algorithm created by the NSA. It is currently the industry standard for SSL certificates, blockchain technology (like Bitcoin), and secure password hashing.",
+        },
+        {
+          question: "Why do my hashes look different than other sites?",
+          answer:
+            "Our tool outputs hashes in standard lowercase hexadecimal format, which is the standard for almost all programming languages (PHP, Python, Node.js). If another site looks different, they might be outputting in Base64 encoding instead.",
+        }
       ]}
     >
       <div className="flex flex-col gap-8 max-w-4xl mx-auto w-full">

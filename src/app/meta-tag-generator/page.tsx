@@ -52,35 +52,48 @@ export default function MetaTagGeneratorPage() {
       description="Create perfectly formatted HTML meta tags and Open Graph elements for your website to boost your SEO and look great on social media."
       slug="meta-tag-generator"
       howToUse={[
-        "Fill out the form fields on the left (Title, Description, Keywords, etc.).",
-        "The HTML code block on the right will update instantly in real-time.",
-        "Include an Image URL to automatically generate rich Open Graph and Twitter Card tags.",
-        "Once you are happy with the preview, click 'Copy Code'.",
-        "Paste the code into the `<head>` section of your website's HTML file.",
+        "Step 1: Fill out the basic site information in the form on the left (Site Title, Meta Description, Keywords).",
+        "Step 2: Provide an Author name and select the primary language of your webpage.",
+        "Step 3: Paste an absolute image URL into the 'Open Graph Image URL' field. This image will appear when your link is shared on social media.",
+        "Step 4: Watch the HTML code block on the right update instantly as you type.",
+        "Step 5: Review the generated Standard SEO, Open Graph, and Twitter Card tags.",
+        "Step 6: Click the blue 'Copy Code' button and paste the snippet directly between the `<head>` and `</head>` tags of your website's HTML file."
       ]}
       features={[
-        "Generates standard HTML5 SEO meta tags",
-        "Automatically creates Open Graph tags for Facebook, LinkedIn, and Discord",
-        "Automatically creates Twitter Card tags for rich sharing on X",
-        "Live-updating syntax highlighted preview",
-        "100% Free and runs locally in your browser",
+        "Generates standard HTML5 SEO meta tags (Title, Description, Keywords, Viewport)",
+        "Automatically creates Open Graph (og:) tags for rich previews on Facebook, LinkedIn, and Discord",
+        "Automatically creates Twitter Card tags (twitter:card) for massive image previews on X (Twitter)",
+        "Live-updating syntax highlighted preview pane that writes the code as you type",
+        "Includes language selection to help international search engines categorize your site",
+        "100% Free and runs locally in your browser with no account required",
+        "Outputs perfectly formatted, copy-paste ready HTML snippets",
       ]}
       faqs={[
         {
-          question: "What are meta tags?",
+          question: "What are meta tags and why do I need them?",
           answer:
-            "Meta tags are hidden pieces of code in the `<head>` of your website. They tell search engines like Google what your website is about, which helps you rank higher in search results.",
+            "Meta tags are hidden pieces of code placed in the `<head>` of your website's HTML. They aren't visible on the webpage itself, but they tell search engines like Google exactly what your website is about. Properly formatted meta tags are essential for ranking higher in search results.",
         },
         {
-          question: "What is Open Graph?",
+          question: "What is Open Graph (og:)?",
           answer:
-            "Open Graph (og:) is a protocol created by Facebook. It allows you to control exactly what title, description, and image appears when someone shares your website link on social media platforms like Facebook, Discord, and LinkedIn.",
+            "Open Graph is a protocol originally created by Facebook. It allows you to control exactly what title, description, and preview image appears when someone shares your website link on social media platforms like Facebook, Discord, LinkedIn, and Slack. Without Open Graph tags, social networks will just guess what to display.",
         },
         {
           question: "How long should my Meta Description be?",
           answer:
-            "Google typically truncates meta descriptions around 155-160 characters. Try to keep your description concise, engaging, and under 160 characters for the best SEO results.",
+            "Google typically truncates (cuts off) meta descriptions around 155-160 characters. Our tool includes a handy character counter to ensure your description remains concise, engaging, and under the 160-character limit for the best possible SEO click-through rate.",
         },
+        {
+          question: "Do I still need Meta Keywords?",
+          answer:
+            "Modern search engines like Google largely ignore the 'keywords' meta tag in favor of analyzing your actual page content. However, some smaller search engines, internal site search tools, and directories still use them, so it doesn't hurt to include 3-5 highly relevant keywords.",
+        },
+        {
+          question: "What makes a good Open Graph Image?",
+          answer:
+            "For the best social media previews, your Open Graph image should be high-quality, exactly 1200 x 630 pixels in size, and hosted on a public URL. This ensures it displays as a large, eye-catching 'Summary Large Image' card on Twitter and Facebook.",
+        }
       ]}
     >
       <div className="grid gap-8 lg:grid-cols-2">
