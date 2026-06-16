@@ -396,8 +396,53 @@ export const tools: Tool[] = [
     description: "Modernize your website by converting PNG and JPG images to the Google WebP format for massive SEO gains.",
     shortDescription: "Convert images to WEBP format",
     category: "Image Tools",
-    icon: <IconWrapper><path d="m15 15 6-6-6-6"/><path d="M3 9v6h6"/><path d="m3 15 6-6"/></IconWrapper>, // Modernize/Transfer
+    icon: <IconWrapper><path d="m15 15 6-6-6-6"/><path d="M3 9v6h6"/><path d="m3 15 6-6"/></IconWrapper>,
     keywords: ["webp converter", "convert to webp", "png to webp", "jpg to webp", "seo image format"],
+  },
+  {
+    slug: "image-cropper",
+    name: "Image Cropper",
+    description: "Crop your images online instantly. Easily drag a crop box to remove unwanted areas or reframe your photos.",
+    shortDescription: "Crop images online instantly",
+    category: "Image Tools",
+    icon: <IconWrapper><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></IconWrapper>, // Crop
+    keywords: ["image cropper", "crop image", "cut photo", "reframe image online"],
+  },
+  {
+    slug: "color-extractor",
+    name: "Color Extractor",
+    description: "Extract beautiful color palettes from any image. Instantly get HEX and RGB codes by clicking anywhere on your photo.",
+    shortDescription: "Extract colors from images",
+    category: "Image Tools",
+    icon: <IconWrapper><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3-6 11.5"/><path d="M3 21 8.6 15.4"/><path d="m21 3-1.2 1.2"/></IconWrapper>, // Dropper/Pipette
+    keywords: ["color extractor", "image color picker", "extract hex from image", "photo palette"],
+  },
+  {
+    slug: "image-to-base64",
+    name: "Image to Base64",
+    description: "Convert any image into a Base64 encoded string. Perfect for developers looking to embed images directly into HTML or CSS.",
+    shortDescription: "Convert images to Base64 strings",
+    category: "Image Tools",
+    icon: <IconWrapper><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></IconWrapper>, // Code brackets
+    keywords: ["image to base64", "base64 image encoder", "convert image to string", "data uri generator"],
+  },
+  {
+    slug: "jwt-decoder",
+    name: "JWT Decoder",
+    description: "Decode JSON Web Tokens (JWT) instantly. View the decoded header, payload, and verify signatures directly in your browser.",
+    shortDescription: "Decode JSON Web Tokens securely",
+    category: "Developer Tools",
+    icon: <IconWrapper><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h10"/></IconWrapper>, // JWT Token visually represented
+    keywords: ["jwt decoder", "decode jwt", "json web token", "jwt viewer", "jwt tool"],
+  },
+  {
+    slug: "regex-tester",
+    name: "Regex Tester",
+    description: "Test and debug Regular Expressions in real-time. Automatically highlight pattern matches in your text strings.",
+    shortDescription: "Test & debug regular expressions",
+    category: "Developer Tools",
+    icon: <IconWrapper><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7l8.7 5 8.7-5"/><path d="M12 22V12"/></IconWrapper>, // Box/Regex abstract
+    keywords: ["regex tester", "regular expression online", "regex matcher", "regex debug"],
   },
 ];
 

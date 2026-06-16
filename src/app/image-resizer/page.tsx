@@ -153,6 +153,45 @@ export default function ImageResizerPage() {
 
                 <div className="flex flex-col gap-4 p-6 bg-input rounded-2xl border border-border">
                   
+                  {/* Social Media Presets */}
+                  <div className="flex flex-col gap-2 w-full mb-2">
+                    <label className="text-sm font-bold text-foreground">Social Media Presets</label>
+                    <select 
+                      className="w-full rounded-lg border border-input-border bg-surface px-4 py-3 font-semibold text-foreground focus:border-primary focus:outline-none"
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (val === "custom") return;
+                        const [w, h] = val.split("x").map(Number);
+                        setWidth(w);
+                        setHeight(h);
+                        setLockAspectRatio(false); // Uncheck lock when applying specific platform dimensions
+                      }}
+                    >
+                      <option value="custom">Custom Dimensions</option>
+                      <optgroup label="Instagram">
+                        <option value="1080x1080">Instagram Square Post (1080 x 1080)</option>
+                        <option value="1080x1350">Instagram Portrait (1080 x 1350)</option>
+                        <option value="1080x1920">Instagram Story / Reel (1080 x 1920)</option>
+                      </optgroup>
+                      <optgroup label="YouTube">
+                        <option value="1280x720">YouTube Thumbnail (1280 x 720)</option>
+                        <option value="2560x1440">YouTube Channel Banner (2560 x 1440)</option>
+                      </optgroup>
+                      <optgroup label="Facebook">
+                        <option value="1200x630">Facebook Shared Image (1200 x 630)</option>
+                        <option value="820x312">Facebook Cover (820 x 312)</option>
+                      </optgroup>
+                      <optgroup label="Twitter / X">
+                        <option value="1200x675">Twitter In-Stream Photo (1200 x 675)</option>
+                        <option value="1500x500">Twitter Header (1500 x 500)</option>
+                      </optgroup>
+                      <optgroup label="LinkedIn">
+                        <option value="1200x627">LinkedIn Shared Image (1200 x 627)</option>
+                        <option value="1128x191">LinkedIn Company Cover (1128 x 191)</option>
+                      </optgroup>
+                    </select>
+                  </div>
+
                   <div className="flex items-center gap-4">
                     <div className="flex flex-col gap-2 w-full">
                       <label className="text-sm font-bold text-foreground">Width (px)</label>

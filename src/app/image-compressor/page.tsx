@@ -12,6 +12,7 @@ export default function ImageCompressorPage() {
   const [compressedBlob, setCompressedBlob] = useState<Blob | null>(null);
   const [quality, setQuality] = useState(80);
   const [isCompressing, setIsCompressing] = useState(false);
+  const [sliderPos, setSliderPos] = useState(50);
 
   const handleFileSelect = (selectedFile: File) => {
     setFile(selectedFile);
@@ -171,55 +172,87 @@ export default function ImageCompressorPage() {
               </a>
             </div>
 
-            {/* Comparison Grid */}
-            <div className="grid sm:grid-cols-2 gap-6">
+            {/* Comparison Slider */}
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between text-sm font-bold px-2">
+                <span className="text-muted-foreground flex items-center gap-2">Original <span className="bg-muted px-2 py-0.5 rounded text-xs">{formatSize(file.size)}</span></span>
+                <span className="text-primary flex items-center gap-2"><span className="bg-primary/10 px-2 py-0.5 rounded text-xs">Compressed {formatSize(compressedBlob.size)}</span></span>
+              </div>
               
-              {/* Original */}
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-foreground flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-muted-foreground"></span>
-                    Original
-                  </h3>
-                  <span className="text-sm font-mono bg-muted px-2 py-1 rounded-md text-foreground">
-                    {formatSize(file.size)}
-                  </span>
-                </div>
-                <div className="aspect-square w-full rounded-2xl border-2 border-border overflow-hidden bg-checkerboard flex items-center justify-center bg-input">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={originalUrl} alt="Original" className="max-w-full max-h-full object-contain" />
-                </div>
-              </div>
+              <div 
+                className="relative aspect-video w-full rounded-2xl border-2 border-border overflow-hidden bg-checkerboard bg-input select-none touch-none"
+                onMouseMove={(e) => {
+                  if (e.buttons !== 1) return; // Only track when mouse is pressed
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const x = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
+                  setSliderPos((x / rect.width) * 100);
+                }}
+                onTouchMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const x = Math.max(0, Math.min(e.touches[0].clientX - rect.left, rect.width));
+                  setSliderPos((x / rect.width) * 100);
+                }}
+              >
+                {/* Bottom Layer: Compressed Image */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img 
+                  src={compressedUrl} 
+                  alt="Compressed" 
+                  className="absolute inset-0 w-full h-full object-contain pointer-events-none" 
+                />
 
-              {/* Compressed */}
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-primary flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-success animate-pulse"></span>
-                    Compressed
-                  </h3>
-                  <span className="text-sm font-mono bg-primary/10 text-primary font-bold px-2 py-1 rounded-md">
-                    {formatSize(compressedBlob.size)}
-                  </span>
-                </div>
-                <div className="relative aspect-square w-full rounded-2xl border-2 border-primary/30 overflow-hidden bg-checkerboard flex items-center justify-center bg-input">
-                  {isCompressing && (
-                    <div className="absolute inset-0 bg-background/50 backdrop-blur-sm flex items-center justify-center z-10">
-                      <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-                    </div>
-                  )}
+                {/* Top Layer: Original Image (clipped) */}
+                <div 
+                  className="absolute inset-y-0 left-0 overflow-hidden"
+                  style={{ width: `${sliderPos}%` }}
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={compressedUrl} alt="Compressed" className="max-w-full max-h-full object-contain" />
-                  
-                  {/* Savings Badge */}
-                  {Number(calculateSavings()) > 0 && (
-                    <div className="absolute top-4 right-4 bg-success text-success-foreground text-sm font-black px-3 py-1.5 rounded-full shadow-lg transform rotate-3">
-                      -{calculateSavings()}% Smaller
-                    </div>
-                  )}
+                  <img 
+                    src={originalUrl} 
+                    alt="Original" 
+                    className="absolute top-0 left-0 h-full max-w-none object-contain pointer-events-none"
+                    style={{ width: "100vw", maxWidth: "calc(100% * (100 / " + Math.max(sliderPos, 0.01) + "))" }} // Using an overlay hack for object-contain is hard, let's use clip-path instead.
+                  />
                 </div>
-              </div>
+                
+                {/* Let's redo the layout to use clip-path for much easier perfectly aligned images */}
+                <div className="absolute inset-0">
+                   {/* eslint-disable-next-line @next/next/no-img-element */}
+                   <img 
+                    src={originalUrl} 
+                    alt="Original" 
+                    className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+                    style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                  />
+                </div>
 
+                {/* Loading overlay */}
+                {isCompressing && (
+                  <div className="absolute inset-0 bg-background/50 backdrop-blur-sm flex items-center justify-center z-20">
+                    <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+                  </div>
+                )}
+
+                {/* Slider Handle */}
+                <div 
+                  className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize z-10 shadow-[0_0_10px_rgba(0,0,0,0.5)] flex items-center justify-center"
+                  style={{ left: `calc(${sliderPos}% - 2px)` }}
+                >
+                  <div className="w-8 h-8 bg-white rounded-full shadow-lg flex items-center justify-center border border-border">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-muted-foreground">
+                      <path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/>
+                    </svg>
+                  </div>
+                </div>
+
+                {/* Savings Badge */}
+                {Number(calculateSavings()) > 0 && (
+                  <div className="absolute bottom-4 right-4 bg-success text-success-foreground text-sm font-black px-3 py-1.5 rounded-full shadow-lg z-10">
+                    -{calculateSavings()}% Smaller
+                  </div>
+                )}
+              </div>
+              <p className="text-center text-sm text-muted-foreground animate-pulse">Drag the slider to compare original vs compressed</p>
             </div>
           </div>
         )}
