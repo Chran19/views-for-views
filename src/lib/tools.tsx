@@ -444,6 +444,87 @@ export const tools: Tool[] = [
     icon: <IconWrapper><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7l8.7 5 8.7-5"/><path d="M12 22V12"/></IconWrapper>, // Box/Regex abstract
     keywords: ["regex tester", "regular expression online", "regex matcher", "regex debug"],
   },
+  {
+    slug: "html-encoder",
+    name: "HTML Encoder / Decoder",
+    description: "Instantly encode or decode HTML entities. Prevent XSS vulnerabilities by converting dangerous characters into safe HTML code.",
+    shortDescription: "Encode & decode HTML entities",
+    category: "Developer Tools",
+    icon: <IconWrapper><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></IconWrapper>,
+    keywords: ["html encoder", "html decoder", "encode html entities", "xss prevent", "html escape"],
+  },
+  {
+    slug: "css-minifier",
+    name: "CSS Minifier",
+    description: "Compress and minify your CSS code instantly. Remove comments, whitespace, and formatting to reduce file size and improve page load speed.",
+    shortDescription: "Compress and minify CSS code",
+    category: "Developer Tools",
+    icon: <IconWrapper><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></IconWrapper>, // Compress icon
+    keywords: ["css minifier", "compress css", "css compressor", "minify css online"],
+  },
+  {
+    slug: "js-minifier",
+    name: "JS Minifier",
+    description: "Compress your JavaScript code online. Instantly remove comments and whitespace to optimize your JS files for faster website performance.",
+    shortDescription: "Compress JavaScript files",
+    category: "Developer Tools",
+    icon: <IconWrapper><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></IconWrapper>, // JS Code + Compress
+    keywords: ["js minifier", "compress javascript", "javascript minifier", "minify js online"],
+  },
+  {
+    slug: "json-to-csv",
+    name: "JSON to CSV Converter",
+    description: "Convert JSON arrays into highly formatted CSV files. Automatically extract keys as headers and parse nested objects securely.",
+    shortDescription: "Convert JSON arrays to CSV files",
+    category: "Developer Tools",
+    icon: <IconWrapper><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M8 17h2"/><path d="M14 13h2"/><path d="M14 17h2"/></IconWrapper>, // File table
+    keywords: ["json to csv", "convert json to csv", "json to excel", "json parser"],
+  },
+  {
+    slug: "csv-to-json",
+    name: "CSV to JSON Converter",
+    description: "Instantly convert CSV files or text into a structured JSON array. Automatically handles headers and quoted comma values perfectly.",
+    shortDescription: "Convert CSV data to JSON array",
+    category: "Developer Tools",
+    icon: <IconWrapper><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></IconWrapper>, // Table to brackets
+    keywords: ["csv to json", "convert csv to json", "excel to json", "csv parser"],
+  },
+  {
+    slug: "coin-flip",
+    name: "Coin Flip",
+    description: "Flip a virtual coin online. A simple, 3D-animated heads or tails coin flipper for making quick decisions or settling disputes.",
+    shortDescription: "Flip a virtual coin instantly",
+    category: "Fun Tools",
+    icon: <IconWrapper><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></IconWrapper>, // Coin / Circle
+    keywords: ["coin flip", "flip a coin", "heads or tails", "random coin flipper"],
+  },
+  {
+    slug: "dice-roller",
+    name: "Dice Roller",
+    description: "Roll virtual dice online. Choose to roll 1 to 6 dice simultaneously with beautiful animations and instant total sum calculations.",
+    shortDescription: "Roll virtual 3D dice",
+    category: "Fun Tools",
+    icon: <IconWrapper><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><circle cx="15.5" cy="15.5" r="1.5"/><circle cx="15.5" cy="8.5" r="1.5"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="12" cy="12" r="1.5"/></IconWrapper>, // Dice with 5 dots
+    keywords: ["dice roller", "roll a die", "virtual dice", "random dice generator"],
+  },
+  {
+    slug: "fake-name-generator",
+    name: "Fake Name Generator",
+    description: "Instantly generate random, realistic fake identities. Includes first name, last name, age, gender, and profession for testing or writing.",
+    shortDescription: "Generate random fake identities",
+    category: "Fun Tools",
+    icon: <IconWrapper><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h6"/><circle cx="17" cy="17" r="2"/></IconWrapper>, // ID Card
+    keywords: ["fake name generator", "random identity", "fake person", "random name generator"],
+  },
+  {
+    slug: "would-you-rather",
+    name: "Would You Rather",
+    description: "Play the classic 'Would You Rather' game online. Over 50 fun, crazy, and difficult scenarios to choose from. See what others voted!",
+    shortDescription: "Play 'Would You Rather'",
+    category: "Fun Tools",
+    icon: <IconWrapper><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 12h.01"/><path d="M15 12h.01"/></IconWrapper>, // Two chat bubbles / Question
+    keywords: ["would you rather", "would you rather game", "hard questions", "fun game online"],
+  },
 ];
 
 export function getToolBySlug(slug: string): Tool | undefined {
