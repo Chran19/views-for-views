@@ -33,14 +33,30 @@ export default function ImageToBase64Page() {
 
   const getOutputString = () => {
     if (!base64String) return "";
-    if (isDataUri) return base64String; // "data:image/png;base64,iVBORw0KGgo..."
-    return base64String.split(",")[1]; // Just the raw base64 "iVBORw0KGgo..."
+    if (isDataUri) return base64String; 
+    return base64String.split(",")[1];
+  };
+
+  const getTruncatedDisplayString = () => {
+     const str = getOutputString();
+     if (str.length < 1000) return str;
+     return str.substring(0, 500) + "\n\n... [ " + (str.length - 1000).toLocaleString() + " characters hidden ] ...\n\n" + str.substring(str.length - 500);
   };
 
   const handleCopy = () => {
     navigator.clipboard.writeText(getOutputString());
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2000);
+  };
+
+  const handleDownloadTxt = () => {
+     const blob = new Blob([getOutputString()], { type: "text/plain" });
+     const url = URL.createObjectURL(blob);
+     const a = document.createElement("a");
+     a.href = url;
+     a.download = `${file?.name || 'image'}_base64.txt`;
+     a.click();
+     URL.revokeObjectURL(url);
   };
 
   const getHtmlSnippet = () => {
@@ -53,187 +69,202 @@ export default function ImageToBase64Page() {
     return `background-image: url('${base64String}');`;
   };
 
+  const getReactSnippet = () => {
+    if (!base64String) return "";
+    return `<img src="${base64String}" alt="${file?.name || 'encoded image'}" />`;
+  };
+
   return (
     <ToolLayout
-      title="Image to Base64 Converter"
-      description="Convert any image into a Base64 encoded string. Perfect for developers looking to embed images directly into HTML or CSS."
+      title="Advanced Image to Base64"
+      description="Convert any image into a Base64 encoded string safely. Features lag-free rendering, TXT file exports, and auto-generated code snippets for HTML, CSS, and React."
       slug="image-to-base64"
       howToUse={[
         "Step 1: Drag and drop your image (JPG, PNG, SVG, WEBP) into the upload box.",
-        "Step 2: The tool instantly reads the file and converts it into a Base64 string.",
+        "Step 2: The tool instantly reads the file and converts it into a Base64 string without lagging.",
         "Step 3: Toggle between 'Data URI format' (for web embedding) and 'Raw Base64'.",
-        "Step 4: Copy the raw string, or use the pre-made HTML/CSS snippets provided.",
-        "Step 5: Paste the code directly into your project files!"
+        "Step 4: Copy the full string, or download it as a TXT file if it's massive.",
+        "Step 5: Use the pre-made HTML/CSS/React snippets to paste directly into your project!"
       ]}
       features={[
-        "100% Client-Side Encoding: Your images are never sent to a server",
-        "Instantly generates HTML <img> and CSS background snippets",
-        "Toggle between standard Data URI and Raw Base64 formats",
-        "Supports SVG, WebP, GIF, PNG, and JPG",
-        "Lightning fast processing, even for large images"
+        "Lag-Free Architecture: Intelligently truncates the visual text field to prevent browser crashes on massive images, while keeping the full string ready to copy.",
+        "TXT Export: Instantly download multi-megabyte Base64 strings as a text file for safe storage.",
+        "Auto-Generated Snippets: Automatically writes HTML <img> tags, CSS Backgrounds, and React JSX for you.",
+        "100% Client-Side Encoding: Your images are never sent to a server.",
+        "Formats Galore: Perfectly supports standard formats, SVGs, WebP, and GIFs."
       ]}
       faqs={[
         {
           question: "What is Base64 image encoding?",
-          answer: "Base64 encoding converts an image file's binary data into an ASCII string format. This allows you to embed the image directly into HTML, CSS, or JSON files without needing to host an external image file.",
+          answer: "Base64 encoding converts an image file's binary data into an ASCII string format. This allows you to embed the image directly into HTML, CSS, or JSON files without needing to host an external image file."
+        },
+        {
+          question: "Why do you hide the middle of the string in the text box?",
+          answer: "Base64 strings for large images can easily exceed millions of characters. Rendering that much text in an HTML textarea will completely freeze or crash your browser. We truncate the visual preview to keep things lightning fast, but the 'Copy' and 'Download' buttons will always give you the full 100% complete string."
         },
         {
           question: "When should I use Base64 instead of image URLs?",
-          answer: "Base64 is great for very small icons or placeholder images, as it prevents the browser from making extra HTTP requests. However, it increases the file size of your HTML/CSS by roughly 30%, so it should not be used for large photographs.",
-        },
-        {
-          question: "What is a Data URI?",
-          answer: "A Data URI is a Base64 string prefixed with metadata (like 'data:image/png;base64,'). This prefix is required for browsers to understand what type of file is being decoded. Our tool generates this automatically.",
-        },
-        {
-          question: "Is there a file size limit?",
-          answer: "While our tool works entirely in your browser and has no hard limits, encoding very large images (over 5MB) will result in extremely long text strings that may freeze your browser when you attempt to copy them. We recommend using this tool for icons and small assets.",
-        },
+          answer: "Base64 is great for very small icons or placeholder images, as it prevents the browser from making extra HTTP requests. However, it increases the file size of your HTML/CSS by roughly 30%, so it should not be used for large photographs."
+        }
       ]}
     >
-      <div className="flex flex-col gap-8 max-w-5xl mx-auto w-full">
+      <div className="flex flex-col gap-8 max-w-6xl mx-auto w-full items-start">
         
         {!file && (
-          <ImageDropzone 
-            onFileSelect={handleFileSelect}
-            title="Upload Image to Encode"
-            subtitle="Drag and drop any image (SVG, PNG, JPG) here."
-          />
+           <div className="w-full bg-card p-4 sm:p-8 rounded-3xl border border-border shadow-lg">
+             <ImageDropzone 
+               onFileSelect={handleFileSelect}
+               title="Upload Image to Encode"
+               subtitle="Drag and drop any image (SVG, PNG, JPG, WEBP) here."
+             />
+           </div>
         )}
 
         {file && previewUrl && base64String && (
-          <div className="grid md:grid-cols-12 gap-8 animate-in fade-in duration-500">
+          <div className="flex flex-col lg:flex-row gap-8 w-full animate-in zoom-in-95 duration-500">
             
             {/* Left Column: Preview & Stats */}
-            <div className="md:col-span-4 flex flex-col gap-6">
-              <div className="bg-surface p-4 rounded-3xl border border-border shadow-sm flex flex-col gap-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-foreground">Preview</h3>
-                  <button 
-                    onClick={() => {
-                      setFile(null);
-                      setPreviewUrl(null);
-                      setBase64String("");
-                    }}
-                    className="text-xs font-semibold text-danger hover:underline"
-                  >
-                    Clear
-                  </button>
-                </div>
-                
-                <div className="aspect-square w-full rounded-2xl border-2 border-border overflow-hidden bg-checkerboard flex items-center justify-center bg-input p-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={previewUrl} alt="Preview" className="max-w-full max-h-full object-contain" />
-                </div>
-                
-                <div className="flex flex-col gap-2 bg-input p-3 rounded-xl border border-border text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Original Size:</span>
-                    <span className="font-mono text-foreground font-bold">{(file.size / 1024).toFixed(1)} KB</span>
+            <div className="flex flex-col gap-6 w-full lg:max-w-sm">
+               <div className="flex flex-col rounded-3xl border border-border bg-card shadow-lg overflow-hidden">
+                  <div className="bg-surface px-6 py-4 border-b border-border flex justify-between items-center">
+                     <h3 className="font-black text-foreground">Visual Preview</h3>
+                     <button 
+                       onClick={() => { setFile(null); setPreviewUrl(null); setBase64String(""); }}
+                       className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-danger bg-input px-3 py-1.5 rounded-lg border border-border transition-colors"
+                     >
+                       Clear Image
+                     </button>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">String Length:</span>
-                    <span className="font-mono text-primary font-bold">{getOutputString().length.toLocaleString()} chars</span>
+                  <div className="aspect-square w-full flex items-center justify-center bg-checkerboard p-4">
+                     {/* eslint-disable-next-line @next/next/no-img-element */}
+                     <img src={previewUrl} alt="Preview" className="max-w-full max-h-full object-contain drop-shadow-xl rounded" />
                   </div>
-                </div>
-              </div>
+               </div>
+
+               <div className="bg-primary/10 border border-primary/20 rounded-3xl p-6 flex flex-col gap-4 text-center shadow-sm">
+                  <div className="flex flex-col">
+                     <span className="text-[10px] font-bold uppercase tracking-widest text-primary/80 mb-1">String Length</span>
+                     <span className="text-4xl font-black text-primary">{getOutputString().length.toLocaleString()}</span>
+                     <span className="text-xs font-bold text-primary/60 mt-1">Characters</span>
+                  </div>
+                  <div className="h-[1px] w-full bg-primary/20 my-1"></div>
+                  <div className="flex justify-between items-center text-sm font-bold text-primary/80 px-2">
+                     <span>Original File:</span>
+                     <span>{(file.size / 1024).toFixed(1)} KB</span>
+                  </div>
+               </div>
             </div>
 
             {/* Right Column: Output */}
-            <div className="md:col-span-8 flex flex-col gap-6">
-              
-              <div className="bg-surface p-6 rounded-3xl border border-border shadow-sm flex flex-col gap-4">
-                
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <h3 className="font-bold text-foreground flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                    Base64 Output
-                  </h3>
+            <div className="flex flex-col gap-6 flex-1 w-full">
+               
+               <div className="flex flex-col rounded-3xl border border-border bg-card shadow-lg overflow-hidden min-h-[300px]">
+                  <div className="bg-surface px-6 py-4 border-b border-border flex justify-between items-center">
+                     <h3 className="font-black text-foreground flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        Base64 Output Engine
+                     </h3>
+                     <div className="flex bg-input rounded-lg border border-border overflow-hidden">
+                        <button 
+                          onClick={() => setIsDataUri(true)}
+                          className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider transition-colors ${isDataUri ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-surface'}`}
+                        >
+                          Data URI
+                        </button>
+                        <button 
+                          onClick={() => setIsDataUri(false)}
+                          className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider transition-colors ${!isDataUri ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-surface'}`}
+                        >
+                          Raw Text
+                        </button>
+                     </div>
+                  </div>
                   
-                  <div className="flex items-center gap-2 bg-input p-1 rounded-xl border border-border">
-                    <button 
-                      onClick={() => setIsDataUri(true)}
-                      className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${isDataUri ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
-                    >
-                      Data URI (Web)
-                    </button>
-                    <button 
-                      onClick={() => setIsDataUri(false)}
-                      className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${!isDataUri ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
-                    >
-                      Raw Base64
-                    </button>
+                  <div className="p-6 relative">
+                     <textarea 
+                       value={getTruncatedDisplayString()}
+                       readOnly
+                       className="w-full h-[250px] rounded-xl border border-input-border bg-input px-4 py-4 font-mono text-sm text-muted-foreground focus:border-primary focus:outline-none resize-none break-all"
+                     />
+                     <div className="absolute bottom-10 right-10 flex gap-3">
+                        <button 
+                          onClick={handleDownloadTxt}
+                          className="px-4 py-3 bg-surface hover:bg-muted text-foreground font-bold uppercase tracking-wider text-xs rounded-xl transition-all shadow-sm border border-border flex items-center gap-2"
+                        >
+                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                           Download .txt
+                        </button>
+                        <button 
+                          onClick={handleCopy}
+                          className="px-6 py-3 bg-primary text-primary-foreground font-black uppercase tracking-widest rounded-xl hover:bg-primary-hover active:scale-95 transition-all shadow-lg flex items-center gap-2"
+                        >
+                          {isCopied ? "Copied Full String!" : "Copy Full String"}
+                        </button>
+                     </div>
                   </div>
-                </div>
+               </div>
 
-                <div className="relative">
-                  <textarea 
-                    value={getOutputString()}
-                    readOnly
-                    className="w-full h-48 rounded-xl border border-input-border bg-input px-4 py-3 font-mono text-sm text-foreground focus:border-primary focus:outline-none resize-none break-all"
-                  />
-                  <div className="absolute bottom-4 right-4 flex gap-2">
-                    <button 
-                      onClick={handleCopy}
-                      className="px-4 py-2 bg-primary/10 text-primary font-bold rounded-lg hover:bg-primary/20 active:scale-95 transition-all flex items-center gap-2 shadow-sm border border-primary/20 backdrop-blur-md"
-                    >
-                      {isCopied ? (
-                        <>
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                          Copied!
-                        </>
-                      ) : (
-                        <>
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                          Copy String
-                        </>
-                      )}
-                    </button>
+               {/* Developer Snippets */}
+               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  
+                  {/* HTML */}
+                  <div className="bg-card p-5 rounded-3xl border border-border shadow-sm flex flex-col gap-3 group hover:border-primary/50 transition-colors">
+                     <div className="flex justify-between items-center">
+                        <h4 className="text-xs font-black uppercase tracking-widest text-foreground">HTML</h4>
+                        <button 
+                           onClick={() => navigator.clipboard.writeText(getHtmlSnippet())}
+                           className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-1 rounded hover:bg-primary hover:text-primary-foreground transition-colors"
+                        >
+                           COPY
+                        </button>
+                     </div>
+                     <div className="bg-input rounded-xl border border-input-border p-3 overflow-hidden h-24 relative">
+                        <code className="text-[10px] text-muted-foreground font-mono break-all">
+                           {getHtmlSnippet().substring(0, 150)}...
+                        </code>
+                        <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-input to-transparent pointer-events-none"></div>
+                     </div>
                   </div>
-                </div>
 
-              </div>
+                  {/* CSS */}
+                  <div className="bg-card p-5 rounded-3xl border border-border shadow-sm flex flex-col gap-3 group hover:border-primary/50 transition-colors">
+                     <div className="flex justify-between items-center">
+                        <h4 className="text-xs font-black uppercase tracking-widest text-foreground">CSS</h4>
+                        <button 
+                           onClick={() => navigator.clipboard.writeText(getCssSnippet())}
+                           className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-1 rounded hover:bg-primary hover:text-primary-foreground transition-colors"
+                        >
+                           COPY
+                        </button>
+                     </div>
+                     <div className="bg-input rounded-xl border border-input-border p-3 overflow-hidden h-24 relative">
+                        <code className="text-[10px] text-muted-foreground font-mono break-all">
+                           {getCssSnippet().substring(0, 150)}...
+                        </code>
+                        <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-input to-transparent pointer-events-none"></div>
+                     </div>
+                  </div>
 
-              {/* Snippets */}
-              <div className="grid sm:grid-cols-2 gap-6">
-                
-                {/* HTML Snippet */}
-                <div className="bg-surface p-5 rounded-2xl border border-border shadow-sm flex flex-col gap-3">
-                  <div className="flex justify-between items-center">
-                    <h4 className="text-sm font-bold text-foreground">HTML Image Tag</h4>
-                    <button 
-                      onClick={() => navigator.clipboard.writeText(getHtmlSnippet())}
-                      className="text-xs font-bold text-primary hover:underline"
-                    >
-                      Copy
-                    </button>
+                  {/* React/JSX */}
+                  <div className="bg-card p-5 rounded-3xl border border-border shadow-sm flex flex-col gap-3 group hover:border-primary/50 transition-colors">
+                     <div className="flex justify-between items-center">
+                        <h4 className="text-xs font-black uppercase tracking-widest text-foreground">React / JSX</h4>
+                        <button 
+                           onClick={() => navigator.clipboard.writeText(getReactSnippet())}
+                           className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-1 rounded hover:bg-primary hover:text-primary-foreground transition-colors"
+                        >
+                           COPY
+                        </button>
+                     </div>
+                     <div className="bg-input rounded-xl border border-input-border p-3 overflow-hidden h-24 relative">
+                        <code className="text-[10px] text-muted-foreground font-mono break-all">
+                           {getReactSnippet().substring(0, 150)}...
+                        </code>
+                        <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-input to-transparent pointer-events-none"></div>
+                     </div>
                   </div>
-                  <div className="bg-input rounded-xl border border-input-border p-3 overflow-hidden">
-                    <code className="text-xs text-muted-foreground font-mono break-all line-clamp-3">
-                      {getHtmlSnippet()}
-                    </code>
-                  </div>
-                </div>
 
-                {/* CSS Snippet */}
-                <div className="bg-surface p-5 rounded-2xl border border-border shadow-sm flex flex-col gap-3">
-                  <div className="flex justify-between items-center">
-                    <h4 className="text-sm font-bold text-foreground">CSS Background</h4>
-                    <button 
-                      onClick={() => navigator.clipboard.writeText(getCssSnippet())}
-                      className="text-xs font-bold text-primary hover:underline"
-                    >
-                      Copy
-                    </button>
-                  </div>
-                  <div className="bg-input rounded-xl border border-input-border p-3 overflow-hidden">
-                    <code className="text-xs text-muted-foreground font-mono break-all line-clamp-3">
-                      {getCssSnippet()}
-                    </code>
-                  </div>
-                </div>
-
-              </div>
+               </div>
 
             </div>
           </div>
