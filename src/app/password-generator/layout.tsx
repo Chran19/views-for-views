@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Password Generator - Free Secure Tool",
+  title: "Password Generator - Free Secure Tool | Kaizer",
   description: "Generate strong, secure passwords instantly. Customizable length, character types, and bulk generation. Uses cryptographic randomness. Free, no signup.",
   keywords: [
     "password generator",
@@ -10,18 +10,18 @@ export const metadata: Metadata = {
     "strong password generator",
   ],
   alternates: {
-    canonical: "https://toolpilot.site/password-generator",
+    canonical: "https://kaizer.page/password-generator",
   },
   openGraph: {
-    title: "Password Generator - Free Secure Tool",
+    title: "Password Generator - Free Secure Tool | Kaizer",
     description: "Generate strong, secure passwords instantly. Customizable length, character types, and bulk generation. Uses cryptographic randomness. Free, no signup.",
-    url: "https://toolpilot.site/password-generator",
+    url: "https://kaizer.page/password-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Password Generator - Free Secure Tool",
+    title: "Password Generator - Free Secure Tool | Kaizer",
     description: "Generate strong, secure passwords instantly. Customizable length, character types, and bulk generation. Uses cryptographic randomness. Free, no signup.",
   }
 };
@@ -35,7 +35,7 @@ export default function PasswordGeneratorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Password Generator",
-    "url": "https://toolpilot.site/password-generator",
+    "url": "https://kaizer.page/password-generator",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Generate strong, secure passwords instantly. Customizable length, character types, and bulk generation. Uses cryptographic randomness. Free, no signup.",

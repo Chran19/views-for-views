@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "JWT Decoder - Decode JSON Web Tokens Online",
+  title: "JWT Decoder - Decode JSON Web Tokens Online | Kaizer",
   description: "Free online JWT Decoder. Instantly decode and inspect the Header and Payload of your JSON Web Tokens securely directly in your browser. 100% private.",
   keywords: [
     "jwt decoder",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "parse jwt"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/jwt-decoder",
+    canonical: "https://kaizer.page/jwt-decoder",
   },
   openGraph: {
-    title: "JWT Decoder - Decode JSON Web Tokens Online",
+    title: "JWT Decoder - Decode JSON Web Tokens Online | Kaizer",
     description: "Free online JWT Decoder. Instantly decode and inspect the Header and Payload of your JSON Web Tokens securely directly in your browser. 100% private.",
-    url: "https://toolpilot.site/jwt-decoder",
+    url: "https://kaizer.page/jwt-decoder",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "JWT Decoder - Decode JSON Web Tokens Online",
+    title: "JWT Decoder - Decode JSON Web Tokens Online | Kaizer",
     description: "Free online JWT Decoder. Instantly decode and inspect the Header and Payload of your JSON Web Tokens securely directly in your browser. 100% private.",
   }
 };
@@ -37,7 +37,7 @@ export default function JwtDecoderLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "JWT Decoder",
-    "url": "https://toolpilot.site/jwt-decoder",
+    "url": "https://kaizer.page/jwt-decoder",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Free online JWT Decoder. Instantly decode and inspect the Header and Payload of your JSON Web Tokens securely directly in your browser. 100% private.",

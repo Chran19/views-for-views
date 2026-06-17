@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Robots.txt Generator - Free SEO Tool",
+  title: "Robots.txt Generator - Free SEO Tool | Kaizer",
   description: "Easily generate a robots.txt file to control how search engines crawl your website. Create perfectly formatted directives instantly.",
   keywords: [
     "robots txt generator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "generate robots txt"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/robots-txt-generator",
+    canonical: "https://kaizer.page/robots-txt-generator",
   },
   openGraph: {
-    title: "Robots.txt Generator - Free SEO Tool",
+    title: "Robots.txt Generator - Free SEO Tool | Kaizer",
     description: "Easily generate a robots.txt file to control how search engines crawl your website. Create perfectly formatted directives instantly.",
-    url: "https://toolpilot.site/robots-txt-generator",
+    url: "https://kaizer.page/robots-txt-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Robots.txt Generator - Free SEO Tool",
+    title: "Robots.txt Generator - Free SEO Tool | Kaizer",
     description: "Easily generate a robots.txt file to control how search engines crawl your website. Create perfectly formatted directives instantly.",
   }
 };
@@ -36,7 +36,7 @@ export default function RobotsTxtLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Robots.txt Generator",
-    "url": "https://toolpilot.site/robots-txt-generator",
+    "url": "https://kaizer.page/robots-txt-generator",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Easily generate a robots.txt file to control how search engines crawl your website. Create perfectly formatted directives instantly.",

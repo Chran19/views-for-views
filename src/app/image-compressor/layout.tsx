@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Image Compressor - Compress JPG, PNG, WEBP Online",
+  title: "Image Compressor - Compress JPG, PNG, WEBP Online | Kaizer",
   description: "Free online image compressor. Reduce file size of JPG, PNG, and WEBP images locally in your browser. 100% private, no server uploads.",
   keywords: [
     "image compressor",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "image size reducer"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/image-compressor",
+    canonical: "https://kaizer.page/image-compressor",
   },
   openGraph: {
-    title: "Image Compressor - Compress JPG, PNG, WEBP Online",
+    title: "Image Compressor - Compress JPG, PNG, WEBP Online | Kaizer",
     description: "Free online image compressor. Reduce file size of JPG, PNG, and WEBP images locally in your browser. 100% private, no server uploads.",
-    url: "https://toolpilot.site/image-compressor",
+    url: "https://kaizer.page/image-compressor",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Image Compressor - Compress JPG, PNG, WEBP Online",
+    title: "Image Compressor - Compress JPG, PNG, WEBP Online | Kaizer",
     description: "Free online image compressor. Reduce file size of JPG, PNG, and WEBP images locally in your browser. 100% private, no server uploads.",
   }
 };
@@ -37,7 +37,7 @@ export default function ImageCompressorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Image Compressor",
-    "url": "https://toolpilot.site/image-compressor",
+    "url": "https://kaizer.page/image-compressor",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "All",
     "description": "Free online image compressor. Reduce file size of JPG, PNG, and WEBP images locally in your browser. 100% private, no server uploads.",

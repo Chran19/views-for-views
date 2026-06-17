@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "HTML to Markdown Converter - Free Online Developer Tool",
+  title: "HTML to Markdown Converter - Free Online Developer Tool | Kaizer",
   description: "Convert HTML markup back into clean, readable Markdown syntax. Useful for migrating content to modern static site generators. Free and secure.",
   keywords: [
     "html to markdown",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "turndown"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/html-to-markdown",
+    canonical: "https://kaizer.page/html-to-markdown",
   },
   openGraph: {
-    title: "HTML to Markdown Converter - Free Online Developer Tool",
+    title: "HTML to Markdown Converter - Free Online Developer Tool | Kaizer",
     description: "Convert HTML markup back into clean, readable Markdown syntax. Useful for migrating content to modern static site generators. Free and secure.",
-    url: "https://toolpilot.site/html-to-markdown",
+    url: "https://kaizer.page/html-to-markdown",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "HTML to Markdown Converter - Free Online Developer Tool",
+    title: "HTML to Markdown Converter - Free Online Developer Tool | Kaizer",
     description: "Convert HTML markup back into clean, readable Markdown syntax. Useful for migrating content to modern static site generators. Free and secure.",
   }
 };
@@ -36,7 +36,7 @@ export default function HtmlToMarkdownLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "HTML to Markdown Converter",
-    "url": "https://toolpilot.site/html-to-markdown",
+    "url": "https://kaizer.page/html-to-markdown",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Convert HTML markup back into clean, readable Markdown syntax. Useful for migrating content to modern static site generators. Free and secure.",

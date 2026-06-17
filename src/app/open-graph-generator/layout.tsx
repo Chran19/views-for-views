@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Open Graph Generator - Create Social Media OG Meta Tags",
+  title: "Open Graph Generator - Create Social Media OG Meta Tags | Kaizer",
   description: "Generate Open Graph (OG) meta tags to make your shared links look perfect on Facebook, Twitter, and LinkedIn. Free OG tag builder.",
   keywords: [
     "open graph",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "twitter card generator"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/open-graph-generator",
+    canonical: "https://kaizer.page/open-graph-generator",
   },
   openGraph: {
-    title: "Open Graph Generator - Create Social Media OG Meta Tags",
+    title: "Open Graph Generator - Create Social Media OG Meta Tags | Kaizer",
     description: "Generate Open Graph (OG) meta tags to make your shared links look perfect on Facebook, Twitter, and LinkedIn. Free OG tag builder.",
-    url: "https://toolpilot.site/open-graph-generator",
+    url: "https://kaizer.page/open-graph-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Open Graph Generator - Create Social Media OG Meta Tags",
+    title: "Open Graph Generator - Create Social Media OG Meta Tags | Kaizer",
     description: "Generate Open Graph (OG) meta tags to make your shared links look perfect on Facebook, Twitter, and LinkedIn. Free OG tag builder.",
   }
 };
@@ -36,7 +36,7 @@ export default function OpenGraphLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Open Graph Tag Generator",
-    "url": "https://toolpilot.site/open-graph-generator",
+    "url": "https://kaizer.page/open-graph-generator",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Generate Open Graph (OG) meta tags to make your shared links look perfect on Facebook, Twitter, and LinkedIn. Free OG tag builder.",

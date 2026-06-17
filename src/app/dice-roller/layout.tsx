@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Dice Roller - Roll Virtual 3D Dice Online",
+  title: "Dice Roller - Roll Virtual 3D Dice Online | Kaizer",
   description: "Free online virtual dice roller. Roll anywhere from 1 to 6 dice simultaneously with beautiful animations and instant total sum calculations.",
   keywords: [
     "dice roller",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "d6 roller online"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/dice-roller",
+    canonical: "https://kaizer.page/dice-roller",
   },
   openGraph: {
-    title: "Dice Roller - Roll Virtual 3D Dice Online",
+    title: "Dice Roller - Roll Virtual 3D Dice Online | Kaizer",
     description: "Free online virtual dice roller. Roll anywhere from 1 to 6 dice simultaneously with beautiful animations and instant total sum calculations.",
-    url: "https://toolpilot.site/dice-roller",
+    url: "https://kaizer.page/dice-roller",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dice Roller - Roll Virtual 3D Dice Online",
+    title: "Dice Roller - Roll Virtual 3D Dice Online | Kaizer",
     description: "Free online virtual dice roller. Roll anywhere from 1 to 6 dice simultaneously with beautiful animations and instant total sum calculations.",
   }
 };
@@ -36,7 +36,7 @@ export default function DiceRollerLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Dice Roller",
-    "url": "https://toolpilot.site/dice-roller",
+    "url": "https://kaizer.page/dice-roller",
     "applicationCategory": "EntertainmentApplication",
     "operatingSystem": "All",
     "description": "Free online virtual dice roller. Roll anywhere from 1 to 6 dice simultaneously with beautiful animations and instant total sum calculations.",

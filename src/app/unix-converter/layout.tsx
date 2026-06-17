@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Unix Timestamp Converter - Epoch to Date Generator Online",
+  title: "Unix Timestamp Converter - Epoch to Date Generator Online | Kaizer",
   description: "Free online Unix Epoch Timestamp Converter. Instantly convert epoch timestamps to human-readable dates, or human dates to Unix timestamps.",
   keywords: [
     "unix timestamp converter",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "epoch time now"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/unix-converter",
+    canonical: "https://kaizer.page/unix-converter",
   },
   openGraph: {
-    title: "Unix Timestamp Converter - Epoch to Date Generator Online",
+    title: "Unix Timestamp Converter - Epoch to Date Generator Online | Kaizer",
     description: "Free online Unix Epoch Timestamp Converter. Instantly convert epoch timestamps to human-readable dates, or human dates to Unix timestamps.",
-    url: "https://toolpilot.site/unix-converter",
+    url: "https://kaizer.page/unix-converter",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Unix Timestamp Converter - Epoch to Date Generator Online",
+    title: "Unix Timestamp Converter - Epoch to Date Generator Online | Kaizer",
     description: "Free online Unix Epoch Timestamp Converter. Instantly convert epoch timestamps to human-readable dates, or human dates to Unix timestamps.",
   }
 };
@@ -37,7 +37,7 @@ export default function UnixConverterLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Unix Timestamp Converter",
-    "url": "https://toolpilot.site/unix-converter",
+    "url": "https://kaizer.page/unix-converter",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Free online Unix Epoch Timestamp Converter. Instantly convert epoch timestamps to human-readable dates, or human dates to Unix timestamps.",

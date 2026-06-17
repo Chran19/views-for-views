@@ -28,23 +28,25 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Bottom Bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-sm text-primary-foreground">
               ⚡
             </span>
-            <span className="font-semibold text-foreground">ToolPilot</span>
+            <span className="font-semibold text-foreground">Kaizer</span>
             <span>© {new Date().getFullYear()}</span>
           </div>
           <div className="flex gap-6 text-sm text-muted-foreground">
-            <Link href="/" className="no-underline hover:text-primary">
+            <Link href="/privacy-policy" className="no-underline hover:text-primary">
               Privacy Policy
             </Link>
-            <Link href="/" className="no-underline hover:text-primary">
+            <Link href="/terms-of-service" className="no-underline hover:text-primary">
+              Terms of Service
+            </Link>
+            <Link href="/about" className="no-underline hover:text-primary">
               About
             </Link>
-            <Link href="/" className="no-underline hover:text-primary">
+            <Link href="/contact" className="no-underline hover:text-primary">
               Contact
             </Link>
           </div>

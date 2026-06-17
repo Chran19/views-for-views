@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SSL Certificate Checker - Verify HTTPS Security",
+  title: "SSL Certificate Checker - Verify HTTPS Security | Kaizer",
   description: "Verify the installation and validity of an SSL certificate. Check expiration dates, issuer details, and encryption strength.",
   keywords: [
     "ssl checker",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "ssl verify"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/ssl-checker",
+    canonical: "https://kaizer.page/ssl-checker",
   },
   openGraph: {
-    title: "SSL Certificate Checker - Verify HTTPS Security",
+    title: "SSL Certificate Checker - Verify HTTPS Security | Kaizer",
     description: "Verify the installation and validity of an SSL certificate. Check expiration dates, issuer details, and encryption strength.",
-    url: "https://toolpilot.site/ssl-checker",
+    url: "https://kaizer.page/ssl-checker",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SSL Certificate Checker - Verify HTTPS Security",
+    title: "SSL Certificate Checker - Verify HTTPS Security | Kaizer",
     description: "Verify the installation and validity of an SSL certificate. Check expiration dates, issuer details, and encryption strength.",
   }
 };
@@ -36,7 +36,7 @@ export default function SslCheckerLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "SSL Certificate Checker",
-    "url": "https://toolpilot.site/ssl-checker",
+    "url": "https://kaizer.page/ssl-checker",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Verify the installation and validity of an SSL certificate. Check expiration dates, issuer details, and encryption strength.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Regex Tester - Test & Debug Regular Expressions Online",
+  title: "Regex Tester - Test & Debug Regular Expressions Online | Kaizer",
   description: "Free online Regex tester. Test, debug, and learn Regular Expressions (RegEx) in real-time with instant match highlighting. 100% client-side and secure.",
   keywords: [
     "regex tester",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "regex playground"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/regex-tester",
+    canonical: "https://kaizer.page/regex-tester",
   },
   openGraph: {
-    title: "Regex Tester - Test & Debug Regular Expressions Online",
+    title: "Regex Tester - Test & Debug Regular Expressions Online | Kaizer",
     description: "Free online Regex tester. Test, debug, and learn Regular Expressions (RegEx) in real-time with instant match highlighting. 100% client-side and secure.",
-    url: "https://toolpilot.site/regex-tester",
+    url: "https://kaizer.page/regex-tester",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Regex Tester - Test & Debug Regular Expressions Online",
+    title: "Regex Tester - Test & Debug Regular Expressions Online | Kaizer",
     description: "Free online Regex tester. Test, debug, and learn Regular Expressions (RegEx) in real-time with instant match highlighting. 100% client-side and secure.",
   }
 };
@@ -36,7 +36,7 @@ export default function RegexTesterLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Regex Tester",
-    "url": "https://toolpilot.site/regex-tester",
+    "url": "https://kaizer.page/regex-tester",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Free online Regex tester. Test, debug, and learn Regular Expressions (RegEx) in real-time with instant match highlighting. 100% client-side and secure.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "CSS Minifier - Compress CSS Code Online",
+  title: "CSS Minifier - Compress CSS Code Online | Kaizer",
   description: "Free online CSS Minifier. Instantly compress your CSS code by removing comments and whitespace to improve your website's load speed and SEO.",
   keywords: [
     "css minifier",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "reduce css size"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/css-minifier",
+    canonical: "https://kaizer.page/css-minifier",
   },
   openGraph: {
-    title: "CSS Minifier - Compress CSS Code Online",
+    title: "CSS Minifier - Compress CSS Code Online | Kaizer",
     description: "Free online CSS Minifier. Instantly compress your CSS code by removing comments and whitespace to improve your website's load speed and SEO.",
-    url: "https://toolpilot.site/css-minifier",
+    url: "https://kaizer.page/css-minifier",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CSS Minifier - Compress CSS Code Online",
+    title: "CSS Minifier - Compress CSS Code Online | Kaizer",
     description: "Free online CSS Minifier. Instantly compress your CSS code by removing comments and whitespace to improve your website's load speed and SEO.",
   }
 };
@@ -36,7 +36,7 @@ export default function CssMinifierLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "CSS Minifier",
-    "url": "https://toolpilot.site/css-minifier",
+    "url": "https://kaizer.page/css-minifier",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Free online CSS Minifier. Instantly compress your CSS code by removing comments and whitespace to improve your website's load speed and SEO.",

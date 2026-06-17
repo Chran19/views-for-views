@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Date Difference Calculator - Calculate Days Between Dates",
+  title: "Date Difference Calculator - Calculate Days Between Dates | Kaizer",
   description: "Free online date difference calculator. Find out exactly how many years, months, and days are between two dates. Fast, private, and easy to use.",
   keywords: [
     "date difference calculator",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "years months days calculator"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/date-difference",
+    canonical: "https://kaizer.page/date-difference",
   },
   openGraph: {
-    title: "Date Difference Calculator - Calculate Days Between Dates",
+    title: "Date Difference Calculator - Calculate Days Between Dates | Kaizer",
     description: "Free online date difference calculator. Find out exactly how many years, months, and days are between two dates. Fast, private, and easy to use.",
-    url: "https://toolpilot.site/date-difference",
+    url: "https://kaizer.page/date-difference",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Date Difference Calculator - Calculate Days Between Dates",
+    title: "Date Difference Calculator - Calculate Days Between Dates | Kaizer",
     description: "Free online date difference calculator. Find out exactly how many years, months, and days are between two dates. Fast, private, and easy to use.",
   }
 };
@@ -37,7 +37,7 @@ export default function DateDifferenceLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Date Difference Calculator",
-    "url": "https://toolpilot.site/date-difference",
+    "url": "https://kaizer.page/date-difference",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Free online date difference calculator. Find out exactly how many years, months, and days are between two dates. Fast, private, and easy to use.",

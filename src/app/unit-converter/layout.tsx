@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Unit Converter - Length, Weight, Temperature Online",
+  title: "Unit Converter - Length, Weight, Temperature Online | Kaizer",
   description: "Free online unit converter. Instantly convert length, weight, temperature, and data storage metrics. Easy, fast, and secure client-side processing.",
   keywords: [
     "unit converter",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "data storage converter"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/unit-converter",
+    canonical: "https://kaizer.page/unit-converter",
   },
   openGraph: {
-    title: "Unit Converter - Length, Weight, Temperature Online",
+    title: "Unit Converter - Length, Weight, Temperature Online | Kaizer",
     description: "Free online unit converter. Instantly convert length, weight, temperature, and data storage metrics. Easy, fast, and secure client-side processing.",
-    url: "https://toolpilot.site/unit-converter",
+    url: "https://kaizer.page/unit-converter",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Unit Converter - Length, Weight, Temperature Online",
+    title: "Unit Converter - Length, Weight, Temperature Online | Kaizer",
     description: "Free online unit converter. Instantly convert length, weight, temperature, and data storage metrics. Easy, fast, and secure client-side processing.",
   }
 };
@@ -37,7 +37,7 @@ export default function UnitConverterLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Unit Converter",
-    "url": "https://toolpilot.site/unit-converter",
+    "url": "https://kaizer.page/unit-converter",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Free online unit converter. Instantly convert length, weight, temperature, and data storage metrics. Easy, fast, and secure client-side processing.",

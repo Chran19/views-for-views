@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "PNG to JPG Converter - Convert PNGs Online",
+  title: "PNG to JPG Converter - Convert PNGs Online | Kaizer",
   description: "Free online PNG to JPG converter. Instantly convert transparent PNG images to solid JPG format directly in your browser. Fast, free, and 100% private.",
   keywords: [
     "png to jpg",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "png to jpeg"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/png-to-jpg",
+    canonical: "https://kaizer.page/png-to-jpg",
   },
   openGraph: {
-    title: "PNG to JPG Converter - Convert PNGs Online",
+    title: "PNG to JPG Converter - Convert PNGs Online | Kaizer",
     description: "Free online PNG to JPG converter. Instantly convert transparent PNG images to solid JPG format directly in your browser. Fast, free, and 100% private.",
-    url: "https://toolpilot.site/png-to-jpg",
+    url: "https://kaizer.page/png-to-jpg",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "PNG to JPG Converter - Convert PNGs Online",
+    title: "PNG to JPG Converter - Convert PNGs Online | Kaizer",
     description: "Free online PNG to JPG converter. Instantly convert transparent PNG images to solid JPG format directly in your browser. Fast, free, and 100% private.",
   }
 };
@@ -36,7 +36,7 @@ export default function PngToJpgLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "PNG to JPG Converter",
-    "url": "https://toolpilot.site/png-to-jpg",
+    "url": "https://kaizer.page/png-to-jpg",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "All",
     "description": "Free online PNG to JPG converter. Instantly convert transparent PNG images to solid JPG format directly in your browser. Fast, free, and 100% private.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Pixel to REM Converter - CSS Units Calculator",
+  title: "Pixel to REM Converter - CSS Units Calculator | Kaizer",
   description: "Instantly convert Pixel (px) values to REM values based on your project's root font size. Essential for responsive CSS design.",
   keywords: [
     "px to rem",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "responsive design"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/pixel-to-rem",
+    canonical: "https://kaizer.page/pixel-to-rem",
   },
   openGraph: {
-    title: "Pixel to REM Converter - CSS Units Calculator",
+    title: "Pixel to REM Converter - CSS Units Calculator | Kaizer",
     description: "Instantly convert Pixel (px) values to REM values based on your project's root font size. Essential for responsive CSS design.",
-    url: "https://toolpilot.site/pixel-to-rem",
+    url: "https://kaizer.page/pixel-to-rem",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pixel to REM Converter - CSS Units Calculator",
+    title: "Pixel to REM Converter - CSS Units Calculator | Kaizer",
     description: "Instantly convert Pixel (px) values to REM values based on your project's root font size. Essential for responsive CSS design.",
   }
 };
@@ -36,7 +36,7 @@ export default function PxToRemLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Pixel to REM Converter",
-    "url": "https://toolpilot.site/pixel-to-rem",
+    "url": "https://kaizer.page/pixel-to-rem",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Instantly convert Pixel (px) values to REM values based on your project's root font size. Essential for responsive CSS design.",

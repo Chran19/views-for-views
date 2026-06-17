@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Online Ruler – Actual Size in CM, MM & Inches",
+  title: "Online Ruler – Actual Size in CM, MM & Inches | Kaizer",
   description: "Measure objects directly on your screen with this highly accurate online ruler. Features full-screen mode, draggable floating ruler, and precise monitor calibration.",
   keywords: [
     "online ruler",
@@ -13,18 +13,18 @@ export const metadata: Metadata = {
     "screen ruler"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/online-ruler",
+    canonical: "https://kaizer.page/online-ruler",
   },
   openGraph: {
-    title: "Online Ruler – Actual Size in CM, MM & Inches",
+    title: "Online Ruler – Actual Size in CM, MM & Inches | Kaizer",
     description: "Measure objects directly on your screen with this highly accurate online ruler. Features full-screen mode, draggable floating ruler, and precise monitor calibration.",
-    url: "https://toolpilot.site/online-ruler",
+    url: "https://kaizer.page/online-ruler",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Online Ruler – Actual Size in CM, MM & Inches",
+    title: "Online Ruler – Actual Size in CM, MM & Inches | Kaizer",
     description: "Measure objects directly on your screen with this highly accurate online ruler. Features full-screen mode, draggable floating ruler, and precise monitor calibration.",
   }
 };
@@ -38,7 +38,7 @@ export default function OnlineRulerLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Online Ruler",
-    "url": "https://toolpilot.site/online-ruler",
+    "url": "https://kaizer.page/online-ruler",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Measure objects directly on your screen with this highly accurate online ruler. Features full-screen mode, draggable floating ruler, and precise monitor calibration.",

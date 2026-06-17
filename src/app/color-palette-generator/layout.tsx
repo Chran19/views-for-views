@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Color Palette Generator - Create Beautiful UI Colors",
+  title: "Color Palette Generator - Create Beautiful UI Colors | Kaizer",
   description: "Generate cohesive color palettes for your web and app designs. Explore complementary, analogous, and triadic colors instantly.",
   keywords: [
     "color palette generator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "color combination"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/color-palette-generator",
+    canonical: "https://kaizer.page/color-palette-generator",
   },
   openGraph: {
-    title: "Color Palette Generator - Create Beautiful UI Colors",
+    title: "Color Palette Generator - Create Beautiful UI Colors | Kaizer",
     description: "Generate cohesive color palettes for your web and app designs. Explore complementary, analogous, and triadic colors instantly.",
-    url: "https://toolpilot.site/color-palette-generator",
+    url: "https://kaizer.page/color-palette-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Color Palette Generator - Create Beautiful UI Colors",
+    title: "Color Palette Generator - Create Beautiful UI Colors | Kaizer",
     description: "Generate cohesive color palettes for your web and app designs. Explore complementary, analogous, and triadic colors instantly.",
   }
 };
@@ -36,7 +36,7 @@ export default function ColorPaletteLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Color Palette Generator",
-    "url": "https://toolpilot.site/color-palette-generator",
+    "url": "https://kaizer.page/color-palette-generator",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "All",
     "description": "Generate cohesive color palettes for your web and app designs. Explore complementary, analogous, and triadic colors instantly.",

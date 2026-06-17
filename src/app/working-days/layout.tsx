@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Working Days Calculator - Business Days Between Dates",
+  title: "Working Days Calculator - Business Days Between Dates | Kaizer",
   description: "Free online working days calculator. Quickly find the number of business days between two dates, excluding weekends (Saturdays and Sundays).",
   keywords: [
     "working days calculator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "calculate business days online"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/working-days",
+    canonical: "https://kaizer.page/working-days",
   },
   openGraph: {
-    title: "Working Days Calculator - Business Days Between Dates",
+    title: "Working Days Calculator - Business Days Between Dates | Kaizer",
     description: "Free online working days calculator. Quickly find the number of business days between two dates, excluding weekends (Saturdays and Sundays).",
-    url: "https://toolpilot.site/working-days",
+    url: "https://kaizer.page/working-days",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Working Days Calculator - Business Days Between Dates",
+    title: "Working Days Calculator - Business Days Between Dates | Kaizer",
     description: "Free online working days calculator. Quickly find the number of business days between two dates, excluding weekends (Saturdays and Sundays).",
   }
 };
@@ -36,7 +36,7 @@ export default function WorkingDaysLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Working Days Calculator",
-    "url": "https://toolpilot.site/working-days",
+    "url": "https://kaizer.page/working-days",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Free online working days calculator. Quickly find the number of business days between two dates, excluding weekends (Saturdays and Sundays).",

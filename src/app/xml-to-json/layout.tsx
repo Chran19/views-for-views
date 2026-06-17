@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "XML to JSON Converter - Free Online Developer Tool",
+  title: "XML to JSON Converter - Free Online Developer Tool | Kaizer",
   description: "Parse XML documents and convert them to standard JSON object format for easy API integration. Fast, secure, and runs entirely in your browser.",
   keywords: [
     "xml to json",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "xml to json online"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/xml-to-json",
+    canonical: "https://kaizer.page/xml-to-json",
   },
   openGraph: {
-    title: "XML to JSON Converter - Free Online Developer Tool",
+    title: "XML to JSON Converter - Free Online Developer Tool | Kaizer",
     description: "Parse XML documents and convert them to standard JSON object format for easy API integration. Fast, secure, and runs entirely in your browser.",
-    url: "https://toolpilot.site/xml-to-json",
+    url: "https://kaizer.page/xml-to-json",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "XML to JSON Converter - Free Online Developer Tool",
+    title: "XML to JSON Converter - Free Online Developer Tool | Kaizer",
     description: "Parse XML documents and convert them to standard JSON object format for easy API integration. Fast, secure, and runs entirely in your browser.",
   }
 };
@@ -37,7 +37,7 @@ export default function XmlToJsonLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "XML to JSON Converter",
-    "url": "https://toolpilot.site/xml-to-json",
+    "url": "https://kaizer.page/xml-to-json",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Parse XML documents and convert them to standard JSON object format for easy API integration. Fast, secure, and runs entirely in your browser.",

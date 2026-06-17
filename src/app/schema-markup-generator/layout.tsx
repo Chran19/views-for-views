@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Schema Markup Generator - Create JSON-LD Free",
+  title: "Schema Markup Generator - Create JSON-LD Free | Kaizer",
   description: "Create JSON-LD schema markup for your website to get rich snippets in Google search results. Supports Article, Organization, and FAQ schemas.",
   keywords: [
     "schema markup",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "seo schema generator"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/schema-markup-generator",
+    canonical: "https://kaizer.page/schema-markup-generator",
   },
   openGraph: {
-    title: "Schema Markup Generator - Create JSON-LD Free",
+    title: "Schema Markup Generator - Create JSON-LD Free | Kaizer",
     description: "Create JSON-LD schema markup for your website to get rich snippets in Google search results. Supports Article, Organization, and FAQ schemas.",
-    url: "https://toolpilot.site/schema-markup-generator",
+    url: "https://kaizer.page/schema-markup-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Schema Markup Generator - Create JSON-LD Free",
+    title: "Schema Markup Generator - Create JSON-LD Free | Kaizer",
     description: "Create JSON-LD schema markup for your website to get rich snippets in Google search results. Supports Article, Organization, and FAQ schemas.",
   }
 };
@@ -36,7 +36,7 @@ export default function SchemaMarkupLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Schema Markup Generator",
-    "url": "https://toolpilot.site/schema-markup-generator",
+    "url": "https://kaizer.page/schema-markup-generator",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Create JSON-LD schema markup for your website to get rich snippets in Google search results. Supports Article, Organization, and FAQ schemas.",

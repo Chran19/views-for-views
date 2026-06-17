@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Truth or Dare Generator - Random Questions & Challenges",
+  title: "Truth or Dare Generator - Random Questions & Challenges | Kaizer",
   description: "Free online truth or dare generator. Play the classic party game with hundreds of curated, fun, and safe truths and dares. Perfect for sleepovers, parties, and friends.",
   keywords: [
     "truth or dare",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "party games online"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/truth-or-dare",
+    canonical: "https://kaizer.page/truth-or-dare",
   },
   openGraph: {
-    title: "Truth or Dare Generator - Random Questions & Challenges",
+    title: "Truth or Dare Generator - Random Questions & Challenges | Kaizer",
     description: "Free online truth or dare generator. Play the classic party game with hundreds of curated, fun, and safe truths and dares. Perfect for sleepovers, parties, and friends.",
-    url: "https://toolpilot.site/truth-or-dare",
+    url: "https://kaizer.page/truth-or-dare",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Truth or Dare Generator - Random Questions & Challenges",
+    title: "Truth or Dare Generator - Random Questions & Challenges | Kaizer",
     description: "Free online truth or dare generator. Play the classic party game with hundreds of curated, fun, and safe truths and dares. Perfect for sleepovers, parties, and friends.",
   }
 };
@@ -36,7 +36,7 @@ export default function TruthDareLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Truth or Dare Generator",
-    "url": "https://toolpilot.site/truth-or-dare",
+    "url": "https://kaizer.page/truth-or-dare",
     "applicationCategory": "EntertainmentApplication",
     "operatingSystem": "All",
     "description": "Free online truth or dare generator. Play the classic party game with hundreds of curated, fun, and safe truths and dares. Perfect for sleepovers, parties, and friends.",

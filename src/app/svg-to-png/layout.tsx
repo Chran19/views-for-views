@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SVG to PNG Converter - Convert Vectors to Images Free",
+  title: "SVG to PNG Converter - Convert Vectors to Images Free | Kaizer",
   description: "Convert infinitely scalable SVG vector images into standard PNG raster images with a specified transparent background. Free and runs entirely in your browser.",
   keywords: [
     "svg to png",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "transparent png generator"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/svg-to-png",
+    canonical: "https://kaizer.page/svg-to-png",
   },
   openGraph: {
-    title: "SVG to PNG Converter - Convert Vectors to Images Free",
+    title: "SVG to PNG Converter - Convert Vectors to Images Free | Kaizer",
     description: "Convert infinitely scalable SVG vector images into standard PNG raster images with a specified transparent background. Free and runs entirely in your browser.",
-    url: "https://toolpilot.site/svg-to-png",
+    url: "https://kaizer.page/svg-to-png",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SVG to PNG Converter - Convert Vectors to Images Free",
+    title: "SVG to PNG Converter - Convert Vectors to Images Free | Kaizer",
     description: "Convert infinitely scalable SVG vector images into standard PNG raster images with a specified transparent background. Free and runs entirely in your browser.",
   }
 };
@@ -36,7 +36,7 @@ export default function SvgToPngLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "SVG to PNG Converter",
-    "url": "https://toolpilot.site/svg-to-png",
+    "url": "https://kaizer.page/svg-to-png",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "All",
     "description": "Convert infinitely scalable SVG vector images into standard PNG raster images with a specified transparent background. Free and runs entirely in your browser.",

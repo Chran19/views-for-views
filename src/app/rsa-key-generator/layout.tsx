@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "RSA Key Pair Generator - Generate Public & Private Keys",
+  title: "RSA Key Pair Generator - Generate Public & Private Keys | Kaizer",
   description: "Generate secure RSA public and private key pairs instantly in your browser. Supports 1024, 2048, and 4096-bit keys for encryption and SSH authentication.",
   keywords: [
     "rsa generator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "private key"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/rsa-key-generator",
+    canonical: "https://kaizer.page/rsa-key-generator",
   },
   openGraph: {
-    title: "RSA Key Pair Generator - Generate Public & Private Keys",
+    title: "RSA Key Pair Generator - Generate Public & Private Keys | Kaizer",
     description: "Generate secure RSA public and private key pairs instantly in your browser. Supports 1024, 2048, and 4096-bit keys for encryption and SSH authentication.",
-    url: "https://toolpilot.site/rsa-key-generator",
+    url: "https://kaizer.page/rsa-key-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "RSA Key Pair Generator - Generate Public & Private Keys",
+    title: "RSA Key Pair Generator - Generate Public & Private Keys | Kaizer",
     description: "Generate secure RSA public and private key pairs instantly in your browser. Supports 1024, 2048, and 4096-bit keys for encryption and SSH authentication.",
   }
 };
@@ -36,7 +36,7 @@ export default function RsaGeneratorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "RSA Key Pair Generator",
-    "url": "https://toolpilot.site/rsa-key-generator",
+    "url": "https://kaizer.page/rsa-key-generator",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Generate secure RSA public and private key pairs instantly in your browser. Supports 1024, 2048, and 4096-bit keys for encryption and SSH authentication.",

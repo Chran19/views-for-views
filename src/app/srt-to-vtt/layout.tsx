@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SRT to VTT Converter - Convert Subtitles Online Free",
+  title: "SRT to VTT Converter - Convert Subtitles Online Free | Kaizer",
   description: "Convert SubRip subtitle files (.srt) to WebVTT (.vtt) format instantly for modern HTML5 video players.",
   keywords: [
     "srt to vtt",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "html5 video subtitles"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/srt-to-vtt",
+    canonical: "https://kaizer.page/srt-to-vtt",
   },
   openGraph: {
-    title: "SRT to VTT Converter - Convert Subtitles Online Free",
+    title: "SRT to VTT Converter - Convert Subtitles Online Free | Kaizer",
     description: "Convert SubRip subtitle files (.srt) to WebVTT (.vtt) format instantly for modern HTML5 video players.",
-    url: "https://toolpilot.site/srt-to-vtt",
+    url: "https://kaizer.page/srt-to-vtt",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SRT to VTT Converter - Convert Subtitles Online Free",
+    title: "SRT to VTT Converter - Convert Subtitles Online Free | Kaizer",
     description: "Convert SubRip subtitle files (.srt) to WebVTT (.vtt) format instantly for modern HTML5 video players.",
   }
 };
@@ -36,7 +36,7 @@ export default function SrtToVttLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "SRT to VTT Converter",
-    "url": "https://toolpilot.site/srt-to-vtt",
+    "url": "https://kaizer.page/srt-to-vtt",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Convert SubRip subtitle files (.srt) to WebVTT (.vtt) format instantly for modern HTML5 video players.",

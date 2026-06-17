@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Age Calculator - Free Online Tool",
+  title: "Age Calculator - Free Online Tool | Kaizer",
   description: "Calculate your exact age in years, months, and days. Find your next birthday countdown, day of birth, and zodiac sign. Free, no signup required.",
   keywords: [
     "age calculator",
@@ -10,18 +10,18 @@ export const metadata: Metadata = {
     "date of birth calculator",
   ],
   alternates: {
-    canonical: "https://toolpilot.site/age-calculator",
+    canonical: "https://kaizer.page/age-calculator",
   },
   openGraph: {
-    title: "Age Calculator - Free Online Tool",
+    title: "Age Calculator - Free Online Tool | Kaizer",
     description: "Calculate your exact age in years, months, and days. Find your next birthday countdown, day of birth, and zodiac sign. Free, no signup required.",
-    url: "https://toolpilot.site/age-calculator",
+    url: "https://kaizer.page/age-calculator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Age Calculator - Free Online Tool",
+    title: "Age Calculator - Free Online Tool | Kaizer",
     description: "Calculate your exact age in years, months, and days. Find your next birthday countdown, day of birth, and zodiac sign. Free, no signup required.",
   }
 };
@@ -35,7 +35,7 @@ export default function AgeCalculatorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Age Calculator",
-    "url": "https://toolpilot.site/age-calculator",
+    "url": "https://kaizer.page/age-calculator",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Calculate your exact age in years, months, and days. Find your next birthday countdown, day of birth, and zodiac sign. Free, no signup required.",

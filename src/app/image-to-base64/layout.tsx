@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Image to Base64 Converter - Encode Images Online",
+  title: "Image to Base64 Converter - Encode Images Online | Kaizer",
   description: "Free online Image to Base64 encoder. Instantly convert JPG, PNG, SVG, and WEBP images into Base64 strings or Data URIs for HTML and CSS embedding.",
   keywords: [
     "image to base64",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "encode image"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/image-to-base64",
+    canonical: "https://kaizer.page/image-to-base64",
   },
   openGraph: {
-    title: "Image to Base64 Converter - Encode Images Online",
+    title: "Image to Base64 Converter - Encode Images Online | Kaizer",
     description: "Free online Image to Base64 encoder. Instantly convert JPG, PNG, SVG, and WEBP images into Base64 strings or Data URIs for HTML and CSS embedding.",
-    url: "https://toolpilot.site/image-to-base64",
+    url: "https://kaizer.page/image-to-base64",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Image to Base64 Converter - Encode Images Online",
+    title: "Image to Base64 Converter - Encode Images Online | Kaizer",
     description: "Free online Image to Base64 encoder. Instantly convert JPG, PNG, SVG, and WEBP images into Base64 strings or Data URIs for HTML and CSS embedding.",
   }
 };
@@ -36,7 +36,7 @@ export default function ImageToBase64Layout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Image to Base64 Converter",
-    "url": "https://toolpilot.site/image-to-base64",
+    "url": "https://kaizer.page/image-to-base64",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Free online Image to Base64 encoder. Instantly convert JPG, PNG, SVG, and WEBP images into Base64 strings or Data URIs for HTML and CSS embedding.",

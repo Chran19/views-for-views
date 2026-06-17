@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "EXIF Data Viewer & Remover - Protect Photo Privacy",
+  title: "EXIF Data Viewer & Remover - Protect Photo Privacy | Kaizer",
   description: "View and remove hidden EXIF metadata from your photos instantly. Protect your privacy before sharing images online.",
   keywords: [
     "exif data",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "view exif data online"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/exif-data",
+    canonical: "https://kaizer.page/exif-data",
   },
   openGraph: {
-    title: "EXIF Data Viewer & Remover - Protect Photo Privacy",
+    title: "EXIF Data Viewer & Remover - Protect Photo Privacy | Kaizer",
     description: "View and remove hidden EXIF metadata from your photos instantly. Protect your privacy before sharing images online.",
-    url: "https://toolpilot.site/exif-data",
+    url: "https://kaizer.page/exif-data",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "EXIF Data Viewer & Remover - Protect Photo Privacy",
+    title: "EXIF Data Viewer & Remover - Protect Photo Privacy | Kaizer",
     description: "View and remove hidden EXIF metadata from your photos instantly. Protect your privacy before sharing images online.",
   }
 };
@@ -36,7 +36,7 @@ export default function ExifDataLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "EXIF Data Viewer",
-    "url": "https://toolpilot.site/exif-data",
+    "url": "https://kaizer.page/exif-data",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "View and remove hidden EXIF metadata from your photos instantly. Protect your privacy before sharing images online.",

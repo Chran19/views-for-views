@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "CRON Expression Generator - Build & Test CRON Schedules",
+  title: "CRON Expression Generator - Build & Test CRON Schedules | Kaizer",
   description: "A visual tool to build, explain, and validate cron schedule expressions for your background jobs. See human-readable descriptions and next execution dates.",
   keywords: [
     "cron generator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "cron explainer"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/cron-expression-generator",
+    canonical: "https://kaizer.page/cron-expression-generator",
   },
   openGraph: {
-    title: "CRON Expression Generator - Build & Test CRON Schedules",
+    title: "CRON Expression Generator - Build & Test CRON Schedules | Kaizer",
     description: "A visual tool to build, explain, and validate cron schedule expressions for your background jobs. See human-readable descriptions and next execution dates.",
-    url: "https://toolpilot.site/cron-expression-generator",
+    url: "https://kaizer.page/cron-expression-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CRON Expression Generator - Build & Test CRON Schedules",
+    title: "CRON Expression Generator - Build & Test CRON Schedules | Kaizer",
     description: "A visual tool to build, explain, and validate cron schedule expressions for your background jobs. See human-readable descriptions and next execution dates.",
   }
 };
@@ -36,7 +36,7 @@ export default function CronGeneratorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "CRON Expression Generator",
-    "url": "https://toolpilot.site/cron-expression-generator",
+    "url": "https://kaizer.page/cron-expression-generator",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "A visual tool to build, explain, and validate cron schedule expressions for your background jobs. See human-readable descriptions and next execution dates.",

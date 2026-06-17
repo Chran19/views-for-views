@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Screen Resolution Checker - Find Your Monitor Size Online",
+  title: "Screen Resolution Checker - Find Your Monitor Size Online | Kaizer",
   description: "Instantly check your exact screen resolution, viewport size, pixel ratio, and color depth for free online. No downloads required.",
   keywords: [
     "screen resolution checker",
@@ -11,13 +11,13 @@ export const metadata: Metadata = {
     "pixel ratio checker"
   ],
   openGraph: {
-    title: "Screen Resolution Checker - Find Your Monitor Size Online",
+    title: "Screen Resolution Checker - Find Your Monitor Size Online | Kaizer",
     description: "Instantly check your exact screen resolution, viewport size, pixel ratio, and color depth for free online. No downloads required.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Screen Resolution Checker - Find Your Monitor Size Online",
+    title: "Screen Resolution Checker - Find Your Monitor Size Online | Kaizer",
     description: "Instantly check your exact screen resolution, viewport size, pixel ratio, and color depth for free online. No downloads required.",
   },
 };

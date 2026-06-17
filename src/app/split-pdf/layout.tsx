@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Split PDF Tool - Extract Pages from PDF",
+  title: "Split PDF Tool - Extract Pages from PDF | Kaizer",
   description: "Separate one page or a whole set for easy conversion into independent PDF files. Fast, free, and completely online.",
   keywords: [
     "split pdf",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "divide pdf"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/split-pdf",
+    canonical: "https://kaizer.page/split-pdf",
   },
   openGraph: {
-    title: "Split PDF Tool - Extract Pages from PDF",
+    title: "Split PDF Tool - Extract Pages from PDF | Kaizer",
     description: "Separate one page or a whole set for easy conversion into independent PDF files. Fast, free, and completely online.",
-    url: "https://toolpilot.site/split-pdf",
+    url: "https://kaizer.page/split-pdf",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Split PDF Tool - Extract Pages from PDF",
+    title: "Split PDF Tool - Extract Pages from PDF | Kaizer",
     description: "Separate one page or a whole set for easy conversion into independent PDF files. Fast, free, and completely online.",
   }
 };
@@ -36,7 +36,7 @@ export default function SplitPDFLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Split PDF Tool",
-    "url": "https://toolpilot.site/split-pdf",
+    "url": "https://kaizer.page/split-pdf",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Separate one page or a whole set for easy conversion into independent PDF files. Fast, free, and completely online.",

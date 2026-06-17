@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SIP Calculator - Systematic Investment Plan Returns",
+  title: "SIP Calculator - Systematic Investment Plan Returns | Kaizer",
   description: "Calculate compound interest and wealth accumulation over time for your Systematic Investment Plans (SIP). Plan your financial future visually.",
   keywords: [
     "sip calculator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "wealth planner"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/sip-calculator",
+    canonical: "https://kaizer.page/sip-calculator",
   },
   openGraph: {
-    title: "SIP Calculator - Systematic Investment Plan Returns",
+    title: "SIP Calculator - Systematic Investment Plan Returns | Kaizer",
     description: "Calculate compound interest and wealth accumulation over time for your Systematic Investment Plans (SIP). Plan your financial future visually.",
-    url: "https://toolpilot.site/sip-calculator",
+    url: "https://kaizer.page/sip-calculator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SIP Calculator - Systematic Investment Plan Returns",
+    title: "SIP Calculator - Systematic Investment Plan Returns | Kaizer",
     description: "Calculate compound interest and wealth accumulation over time for your Systematic Investment Plans (SIP). Plan your financial future visually.",
   }
 };
@@ -36,7 +36,7 @@ export default function SipCalculatorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "SIP Calculator",
-    "url": "https://toolpilot.site/sip-calculator",
+    "url": "https://kaizer.page/sip-calculator",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Calculate compound interest and wealth accumulation over time for your Systematic Investment Plans (SIP). Plan your financial future visually.",

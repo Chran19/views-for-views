@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "GPA Calculator - Calculate College & High School GPA",
+  title: "GPA Calculator - Calculate College & High School GPA | Kaizer",
   description: "Free online GPA calculator. Easily calculate your semester GPA and cumulative CGPA. Add your classes, credits, and grades to see your academic standing instantly.",
   keywords: [
     "gpa calculator",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "semester gpa"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/gpa-calculator",
+    canonical: "https://kaizer.page/gpa-calculator",
   },
   openGraph: {
-    title: "GPA Calculator - Calculate College & High School GPA",
+    title: "GPA Calculator - Calculate College & High School GPA | Kaizer",
     description: "Free online GPA calculator. Easily calculate your semester GPA and cumulative CGPA. Add your classes, credits, and grades to see your academic standing instantly.",
-    url: "https://toolpilot.site/gpa-calculator",
+    url: "https://kaizer.page/gpa-calculator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "GPA Calculator - Calculate College & High School GPA",
+    title: "GPA Calculator - Calculate College & High School GPA | Kaizer",
     description: "Free online GPA calculator. Easily calculate your semester GPA and cumulative CGPA. Add your classes, credits, and grades to see your academic standing instantly.",
   }
 };
@@ -37,7 +37,7 @@ export default function GpaCalculatorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "GPA Calculator",
-    "url": "https://toolpilot.site/gpa-calculator",
+    "url": "https://kaizer.page/gpa-calculator",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "All",
     "description": "Free online GPA calculator. Easily calculate your semester GPA and cumulative CGPA. Add your classes, credits, and grades to see your academic standing instantly.",

@@ -19,39 +19,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://toolpilot.site"),
+  metadataBase: new URL("https://kaizer.page"),
   title: {
-    default: "ToolPilot - Free Online Tools for Everyday Tasks",
-    template: "%s | ToolPilot",
+    default: "Kaizer - 50+ Free Online Developer & SEO Tools",
+    template: "%s | Kaizer",
   },
-  description:
-    "Free online tools: word counter, QR generator, password generator, JSON formatter, calculators and more. No signup, no download — works instantly in your browser.",
-  keywords: [
-    "online tools",
-    "free tools",
-    "word counter",
-    "qr generator",
-    "password generator",
-    "json formatter",
-    "calculator",
-  ],
-  authors: [{ name: "ToolPilot" }],
-  alternates: {
-    canonical: "https://toolpilot.site",
-  },
+  description: "Kaizer offers a suite of 50+ free, fast, and secure online tools for developers, designers, and marketers.",
+  keywords: ["online tools", "developer tools", "seo tools", "utility tools"],
   openGraph: {
-    type: "website",
+    title: "Kaizer - 50+ Free Online Developer & SEO Tools",
+    description: "Kaizer offers a suite of 50+ free, fast, and secure online tools for developers, designers, and marketers.",
+    url: "https://kaizer.page",
+    siteName: "Kaizer",
     locale: "en_US",
-    siteName: "ToolPilot",
-    title: "ToolPilot - Free Online Tools for Everyday Tasks",
-    description:
-      "Free online tools: word counter, QR generator, password generator, JSON formatter, calculators and more.",
-    url: "https://toolpilot.site",
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ToolPilot - Free Online Tools",
-    description: "Free online tools that work instantly in your browser.",
+    title: "Kaizer - 50+ Free Online Developer & SEO Tools",
+    description: "Kaizer offers a suite of 50+ free, fast, and secure online tools for developers, designers, and marketers.",
   },
   robots: {
     index: true,
@@ -67,11 +53,11 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "ToolPilot",
-    "url": "https://toolpilot.site",
+    "name": "Kaizer",
+    "url": "https://kaizer.page",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://toolpilot.site/?q={search_term_string}",
+      "target": "https://kaizer.page/?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };

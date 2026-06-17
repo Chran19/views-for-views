@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Online Countdown Timer - Free Alarm Clock",
+  title: "Online Countdown Timer - Free Alarm Clock | Kaizer",
   description: "Set a free online countdown timer for your tasks, study sessions, or workouts. Rings a loud alarm when the time is up. Precise and runs in the background.",
   keywords: ["countdown timer", "online timer", "timer", "alarm clock", "countdown clock"],
   alternates: {
-    canonical: "https://toolpilot.site/countdown-timer",
+    canonical: "https://kaizer.page/countdown-timer",
   },
   openGraph: {
-    title: "Online Countdown Timer - Free Alarm Clock",
+    title: "Online Countdown Timer - Free Alarm Clock | Kaizer",
     description: "Set a free online countdown timer for your tasks, study sessions, or workouts. Rings a loud alarm when the time is up.",
-    url: "https://toolpilot.site/countdown-timer",
+    url: "https://kaizer.page/countdown-timer",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Online Countdown Timer - Free Alarm Clock",
+    title: "Online Countdown Timer - Free Alarm Clock | Kaizer",
     description: "Set a free online countdown timer for your tasks, study sessions, or workouts. Rings a loud alarm when the time is up.",
   }
 };
@@ -30,7 +30,7 @@ export default function CountdownTimerLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Countdown Timer",
-    "url": "https://toolpilot.site/countdown-timer",
+    "url": "https://kaizer.page/countdown-timer",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Set a free online countdown timer for your tasks, study sessions, or workouts. Rings a loud alarm when the time is up. Precise and runs in the background.",

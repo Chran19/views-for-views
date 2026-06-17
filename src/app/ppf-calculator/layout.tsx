@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "PPF Calculator - Public Provident Fund Maturity Value",
+  title: "PPF Calculator - Public Provident Fund Maturity Value | Kaizer",
   description: "Calculate your Public Provident Fund (PPF) maturity value, interest earned, and yearly balances over 15+ years. Plan your tax-free retirement corpus.",
   keywords: [
     "ppf calculator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "ppf interest rate"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/ppf-calculator",
+    canonical: "https://kaizer.page/ppf-calculator",
   },
   openGraph: {
-    title: "PPF Calculator - Public Provident Fund Maturity Value",
+    title: "PPF Calculator - Public Provident Fund Maturity Value | Kaizer",
     description: "Calculate your Public Provident Fund (PPF) maturity value, interest earned, and yearly balances over 15+ years. Plan your tax-free retirement corpus.",
-    url: "https://toolpilot.site/ppf-calculator",
+    url: "https://kaizer.page/ppf-calculator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "PPF Calculator - Public Provident Fund Maturity Value",
+    title: "PPF Calculator - Public Provident Fund Maturity Value | Kaizer",
     description: "Calculate your Public Provident Fund (PPF) maturity value, interest earned, and yearly balances over 15+ years. Plan your tax-free retirement corpus.",
   }
 };
@@ -36,7 +36,7 @@ export default function PpfCalculatorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "PPF Calculator",
-    "url": "https://toolpilot.site/ppf-calculator",
+    "url": "https://kaizer.page/ppf-calculator",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Calculate your Public Provident Fund (PPF) maturity value, interest earned, and yearly balances over 15+ years. Plan your tax-free retirement corpus.",

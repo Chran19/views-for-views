@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Random Username Generator - Cool, Funny & Unique Names",
+  title: "Random Username Generator - Cool, Funny & Unique Names | Kaizer",
   description: "Free online username generator. Instantly create cool, funny, and unique usernames for gaming, social media, and apps. Customizable with numbers and separators.",
   keywords: [
     "username generator",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "funny username creator"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/username-generator",
+    canonical: "https://kaizer.page/username-generator",
   },
   openGraph: {
-    title: "Random Username Generator - Cool, Funny & Unique Names",
+    title: "Random Username Generator - Cool, Funny & Unique Names | Kaizer",
     description: "Free online username generator. Instantly create cool, funny, and unique usernames for gaming, social media, and apps. Customizable with numbers and separators.",
-    url: "https://toolpilot.site/username-generator",
+    url: "https://kaizer.page/username-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Random Username Generator - Cool, Funny & Unique Names",
+    title: "Random Username Generator - Cool, Funny & Unique Names | Kaizer",
     description: "Free online username generator. Instantly create cool, funny, and unique usernames for gaming, social media, and apps. Customizable with numbers and separators.",
   }
 };
@@ -37,7 +37,7 @@ export default function UsernameGeneratorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Random Username Generator",
-    "url": "https://toolpilot.site/username-generator",
+    "url": "https://kaizer.page/username-generator",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Free online username generator. Instantly create cool, funny, and unique usernames for gaming, social media, and apps. Customizable with numbers and separators.",

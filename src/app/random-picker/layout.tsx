@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Random Picker Wheel - Spin to Pick a Name Online",
+  title: "Random Picker Wheel - Spin to Pick a Name Online | Kaizer",
   description: "Free online random picker. Paste a list of names or items and spin the wheel to randomly select a winner. Perfect for giveaways, teachers, and deciding what to eat.",
   keywords: [
     "random picker",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "random choice generator"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/random-picker",
+    canonical: "https://kaizer.page/random-picker",
   },
   openGraph: {
-    title: "Random Picker Wheel - Spin to Pick a Name Online",
+    title: "Random Picker Wheel - Spin to Pick a Name Online | Kaizer",
     description: "Free online random picker. Paste a list of names or items and spin the wheel to randomly select a winner. Perfect for giveaways, teachers, and deciding what to eat.",
-    url: "https://toolpilot.site/random-picker",
+    url: "https://kaizer.page/random-picker",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Random Picker Wheel - Spin to Pick a Name Online",
+    title: "Random Picker Wheel - Spin to Pick a Name Online | Kaizer",
     description: "Free online random picker. Paste a list of names or items and spin the wheel to randomly select a winner. Perfect for giveaways, teachers, and deciding what to eat.",
   }
 };
@@ -37,7 +37,7 @@ export default function RandomPickerLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Random Picker Wheel",
-    "url": "https://toolpilot.site/random-picker",
+    "url": "https://kaizer.page/random-picker",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Free online random picker. Paste a list of names or items and spin the wheel to randomly select a winner. Perfect for giveaways, teachers, and deciding what to eat.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "URL Redirect Checker - Trace Redirect Chains",
+  title: "URL Redirect Checker - Trace Redirect Chains | Kaizer",
   description: "Trace the path of a redirected URL to see all hops and status codes along the way. Useful for SEO and debugging.",
   keywords: [
     "url redirect",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "seo redirect"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/url-redirect-checker",
+    canonical: "https://kaizer.page/url-redirect-checker",
   },
   openGraph: {
-    title: "URL Redirect Checker - Trace Redirect Chains",
+    title: "URL Redirect Checker - Trace Redirect Chains | Kaizer",
     description: "Trace the path of a redirected URL to see all hops and status codes along the way. Useful for SEO and debugging.",
-    url: "https://toolpilot.site/url-redirect-checker",
+    url: "https://kaizer.page/url-redirect-checker",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "URL Redirect Checker - Trace Redirect Chains",
+    title: "URL Redirect Checker - Trace Redirect Chains | Kaizer",
     description: "Trace the path of a redirected URL to see all hops and status codes along the way. Useful for SEO and debugging.",
   }
 };
@@ -36,7 +36,7 @@ export default function UrlRedirectLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "URL Redirect Checker",
-    "url": "https://toolpilot.site/url-redirect-checker",
+    "url": "https://kaizer.page/url-redirect-checker",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Trace the path of a redirected URL to see all hops and status codes along the way. Useful for SEO and debugging.",

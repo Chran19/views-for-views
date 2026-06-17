@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Merge PDF Tool - Combine PDF Files Online",
+  title: "Merge PDF Tool - Combine PDF Files Online | Kaizer",
   description: "Combine multiple PDF files into one single document. Easily reorder pages and merge PDFs directly in your browser for free.",
   keywords: [
     "merge pdf",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "free pdf merger online"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/merge-pdf",
+    canonical: "https://kaizer.page/merge-pdf",
   },
   openGraph: {
-    title: "Merge PDF Tool - Combine PDF Files Online",
+    title: "Merge PDF Tool - Combine PDF Files Online | Kaizer",
     description: "Combine multiple PDF files into one single document. Easily reorder pages and merge PDFs directly in your browser for free.",
-    url: "https://toolpilot.site/merge-pdf",
+    url: "https://kaizer.page/merge-pdf",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Merge PDF Tool - Combine PDF Files Online",
+    title: "Merge PDF Tool - Combine PDF Files Online | Kaizer",
     description: "Combine multiple PDF files into one single document. Easily reorder pages and merge PDFs directly in your browser for free.",
   }
 };
@@ -36,7 +36,7 @@ export default function MergePDFLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Merge PDF Tool",
-    "url": "https://toolpilot.site/merge-pdf",
+    "url": "https://kaizer.page/merge-pdf",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Combine multiple PDF files into one single document. Easily reorder pages and merge PDFs directly in your browser for free.",

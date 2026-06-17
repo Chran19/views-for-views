@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "JavaScript Minifier - Compress JS Code Online",
+  title: "JavaScript Minifier - Compress JS Code Online | Kaizer",
   description: "Free online JS Minifier. Instantly compress your JavaScript code by removing comments and whitespace to optimize your scripts for faster website performance.",
   keywords: [
     "js minifier",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "reduce js size"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/js-minifier",
+    canonical: "https://kaizer.page/js-minifier",
   },
   openGraph: {
-    title: "JavaScript Minifier - Compress JS Code Online",
+    title: "JavaScript Minifier - Compress JS Code Online | Kaizer",
     description: "Free online JS Minifier. Instantly compress your JavaScript code by removing comments and whitespace to optimize your scripts for faster website performance.",
-    url: "https://toolpilot.site/js-minifier",
+    url: "https://kaizer.page/js-minifier",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "JavaScript Minifier - Compress JS Code Online",
+    title: "JavaScript Minifier - Compress JS Code Online | Kaizer",
     description: "Free online JS Minifier. Instantly compress your JavaScript code by removing comments and whitespace to optimize your scripts for faster website performance.",
   }
 };
@@ -36,7 +36,7 @@ export default function JsMinifierLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "JS Minifier",
-    "url": "https://toolpilot.site/js-minifier",
+    "url": "https://kaizer.page/js-minifier",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Free online JS Minifier. Instantly compress your JavaScript code by removing comments and whitespace to optimize your scripts for faster website performance.",

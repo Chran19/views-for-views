@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "UTM Link Builder - Create Tracking URLs for Google Analytics",
+  title: "UTM Link Builder - Create Tracking URLs for Google Analytics | Kaizer",
   description: "Generate properly formatted UTM tracking links for your Google Analytics campaigns. Free, fast, and secure URL builder.",
   keywords: [
     "utm builder",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "google analytics tracking url"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/utm-builder",
+    canonical: "https://kaizer.page/utm-builder",
   },
   openGraph: {
-    title: "UTM Link Builder - Create Tracking URLs",
+    title: "UTM Link Builder - Create Tracking URLs | Kaizer",
     description: "Generate properly formatted UTM tracking links for your Google Analytics campaigns. Free, fast, and secure URL builder.",
-    url: "https://toolpilot.site/utm-builder",
+    url: "https://kaizer.page/utm-builder",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "UTM Link Builder - Create Tracking URLs",
+    title: "UTM Link Builder - Create Tracking URLs | Kaizer",
     description: "Generate properly formatted UTM tracking links for your Google Analytics campaigns. Free, fast, and secure URL builder.",
   }
 };
@@ -36,7 +36,7 @@ export default function UtmBuilderLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "UTM Link Builder",
-    "url": "https://toolpilot.site/utm-builder",
+    "url": "https://kaizer.page/utm-builder",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "All",
     "description": "Generate properly formatted UTM tracking links for your Google Analytics campaigns. Free, fast, and secure URL builder.",

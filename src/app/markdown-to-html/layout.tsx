@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Markdown to HTML Converter - Free Online Developer Tool",
+  title: "Markdown to HTML Converter - Free Online Developer Tool | Kaizer",
   description: "Convert Markdown syntax into clean HTML code instantly. Preview the formatted output live as you type. Secure, fast, and completely free.",
   keywords: [
     "markdown to html",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "md to html"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/markdown-to-html",
+    canonical: "https://kaizer.page/markdown-to-html",
   },
   openGraph: {
-    title: "Markdown to HTML Converter - Free Online Developer Tool",
+    title: "Markdown to HTML Converter - Free Online Developer Tool | Kaizer",
     description: "Convert Markdown syntax into clean HTML code instantly. Preview the formatted output live as you type. Secure, fast, and completely free.",
-    url: "https://toolpilot.site/markdown-to-html",
+    url: "https://kaizer.page/markdown-to-html",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Markdown to HTML Converter - Free Online Developer Tool",
+    title: "Markdown to HTML Converter - Free Online Developer Tool | Kaizer",
     description: "Convert Markdown syntax into clean HTML code instantly. Preview the formatted output live as you type. Secure, fast, and completely free.",
   }
 };
@@ -36,7 +36,7 @@ export default function MarkdownToHtmlLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Markdown to HTML Converter",
-    "url": "https://toolpilot.site/markdown-to-html",
+    "url": "https://kaizer.page/markdown-to-html",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Convert Markdown syntax into clean HTML code instantly. Preview the formatted output live as you type. Secure, fast, and completely free.",

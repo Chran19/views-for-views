@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "IP Address Lookup - Trace Any IP Location",
+  title: "IP Address Lookup - Trace Any IP Location | Kaizer",
   description: "Find out your public IP address and trace the geographical location, ISP, and network details of any IPv4 or IPv6 address instantly.",
   keywords: [
     "ip lookup",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "ip locator"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/ip-lookup",
+    canonical: "https://kaizer.page/ip-lookup",
   },
   openGraph: {
-    title: "IP Address Lookup - Trace Any IP Location",
+    title: "IP Address Lookup - Trace Any IP Location | Kaizer",
     description: "Find out your public IP address and trace the geographical location, ISP, and network details of any IPv4 or IPv6 address instantly.",
-    url: "https://toolpilot.site/ip-lookup",
+    url: "https://kaizer.page/ip-lookup",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "IP Address Lookup - Trace Any IP Location",
+    title: "IP Address Lookup - Trace Any IP Location | Kaizer",
     description: "Find out your public IP address and trace the geographical location, ISP, and network details of any IPv4 or IPv6 address instantly.",
   }
 };
@@ -36,7 +36,7 @@ export default function IpLookupLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "IP Address Lookup",
-    "url": "https://toolpilot.site/ip-lookup",
+    "url": "https://kaizer.page/ip-lookup",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Find out your public IP address and trace the geographical location, ISP, and network details of any IPv4 or IPv6 address instantly.",

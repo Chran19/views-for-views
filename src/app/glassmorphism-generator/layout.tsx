@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Glassmorphism CSS Generator - Frosted Glass UI Builder",
+  title: "Glassmorphism CSS Generator - Frosted Glass UI Builder | Kaizer",
   description: "Visually generate CSS for the popular Glassmorphism design trend. Adjust blur, transparency, and borders to create the perfect frosted glass effect.",
   keywords: [
     "glassmorphism generator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "ui design tools"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/glassmorphism-generator",
+    canonical: "https://kaizer.page/glassmorphism-generator",
   },
   openGraph: {
-    title: "Glassmorphism CSS Generator - Frosted Glass UI Builder",
+    title: "Glassmorphism CSS Generator - Frosted Glass UI Builder | Kaizer",
     description: "Visually generate CSS for the popular Glassmorphism design trend. Adjust blur, transparency, and borders to create the perfect frosted glass effect.",
-    url: "https://toolpilot.site/glassmorphism-generator",
+    url: "https://kaizer.page/glassmorphism-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Glassmorphism CSS Generator - Frosted Glass UI Builder",
+    title: "Glassmorphism CSS Generator - Frosted Glass UI Builder | Kaizer",
     description: "Visually generate CSS for the popular Glassmorphism design trend. Adjust blur, transparency, and borders to create the perfect frosted glass effect.",
   }
 };
@@ -36,7 +36,7 @@ export default function GlassmorphismLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Glassmorphism Generator",
-    "url": "https://toolpilot.site/glassmorphism-generator",
+    "url": "https://kaizer.page/glassmorphism-generator",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "All",
     "description": "Visually generate CSS for the popular Glassmorphism design trend. Adjust blur, transparency, and borders to create the perfect frosted glass effect.",

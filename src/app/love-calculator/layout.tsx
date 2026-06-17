@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Love Calculator - Check Your Name Compatibility",
+  title: "Love Calculator - Check Your Name Compatibility | Kaizer",
   description: "Free online love calculator. Enter two names to instantly test your compatibility and get a fun relationship percentage score.",
   keywords: [
     "love calculator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "crush calculator"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/love-calculator",
+    canonical: "https://kaizer.page/love-calculator",
   },
   openGraph: {
-    title: "Love Calculator - Check Your Name Compatibility",
+    title: "Love Calculator - Check Your Name Compatibility | Kaizer",
     description: "Free online love calculator. Enter two names to instantly test your compatibility and get a fun relationship percentage score.",
-    url: "https://toolpilot.site/love-calculator",
+    url: "https://kaizer.page/love-calculator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Love Calculator - Check Your Name Compatibility",
+    title: "Love Calculator - Check Your Name Compatibility | Kaizer",
     description: "Free online love calculator. Enter two names to instantly test your compatibility and get a fun relationship percentage score.",
   }
 };
@@ -36,7 +36,7 @@ export default function LoveCalculatorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Love Calculator",
-    "url": "https://toolpilot.site/love-calculator",
+    "url": "https://kaizer.page/love-calculator",
     "applicationCategory": "EntertainmentApplication",
     "operatingSystem": "All",
     "description": "Free online love calculator. Enter two names to instantly test your compatibility and get a fun relationship percentage score.",

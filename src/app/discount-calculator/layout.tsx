@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Discount Calculator - Find Sale Price & Savings",
+  title: "Discount Calculator - Find Sale Price & Savings | Kaizer",
   description: "Calculate the final price after a percentage discount and optionally apply tax. Find out exactly how much you're saving.",
   keywords: ["discount calculator", "percent off calculator", "sale price calculator", "markup calculator"],
   alternates: {
-    canonical: "https://toolpilot.site/discount-calculator",
+    canonical: "https://kaizer.page/discount-calculator",
   },
   openGraph: {
-    title: "Discount Calculator - Find Sale Price & Savings",
+    title: "Discount Calculator - Find Sale Price & Savings | Kaizer",
     description: "Calculate the final price after a percentage discount and optionally apply tax. Find out exactly how much you're saving.",
-    url: "https://toolpilot.site/discount-calculator",
+    url: "https://kaizer.page/discount-calculator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Discount Calculator - Find Sale Price & Savings",
+    title: "Discount Calculator - Find Sale Price & Savings | Kaizer",
     description: "Calculate the final price after a percentage discount and optionally apply tax. Find out exactly how much you're saving.",
   }
 };
@@ -30,7 +30,7 @@ export default function DiscountCalculatorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Discount Calculator",
-    "url": "https://toolpilot.site/discount-calculator",
+    "url": "https://kaizer.page/discount-calculator",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Calculate the final price after a percentage discount and optionally apply tax. Find out exactly how much you're saving.",

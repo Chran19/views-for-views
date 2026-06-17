@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Compound Interest Calculator - Investment Growth Tool",
+  title: "Compound Interest Calculator - Investment Growth Tool | Kaizer",
   description: "Calculate how your money can grow over time with compound interest. See the magic of compounding on your investments.",
   keywords: ["compound interest calculator", "investment calculator", "apy calculator", "savings calculator"],
   alternates: {
-    canonical: "https://toolpilot.site/compound-interest-calculator",
+    canonical: "https://kaizer.page/compound-interest-calculator",
   },
   openGraph: {
-    title: "Compound Interest Calculator - Investment Growth Tool",
+    title: "Compound Interest Calculator - Investment Growth Tool | Kaizer",
     description: "Calculate how your money can grow over time with compound interest. See the magic of compounding on your investments.",
-    url: "https://toolpilot.site/compound-interest-calculator",
+    url: "https://kaizer.page/compound-interest-calculator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Compound Interest Calculator - Investment Growth Tool",
+    title: "Compound Interest Calculator - Investment Growth Tool | Kaizer",
     description: "Calculate how your money can grow over time with compound interest. See the magic of compounding on your investments.",
   }
 };
@@ -30,7 +30,7 @@ export default function CompoundInterestCalculatorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Compound Interest Calculator",
-    "url": "https://toolpilot.site/compound-interest-calculator",
+    "url": "https://kaizer.page/compound-interest-calculator",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Calculate how your money can grow over time with compound interest. See the magic of compounding on your investments.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Salary Calculator - Convert Hourly, Daily, Monthly to Annual",
+  title: "Salary Calculator - Convert Hourly, Daily, Monthly to Annual | Kaizer",
   description: "Convert between hourly, daily, weekly, monthly, and annual salaries instantly. Estimate your take-home pay and manage your income.",
   keywords: [
     "salary calculator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "wage calculator"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/salary-calculator",
+    canonical: "https://kaizer.page/salary-calculator",
   },
   openGraph: {
-    title: "Salary Calculator - Convert Hourly, Daily, Monthly to Annual",
+    title: "Salary Calculator - Convert Hourly, Daily, Monthly to Annual | Kaizer",
     description: "Convert between hourly, daily, weekly, monthly, and annual salaries instantly. Estimate your take-home pay and manage your income.",
-    url: "https://toolpilot.site/salary-calculator",
+    url: "https://kaizer.page/salary-calculator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Salary Calculator - Convert Hourly, Daily, Monthly to Annual",
+    title: "Salary Calculator - Convert Hourly, Daily, Monthly to Annual | Kaizer",
     description: "Convert between hourly, daily, weekly, monthly, and annual salaries instantly. Estimate your take-home pay and manage your income.",
   }
 };
@@ -36,7 +36,7 @@ export default function SalaryCalculatorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Salary Calculator",
-    "url": "https://toolpilot.site/salary-calculator",
+    "url": "https://kaizer.page/salary-calculator",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Convert between hourly, daily, weekly, monthly, and annual salaries instantly. Estimate your take-home pay and manage your income.",

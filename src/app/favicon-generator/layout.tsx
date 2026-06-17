@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Favicon Generator - Create Web Icons Free",
+  title: "Favicon Generator - Create Web Icons Free | Kaizer",
   description: "Convert your logo into web-ready favicons for all devices, including modern PNG icons, Apple Touch icons, and Android sizes.",
   keywords: [
     "favicon generator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "png favicon"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/favicon-generator",
+    canonical: "https://kaizer.page/favicon-generator",
   },
   openGraph: {
-    title: "Favicon Generator - Create Web Icons Free",
+    title: "Favicon Generator - Create Web Icons Free | Kaizer",
     description: "Convert your logo into web-ready favicons for all devices, including modern PNG icons, Apple Touch icons, and Android sizes.",
-    url: "https://toolpilot.site/favicon-generator",
+    url: "https://kaizer.page/favicon-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Favicon Generator - Create Web Icons Free",
+    title: "Favicon Generator - Create Web Icons Free | Kaizer",
     description: "Convert your logo into web-ready favicons for all devices, including modern PNG icons, Apple Touch icons, and Android sizes.",
   }
 };
@@ -36,7 +36,7 @@ export default function FaviconGeneratorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Favicon Generator",
-    "url": "https://toolpilot.site/favicon-generator",
+    "url": "https://kaizer.page/favicon-generator",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "All",
     "description": "Convert your logo into web-ready favicons for all devices, including modern PNG icons, Apple Touch icons, and Android sizes.",

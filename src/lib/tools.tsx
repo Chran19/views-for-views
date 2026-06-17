@@ -526,15 +526,6 @@ export const tools: Tool[] = [
     keywords: ["would you rather", "would you rather game", "hard questions", "fun game online"],
   },
   {
-    slug: "emi-calculator",
-    name: "EMI Calculator",
-    description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. View detailed repayment schedules.",
-    shortDescription: "Calculate your monthly loan EMI",
-    category: "Calculator Tools",
-    icon: <IconWrapper><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></IconWrapper>,
-    keywords: ["emi calculator", "loan emi", "monthly installment", "mortgage calculator"],
-  },
-  {
     slug: "scientific-calculator",
     name: "Scientific Calculator",
     description: "A free online scientific calculator with advanced mathematical functions including trigonometry, logarithms, and exponents.",

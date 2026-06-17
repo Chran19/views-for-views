@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "HTTP Headers Checker - Analyze Server Responses",
+  title: "HTTP Headers Checker - Analyze Server Responses | Kaizer",
   description: "Inspect the HTTP response headers returned by a web server. Check redirects, content types, server details, and security headers instantly.",
   keywords: [
     "http headers",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "http status code"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/http-headers-checker",
+    canonical: "https://kaizer.page/http-headers-checker",
   },
   openGraph: {
-    title: "HTTP Headers Checker - Analyze Server Responses",
+    title: "HTTP Headers Checker - Analyze Server Responses | Kaizer",
     description: "Inspect the HTTP response headers returned by a web server. Check redirects, content types, server details, and security headers instantly.",
-    url: "https://toolpilot.site/http-headers-checker",
+    url: "https://kaizer.page/http-headers-checker",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "HTTP Headers Checker - Analyze Server Responses",
+    title: "HTTP Headers Checker - Analyze Server Responses | Kaizer",
     description: "Inspect the HTTP response headers returned by a web server. Check redirects, content types, server details, and security headers instantly.",
   }
 };
@@ -36,7 +36,7 @@ export default function HttpHeadersLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "HTTP Headers Checker",
-    "url": "https://toolpilot.site/http-headers-checker",
+    "url": "https://kaizer.page/http-headers-checker",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Inspect the HTTP response headers returned by a web server. Check redirects, content types, server details, and security headers instantly.",

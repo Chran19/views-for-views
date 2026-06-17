@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "GST Calculator - Add or Remove Goods and Services Tax",
+  title: "GST Calculator - Add or Remove Goods and Services Tax | Kaizer",
   description: "Calculate Goods and Services Tax (GST) easily. Add or remove GST from your product prices in a single click. Find net, gross, and tax amounts instantly.",
   keywords: [
     "gst calculator",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "gst exclusive"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/gst-calculator",
+    canonical: "https://kaizer.page/gst-calculator",
   },
   openGraph: {
-    title: "GST Calculator - Add or Remove Goods and Services Tax",
+    title: "GST Calculator - Add or Remove Goods and Services Tax | Kaizer",
     description: "Calculate Goods and Services Tax (GST) easily. Add or remove GST from your product prices in a single click. Find net, gross, and tax amounts instantly.",
-    url: "https://toolpilot.site/gst-calculator",
+    url: "https://kaizer.page/gst-calculator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "GST Calculator - Add or Remove Goods and Services Tax",
+    title: "GST Calculator - Add or Remove Goods and Services Tax | Kaizer",
     description: "Calculate Goods and Services Tax (GST) easily. Add or remove GST from your product prices in a single click. Find net, gross, and tax amounts instantly.",
   }
 };
@@ -37,7 +37,7 @@ export default function GstCalculatorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "GST Calculator",
-    "url": "https://toolpilot.site/gst-calculator",
+    "url": "https://kaizer.page/gst-calculator",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Calculate Goods and Services Tax (GST) easily. Add or remove GST from your product prices in a single click. Find net, gross, and tax amounts instantly.",

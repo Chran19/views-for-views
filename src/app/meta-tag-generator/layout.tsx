@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Meta Tag Generator - Create SEO HTML Tags Online",
+  title: "Meta Tag Generator - Create SEO HTML Tags Online | Kaizer",
   description: "Free online Meta Tag Generator. Instantly generate standard HTML meta tags and Open Graph (OG) tags to improve your website's SEO and social media sharing.",
   keywords: [
     "meta tag generator",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "website meta tags"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/meta-tag-generator",
+    canonical: "https://kaizer.page/meta-tag-generator",
   },
   openGraph: {
-    title: "Meta Tag Generator - Create SEO HTML Tags Online",
+    title: "Meta Tag Generator - Create SEO HTML Tags Online | Kaizer",
     description: "Free online Meta Tag Generator. Instantly generate standard HTML meta tags and Open Graph (OG) tags to improve your website's SEO and social media sharing.",
-    url: "https://toolpilot.site/meta-tag-generator",
+    url: "https://kaizer.page/meta-tag-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Meta Tag Generator - Create SEO HTML Tags Online",
+    title: "Meta Tag Generator - Create SEO HTML Tags Online | Kaizer",
     description: "Free online Meta Tag Generator. Instantly generate standard HTML meta tags and Open Graph (OG) tags to improve your website's SEO and social media sharing.",
   }
 };
@@ -37,7 +37,7 @@ export default function MetaTagGeneratorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Meta Tag Generator",
-    "url": "https://toolpilot.site/meta-tag-generator",
+    "url": "https://kaizer.page/meta-tag-generator",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Free online Meta Tag Generator. Instantly generate standard HTML meta tags and Open Graph (OG) tags to improve your website's SEO and social media sharing.",

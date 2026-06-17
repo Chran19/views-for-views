@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Text Diff Checker - Compare Text & Code Differences Online",
+  title: "Text Diff Checker - Compare Text & Code Differences Online | Kaizer",
   description: "Free online text diff checker. Compare two text files, code snippets, or documents line-by-line or word-by-word instantly to find differences.",
   keywords: [
     "text diff checker",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "file comparison tool online"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/text-diff-checker",
+    canonical: "https://kaizer.page/text-diff-checker",
   },
   openGraph: {
-    title: "Text Diff Checker - Compare Text & Code Differences Online",
+    title: "Text Diff Checker - Compare Text & Code Differences Online | Kaizer",
     description: "Free online text diff checker. Compare two text files, code snippets, or documents line-by-line or word-by-word instantly to find differences.",
-    url: "https://toolpilot.site/text-diff-checker",
+    url: "https://kaizer.page/text-diff-checker",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Text Diff Checker - Compare Text & Code Differences Online",
+    title: "Text Diff Checker - Compare Text & Code Differences Online | Kaizer",
     description: "Free online text diff checker. Compare two text files, code snippets, or documents line-by-line or word-by-word instantly to find differences.",
   }
 };
@@ -37,7 +37,7 @@ export default function TextDiffCheckerLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Text Diff Checker",
-    "url": "https://toolpilot.site/text-diff-checker",
+    "url": "https://kaizer.page/text-diff-checker",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Free online text diff checker. Compare two text files, code snippets, or documents line-by-line or word-by-word instantly to find differences.",

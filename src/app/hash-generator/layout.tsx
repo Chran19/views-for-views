@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Hash Generator - Create MD5, SHA-1, SHA-256 Hashes Online",
+  title: "Hash Generator - Create MD5, SHA-1, SHA-256 Hashes Online | Kaizer",
   description: "Free online hash generator. Instantly encrypt and convert your text into MD5, SHA-1, SHA-256, and SHA-512 hashes. 100% secure client-side hashing.",
   keywords: [
     "hash generator",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "text to hash online"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/hash-generator",
+    canonical: "https://kaizer.page/hash-generator",
   },
   openGraph: {
-    title: "Hash Generator - Create MD5, SHA-1, SHA-256 Hashes Online",
+    title: "Hash Generator - Create MD5, SHA-1, SHA-256 Hashes Online | Kaizer",
     description: "Free online hash generator. Instantly encrypt and convert your text into MD5, SHA-1, SHA-256, and SHA-512 hashes. 100% secure client-side hashing.",
-    url: "https://toolpilot.site/hash-generator",
+    url: "https://kaizer.page/hash-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hash Generator - Create MD5, SHA-1, SHA-256 Hashes Online",
+    title: "Hash Generator - Create MD5, SHA-1, SHA-256 Hashes Online | Kaizer",
     description: "Free online hash generator. Instantly encrypt and convert your text into MD5, SHA-1, SHA-256, and SHA-512 hashes. 100% secure client-side hashing.",
   }
 };
@@ -37,7 +37,7 @@ export default function HashGeneratorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Hash Generator",
-    "url": "https://toolpilot.site/hash-generator",
+    "url": "https://kaizer.page/hash-generator",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Free online hash generator. Instantly encrypt and convert your text into MD5, SHA-1, SHA-256, and SHA-512 hashes. 100% secure client-side hashing.",

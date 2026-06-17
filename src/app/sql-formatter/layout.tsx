@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SQL Formatter - Beautify SQL Queries Online",
+  title: "SQL Formatter - Beautify SQL Queries Online | Kaizer",
   description: "Beautify and format messy SQL queries instantly. Add syntax highlighting and proper indentation to your database scripts. Free and secure.",
   keywords: [
     "sql formatter",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "sql pretty print"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/sql-formatter",
+    canonical: "https://kaizer.page/sql-formatter",
   },
   openGraph: {
-    title: "SQL Formatter - Beautify SQL Queries Online",
+    title: "SQL Formatter - Beautify SQL Queries Online | Kaizer",
     description: "Beautify and format messy SQL queries instantly. Add syntax highlighting and proper indentation to your database scripts. Free and secure.",
-    url: "https://toolpilot.site/sql-formatter",
+    url: "https://kaizer.page/sql-formatter",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SQL Formatter - Beautify SQL Queries Online",
+    title: "SQL Formatter - Beautify SQL Queries Online | Kaizer",
     description: "Beautify and format messy SQL queries instantly. Add syntax highlighting and proper indentation to your database scripts. Free and secure.",
   }
 };
@@ -36,7 +36,7 @@ export default function SqlFormatterLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "SQL Formatter",
-    "url": "https://toolpilot.site/sql-formatter",
+    "url": "https://kaizer.page/sql-formatter",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Beautify and format messy SQL queries instantly. Add syntax highlighting and proper indentation to your database scripts. Free and secure.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "PDF to Word Converter - Convert PDF to DOCX Free",
+  title: "PDF to Word Converter - Convert PDF to DOCX Free | Kaizer",
   description: "Convert your PDF files to editable Word documents (.docx) seamlessly while preserving original formatting.",
   keywords: [
     "pdf to word",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "free pdf to word"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/pdf-to-word",
+    canonical: "https://kaizer.page/pdf-to-word",
   },
   openGraph: {
-    title: "PDF to Word Converter - Convert PDF to DOCX Free",
+    title: "PDF to Word Converter - Convert PDF to DOCX Free | Kaizer",
     description: "Convert your PDF files to editable Word documents (.docx) seamlessly while preserving original formatting.",
-    url: "https://toolpilot.site/pdf-to-word",
+    url: "https://kaizer.page/pdf-to-word",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "PDF to Word Converter - Convert PDF to DOCX Free",
+    title: "PDF to Word Converter - Convert PDF to DOCX Free | Kaizer",
     description: "Convert your PDF files to editable Word documents (.docx) seamlessly while preserving original formatting.",
   }
 };
@@ -36,7 +36,7 @@ export default function PDFToWordLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "PDF to Word Converter",
-    "url": "https://toolpilot.site/pdf-to-word",
+    "url": "https://kaizer.page/pdf-to-word",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Convert your PDF files to editable Word documents (.docx) seamlessly while preserving original formatting.",

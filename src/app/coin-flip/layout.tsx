@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Coin Flip - Heads or Tails Online",
+  title: "Coin Flip - Heads or Tails Online | Kaizer",
   description: "Flip a virtual coin online. A simple, 3D-animated heads or tails coin flipper for making quick decisions or settling disputes.",
   keywords: [
     "coin flip",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "virtual coin toss"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/coin-flip",
+    canonical: "https://kaizer.page/coin-flip",
   },
   openGraph: {
-    title: "Coin Flip - Heads or Tails Online",
+    title: "Coin Flip - Heads or Tails Online | Kaizer",
     description: "Flip a virtual coin online. A simple, 3D-animated heads or tails coin flipper for making quick decisions or settling disputes.",
-    url: "https://toolpilot.site/coin-flip",
+    url: "https://kaizer.page/coin-flip",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Coin Flip - Heads or Tails Online",
+    title: "Coin Flip - Heads or Tails Online | Kaizer",
     description: "Flip a virtual coin online. A simple, 3D-animated heads or tails coin flipper for making quick decisions or settling disputes.",
   }
 };
@@ -36,7 +36,7 @@ export default function CoinFlipLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Coin Flip",
-    "url": "https://toolpilot.site/coin-flip",
+    "url": "https://kaizer.page/coin-flip",
     "applicationCategory": "EntertainmentApplication",
     "operatingSystem": "All",
     "description": "Flip a virtual coin online. A simple, 3D-animated heads or tails coin flipper for making quick decisions or settling disputes.",

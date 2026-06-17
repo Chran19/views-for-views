@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "BMI Calculator - Free Online Tool",
+  title: "BMI Calculator - Free Online Tool | Kaizer",
   description: "Calculate your Body Mass Index (BMI) with metric or imperial units. Get your BMI category and healthy weight range. Free, no signup required.",
   keywords: [
     "bmi calculator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "bmi chart",
   ],
   alternates: {
-    canonical: "https://toolpilot.site/bmi-calculator",
+    canonical: "https://kaizer.page/bmi-calculator",
   },
   openGraph: {
-    title: "BMI Calculator - Free Online Tool",
+    title: "BMI Calculator - Free Online Tool | Kaizer",
     description: "Calculate your Body Mass Index (BMI) with metric or imperial units. Get your BMI category and healthy weight range. Free, no signup required.",
-    url: "https://toolpilot.site/bmi-calculator",
+    url: "https://kaizer.page/bmi-calculator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BMI Calculator - Free Online Tool",
+    title: "BMI Calculator - Free Online Tool | Kaizer",
     description: "Calculate your Body Mass Index (BMI) with metric or imperial units. Get your BMI category and healthy weight range. Free, no signup required.",
   }
 };
@@ -36,7 +36,7 @@ export default function BmiCalculatorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "BMI Calculator",
-    "url": "https://toolpilot.site/bmi-calculator",
+    "url": "https://kaizer.page/bmi-calculator",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Calculate your Body Mass Index (BMI) with metric or imperial units. Get your BMI category and healthy weight range. Free, no signup required.",

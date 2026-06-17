@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "QR Code Generator - Free Online Tool",
+  title: "QR Code Generator - Free Online Tool | Kaizer",
   description: "Generate QR codes from any text or URL for free. Customize colors and size, download as PNG. Free, no signup required.",
   keywords: ["qr code generator", "qr generator", "qr code maker", "free qr code"],
   alternates: {
-    canonical: "https://toolpilot.site/qr-generator",
+    canonical: "https://kaizer.page/qr-generator",
   },
   openGraph: {
-    title: "QR Code Generator - Free Online Tool",
+    title: "QR Code Generator - Free Online Tool | Kaizer",
     description: "Generate QR codes from any text or URL for free. Customize colors and size, download as PNG. Free, no signup required.",
-    url: "https://toolpilot.site/qr-generator",
+    url: "https://kaizer.page/qr-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "QR Code Generator - Free Online Tool",
+    title: "QR Code Generator - Free Online Tool | Kaizer",
     description: "Generate QR codes from any text or URL for free. Customize colors and size, download as PNG. Free, no signup required.",
   }
 };
@@ -30,7 +30,7 @@ export default function QrGeneratorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "QR Code Generator",
-    "url": "https://toolpilot.site/qr-generator",
+    "url": "https://kaizer.page/qr-generator",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Generate QR codes from any text or URL for free. Customize colors and size, download as PNG. Free, no signup required.",

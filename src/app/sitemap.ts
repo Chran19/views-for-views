@@ -3,23 +3,33 @@ import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
-const BASE_URL = "https://toolpilot.site";
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  const toolPages = tools.map((tool) => ({
-    url: `${BASE_URL}/${tool.slug}`,
+  const baseUrl = "https://kaizer.page";
+
+  const sitemapEntries: MetadataRoute.Sitemap = tools.map((tool) => ({
+    url: `${baseUrl}/${tool.slug}`,
     lastModified: new Date(),
-    changeFrequency: "weekly" as const,
+    changeFrequency: "monthly",
     priority: 0.8,
   }));
 
-  return [
-    {
-      url: BASE_URL,
+  // Add homepage
+  sitemapEntries.unshift({
+    url: baseUrl,
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: 1.0,
+  });
+
+  // Add E-E-A-T Pages
+  ['/about', '/contact', '/privacy-policy', '/terms-of-service'].forEach(page => {
+    sitemapEntries.push({
+      url: `${baseUrl}${page}`,
       lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1.0,
-    },
-    ...toolPages,
-  ];
+      changeFrequency: "yearly",
+      priority: 0.5,
+    });
+  });
+
+  return sitemapEntries;
 }

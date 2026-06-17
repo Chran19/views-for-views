@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Compound Interest Calculator - Visualize Your Wealth Growth",
+  title: "Compound Interest Calculator - Visualize Your Wealth Growth | Kaizer",
   description: "Calculate how your money grows over time with the power of compound interest. Factor in regular contributions and compounding frequencies.",
   keywords: [
     "compound interest",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "finance"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/compound-interest",
+    canonical: "https://kaizer.page/compound-interest",
   },
   openGraph: {
-    title: "Compound Interest Calculator - Visualize Your Wealth Growth",
+    title: "Compound Interest Calculator - Visualize Your Wealth Growth | Kaizer",
     description: "Calculate how your money grows over time with the power of compound interest. Factor in regular contributions and compounding frequencies.",
-    url: "https://toolpilot.site/compound-interest",
+    url: "https://kaizer.page/compound-interest",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Compound Interest Calculator - Visualize Your Wealth Growth",
+    title: "Compound Interest Calculator - Visualize Your Wealth Growth | Kaizer",
     description: "Calculate how your money grows over time with the power of compound interest. Factor in regular contributions and compounding frequencies.",
   }
 };
@@ -36,7 +36,7 @@ export default function CompoundInterestLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Compound Interest Calculator",
-    "url": "https://toolpilot.site/compound-interest",
+    "url": "https://kaizer.page/compound-interest",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Calculate how your money grows over time with the power of compound interest. Factor in regular contributions and compounding frequencies.",

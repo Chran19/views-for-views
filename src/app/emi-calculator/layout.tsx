@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs",
+  title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs | Kaizer",
   description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Visualize principal vs interest breakdowns.",
   keywords: [
     "emi calculator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "personal loan emi"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/emi-calculator",
+    canonical: "https://kaizer.page/emi-calculator",
   },
   openGraph: {
-    title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs",
+    title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs | Kaizer",
     description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Visualize principal vs interest breakdowns.",
-    url: "https://toolpilot.site/emi-calculator",
+    url: "https://kaizer.page/emi-calculator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs",
+    title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs | Kaizer",
     description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Visualize principal vs interest breakdowns.",
   }
 };
@@ -36,7 +36,7 @@ export default function EmiCalculatorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "EMI Calculator",
-    "url": "https://toolpilot.site/emi-calculator",
+    "url": "https://kaizer.page/emi-calculator",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Visualize principal vs interest breakdowns.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "CSS Box Shadow Generator - Create Neumorphic & Soft Shadows",
+  title: "CSS Box Shadow Generator - Create Neumorphic & Soft Shadows | Kaizer",
   description: "Visually generate CSS box-shadow properties. Create soft UI shadows, inset shadows, and neomorphic designs instantly and copy the CSS code.",
   keywords: [
     "box shadow generator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "css box-shadow"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/box-shadow-generator",
+    canonical: "https://kaizer.page/box-shadow-generator",
   },
   openGraph: {
-    title: "CSS Box Shadow Generator - Create Neumorphic & Soft Shadows",
+    title: "CSS Box Shadow Generator - Create Neumorphic & Soft Shadows | Kaizer",
     description: "Visually generate CSS box-shadow properties. Create soft UI shadows, inset shadows, and neomorphic designs instantly and copy the CSS code.",
-    url: "https://toolpilot.site/box-shadow-generator",
+    url: "https://kaizer.page/box-shadow-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CSS Box Shadow Generator - Create Neumorphic & Soft Shadows",
+    title: "CSS Box Shadow Generator - Create Neumorphic & Soft Shadows | Kaizer",
     description: "Visually generate CSS box-shadow properties. Create soft UI shadows, inset shadows, and neomorphic designs instantly and copy the CSS code.",
   }
 };
@@ -36,7 +36,7 @@ export default function BoxShadowLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "CSS Box Shadow Generator",
-    "url": "https://toolpilot.site/box-shadow-generator",
+    "url": "https://kaizer.page/box-shadow-generator",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "All",
     "description": "Visually generate CSS box-shadow properties. Create soft UI shadows, inset shadows, and neomorphic designs instantly and copy the CSS code.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "HTML Encoder & Decoder - Escape HTML Entities Online",
+  title: "HTML Encoder & Decoder - Escape HTML Entities Online | Kaizer",
   description: "Free online HTML encoder and decoder. Instantly escape dangerous characters to prevent XSS attacks, or decode HTML entities back to raw text.",
   keywords: [
     "html encoder",
@@ -12,18 +12,18 @@ export const metadata: Metadata = {
     "decode html"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/html-encoder",
+    canonical: "https://kaizer.page/html-encoder",
   },
   openGraph: {
-    title: "HTML Encoder & Decoder - Escape HTML Entities Online",
+    title: "HTML Encoder & Decoder - Escape HTML Entities Online | Kaizer",
     description: "Free online HTML encoder and decoder. Instantly escape dangerous characters to prevent XSS attacks, or decode HTML entities back to raw text.",
-    url: "https://toolpilot.site/html-encoder",
+    url: "https://kaizer.page/html-encoder",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "HTML Encoder & Decoder - Escape HTML Entities Online",
+    title: "HTML Encoder & Decoder - Escape HTML Entities Online | Kaizer",
     description: "Free online HTML encoder and decoder. Instantly escape dangerous characters to prevent XSS attacks, or decode HTML entities back to raw text.",
   }
 };
@@ -37,7 +37,7 @@ export default function HtmlEncoderLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "HTML Encoder / Decoder",
-    "url": "https://toolpilot.site/html-encoder",
+    "url": "https://kaizer.page/html-encoder",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Free online HTML encoder and decoder. Instantly escape dangerous characters to prevent XSS attacks, or decode HTML entities back to raw text.",

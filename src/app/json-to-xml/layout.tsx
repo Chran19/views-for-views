@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "JSON to XML Converter - Free Online Developer Tool",
+  title: "JSON to XML Converter - Free Online Developer Tool | Kaizer",
   description: "Convert JSON objects into valid XML markup format instantly. Secure, fast, and purely client-side conversion.",
   keywords: [
     "json to xml",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "json to xml online"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/json-to-xml",
+    canonical: "https://kaizer.page/json-to-xml",
   },
   openGraph: {
-    title: "JSON to XML Converter - Free Online Developer Tool",
+    title: "JSON to XML Converter - Free Online Developer Tool | Kaizer",
     description: "Convert JSON objects into valid XML markup format instantly. Secure, fast, and purely client-side conversion.",
-    url: "https://toolpilot.site/json-to-xml",
+    url: "https://kaizer.page/json-to-xml",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "JSON to XML Converter - Free Online Developer Tool",
+    title: "JSON to XML Converter - Free Online Developer Tool | Kaizer",
     description: "Convert JSON objects into valid XML markup format instantly. Secure, fast, and purely client-side conversion.",
   }
 };
@@ -36,7 +36,7 @@ export default function JsonToXmlLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "JSON to XML Converter",
-    "url": "https://toolpilot.site/json-to-xml",
+    "url": "https://kaizer.page/json-to-xml",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Convert JSON objects into valid XML markup format instantly. Secure, fast, and purely client-side conversion.",

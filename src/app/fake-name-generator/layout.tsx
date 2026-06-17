@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Fake Name Generator - Random Identity Creator",
+  title: "Fake Name Generator - Random Identity Creator | Kaizer",
   description: "Free online Fake Name Generator. Instantly generate completely random, realistic fake identities including name, age, gender, and profession.",
   keywords: [
     "fake name generator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "fake profile creator"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/fake-name-generator",
+    canonical: "https://kaizer.page/fake-name-generator",
   },
   openGraph: {
-    title: "Fake Name Generator - Random Identity Creator",
+    title: "Fake Name Generator - Random Identity Creator | Kaizer",
     description: "Free online Fake Name Generator. Instantly generate completely random, realistic fake identities including name, age, gender, and profession.",
-    url: "https://toolpilot.site/fake-name-generator",
+    url: "https://kaizer.page/fake-name-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fake Name Generator - Random Identity Creator",
+    title: "Fake Name Generator - Random Identity Creator | Kaizer",
     description: "Free online Fake Name Generator. Instantly generate completely random, realistic fake identities including name, age, gender, and profession.",
   }
 };
@@ -36,7 +36,7 @@ export default function FakeNameGeneratorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Fake Name Generator",
-    "url": "https://toolpilot.site/fake-name-generator",
+    "url": "https://kaizer.page/fake-name-generator",
     "applicationCategory": "EntertainmentApplication",
     "operatingSystem": "All",
     "description": "Free online Fake Name Generator. Instantly generate completely random, realistic fake identities including name, age, gender, and profession.",

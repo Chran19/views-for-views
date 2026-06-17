@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Attendance Calculator - See How Many Classes You Can Skip",
+  title: "Attendance Calculator - See How Many Classes You Can Skip | Kaizer",
   description: "Free online attendance calculator for students. Enter your current classes attended and your target percentage to find out exactly how many classes you can afford to skip or need to attend.",
   keywords: [
     "attendance calculator",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "student attendance tracker"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/attendance-calculator",
+    canonical: "https://kaizer.page/attendance-calculator",
   },
   openGraph: {
-    title: "Attendance Calculator - See How Many Classes You Can Skip",
+    title: "Attendance Calculator - See How Many Classes You Can Skip | Kaizer",
     description: "Free online attendance calculator for students. Enter your current classes attended and your target percentage to find out exactly how many classes you can afford to skip or need to attend.",
-    url: "https://toolpilot.site/attendance-calculator",
+    url: "https://kaizer.page/attendance-calculator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Attendance Calculator - See How Many Classes You Can Skip",
+    title: "Attendance Calculator - See How Many Classes You Can Skip | Kaizer",
     description: "Free online attendance calculator for students. Enter your current classes attended and your target percentage to find out exactly how many classes you can afford to skip or need to attend.",
   }
 };
@@ -36,7 +36,7 @@ export default function AttendanceCalculatorLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Attendance Calculator",
-    "url": "https://toolpilot.site/attendance-calculator",
+    "url": "https://kaizer.page/attendance-calculator",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "All",
     "description": "Free online attendance calculator for students. Enter your current classes attended and your target percentage to find out exactly how many classes you can afford to skip or need to attend.",

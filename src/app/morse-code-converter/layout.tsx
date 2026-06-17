@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Morse Code Converter - Translate & Play Audio Beeps",
+  title: "Morse Code Converter - Translate & Play Audio Beeps | Kaizer",
   description: "Free online Morse Code Translator. Instantly convert text to morse code or decode morse back to English. Play the morse code with audio beeps!",
   keywords: [
     "morse code converter",
@@ -11,13 +11,13 @@ export const metadata: Metadata = {
     "morse code decoder"
   ],
   openGraph: {
-    title: "Morse Code Converter - Translate & Play Audio Beeps",
+    title: "Morse Code Converter - Translate & Play Audio Beeps | Kaizer",
     description: "Free online Morse Code Translator. Instantly convert text to morse code or decode morse back to English. Play the morse code with audio beeps!",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Morse Code Converter - Translate & Play Audio Beeps",
+    title: "Morse Code Converter - Translate & Play Audio Beeps | Kaizer",
     description: "Free online Morse Code Translator. Instantly convert text to morse code or decode morse back to English. Play the morse code with audio beeps!",
   },
 };

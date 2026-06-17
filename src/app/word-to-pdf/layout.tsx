@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Word to PDF Converter - Convert DOCX to PDF Free",
+  title: "Word to PDF Converter - Convert DOCX to PDF Free | Kaizer",
   description: "Convert your Word documents (.doc, .docx) to high-quality PDF files instantly. Secure and fast conversion.",
   keywords: [
     "word to pdf",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "free word to pdf"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/word-to-pdf",
+    canonical: "https://kaizer.page/word-to-pdf",
   },
   openGraph: {
-    title: "Word to PDF Converter - Convert DOCX to PDF Free",
+    title: "Word to PDF Converter - Convert DOCX to PDF Free | Kaizer",
     description: "Convert your Word documents (.doc, .docx) to high-quality PDF files instantly. Secure and fast conversion.",
-    url: "https://toolpilot.site/word-to-pdf",
+    url: "https://kaizer.page/word-to-pdf",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Word to PDF Converter - Convert DOCX to PDF Free",
+    title: "Word to PDF Converter - Convert DOCX to PDF Free | Kaizer",
     description: "Convert your Word documents (.doc, .docx) to high-quality PDF files instantly. Secure and fast conversion.",
   }
 };
@@ -36,7 +36,7 @@ export default function WordToPDFLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Word to PDF Converter",
-    "url": "https://toolpilot.site/word-to-pdf",
+    "url": "https://kaizer.page/word-to-pdf",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "description": "Convert your Word documents (.doc, .docx) to high-quality PDF files instantly. Secure and fast conversion.",

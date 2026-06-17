@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Screen Size Checker - Detect Monitor Size in Inches",
+  title: "Screen Size Checker - Detect Monitor Size in Inches | Kaizer",
   description: "Free online Screen Size Checker. Calculate your monitor's physical dimensions in inches and centimeters, plus detect exact PPI and diagonal length.",
   keywords: [
     "screen size checker",
@@ -11,13 +11,13 @@ export const metadata: Metadata = {
     "physical screen dimensions"
   ],
   openGraph: {
-    title: "Screen Size Checker - Detect Monitor Size in Inches",
+    title: "Screen Size Checker - Detect Monitor Size in Inches | Kaizer",
     description: "Free online Screen Size Checker. Calculate your monitor's physical dimensions in inches and centimeters, plus detect exact PPI and diagonal length.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Screen Size Checker - Detect Monitor Size in Inches",
+    title: "Screen Size Checker - Detect Monitor Size in Inches | Kaizer",
     description: "Free online Screen Size Checker. Calculate your monitor's physical dimensions in inches and centimeters, plus detect exact PPI and diagonal length.",
   },
 };

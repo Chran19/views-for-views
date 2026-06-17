@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "XML Sitemap Generator - Create Sitemaps Free Online",
+  title: "XML Sitemap Generator - Create Sitemaps Free Online | Kaizer",
   description: "Create an XML sitemap for your website instantly from a list of URLs. Help search engines discover and index your pages faster.",
   keywords: [
     "xml sitemap",
@@ -11,18 +11,18 @@ export const metadata: Metadata = {
     "create sitemap"
   ],
   alternates: {
-    canonical: "https://toolpilot.site/xml-sitemap-generator",
+    canonical: "https://kaizer.page/xml-sitemap-generator",
   },
   openGraph: {
-    title: "XML Sitemap Generator - Create Sitemaps Free Online",
+    title: "XML Sitemap Generator - Create Sitemaps Free Online | Kaizer",
     description: "Create an XML sitemap for your website instantly from a list of URLs. Help search engines discover and index your pages faster.",
-    url: "https://toolpilot.site/xml-sitemap-generator",
+    url: "https://kaizer.page/xml-sitemap-generator",
     type: "website",
-    siteName: "ToolPilot",
+    siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "XML Sitemap Generator - Create Sitemaps Free Online",
+    title: "XML Sitemap Generator - Create Sitemaps Free Online | Kaizer",
     description: "Create an XML sitemap for your website instantly from a list of URLs. Help search engines discover and index your pages faster.",
   }
 };
@@ -36,7 +36,7 @@ export default function XmlSitemapLayout({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "XML Sitemap Generator",
-    "url": "https://toolpilot.site/xml-sitemap-generator",
+    "url": "https://kaizer.page/xml-sitemap-generator",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "description": "Create an XML sitemap for your website instantly from a list of URLs. Help search engines discover and index your pages faster.",
