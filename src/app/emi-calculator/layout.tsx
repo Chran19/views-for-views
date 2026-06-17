@@ -1,27 +1,33 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "EMI Calculator - Free Online Loan EMI Tool",
-  description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Free, no signup required.",
-  keywords: ["emi calculator", "loan emi", "monthly installment", "mortgage calculator"],
+  title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs",
+  description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Visualize principal vs interest breakdowns.",
+  keywords: [
+    "emi calculator",
+    "loan calculator",
+    "mortgage calculator",
+    "home loan emi",
+    "personal loan emi"
+  ],
   alternates: {
     canonical: "https://toolpilot.site/emi-calculator",
   },
   openGraph: {
-    title: "EMI Calculator - Free Online Loan EMI Tool",
-    description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Free, no signup required.",
+    title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs",
+    description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Visualize principal vs interest breakdowns.",
     url: "https://toolpilot.site/emi-calculator",
     type: "website",
     siteName: "ToolPilot",
   },
   twitter: {
     card: "summary_large_image",
-    title: "EMI Calculator - Free Online Loan EMI Tool",
-    description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Free, no signup required.",
+    title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs",
+    description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Visualize principal vs interest breakdowns.",
   }
 };
 
-export default function EMICalculatorLayout({
+export default function EmiCalculatorLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -31,9 +37,9 @@ export default function EMICalculatorLayout({
     "@type": "WebApplication",
     "name": "EMI Calculator",
     "url": "https://toolpilot.site/emi-calculator",
-    "applicationCategory": "UtilityApplication",
+    "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
-    "description": "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Free, no signup required.",
+    "description": "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Visualize principal vs interest breakdowns.",
     "offers": {
       "@type": "Offer",
       "price": "0",
