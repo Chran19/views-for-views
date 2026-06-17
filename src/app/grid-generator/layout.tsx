@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "CSS Grid Layout Generator - Visual Grid Builder | Kaizer",
+  title: "CSS Grid Layout Generator - Visual Grid Builder",
   description: "Visually build CSS Grid layouts. Set rows, columns, and gaps to generate the perfect grid system instantly. Export the CSS code for your web projects.",
   keywords: [
     "css grid generator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/grid-generator",
   },
   openGraph: {
-    title: "CSS Grid Layout Generator - Visual Grid Builder | Kaizer",
+    title: "CSS Grid Layout Generator - Visual Grid Builder",
     description: "Visually build CSS Grid layouts. Set rows, columns, and gaps to generate the perfect grid system instantly. Export the CSS code for your web projects.",
     url: "https://kaizer.page/grid-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CSS Grid Layout Generator - Visual Grid Builder | Kaizer",
+    title: "CSS Grid Layout Generator - Visual Grid Builder",
     description: "Visually build CSS Grid layouts. Set rows, columns, and gaps to generate the perfect grid system instantly. Export the CSS code for your web projects.",
   }
 };

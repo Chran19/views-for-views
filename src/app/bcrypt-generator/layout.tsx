@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Bcrypt Password Hash Generator - Free Online Security Tool | Kaizer",
+  title: "Bcrypt Password Hash Generator - Free Online Security Tool",
   description: "Generate and verify Bcrypt password hashes securely directly in your browser. Perfect for testing authentication systems and database seeding.",
   keywords: [
     "bcrypt generator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/bcrypt-generator",
   },
   openGraph: {
-    title: "Bcrypt Password Hash Generator - Free Online Security Tool | Kaizer",
+    title: "Bcrypt Password Hash Generator - Free Online Security Tool",
     description: "Generate and verify Bcrypt password hashes securely directly in your browser. Perfect for testing authentication systems and database seeding.",
     url: "https://kaizer.page/bcrypt-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bcrypt Password Hash Generator - Free Online Security Tool | Kaizer",
+    title: "Bcrypt Password Hash Generator - Free Online Security Tool",
     description: "Generate and verify Bcrypt password hashes securely directly in your browser. Perfect for testing authentication systems and database seeding.",
   }
 };

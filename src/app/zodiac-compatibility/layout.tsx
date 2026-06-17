@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Zodiac Compatibility Test - Astrological Love Match | Kaizer",
+  title: "Zodiac Compatibility Test - Astrological Love Match",
   description: "Free online zodiac compatibility calculator. Select your star sign and your partner's sign to instantly discover your astrological love score and relationship dynamic.",
   keywords: [
     "zodiac compatibility",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/zodiac-compatibility",
   },
   openGraph: {
-    title: "Zodiac Compatibility Test - Astrological Love Match | Kaizer",
+    title: "Zodiac Compatibility Test - Astrological Love Match",
     description: "Free online zodiac compatibility calculator. Select your star sign and your partner's sign to instantly discover your astrological love score and relationship dynamic.",
     url: "https://kaizer.page/zodiac-compatibility",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zodiac Compatibility Test - Astrological Love Match | Kaizer",
+    title: "Zodiac Compatibility Test - Astrological Love Match",
     description: "Free online zodiac compatibility calculator. Select your star sign and your partner's sign to instantly discover your astrological love score and relationship dynamic.",
   }
 };

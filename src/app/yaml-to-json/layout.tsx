@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "YAML to JSON Converter - Free Online Developer Tool | Kaizer",
+  title: "YAML to JSON Converter - Free Online Developer Tool",
   description: "Convert YAML configurations into standard JSON format instantly. Validates syntax, highlights errors, and formats the output perfectly in your browser.",
   keywords: [
     "yaml to json",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/yaml-to-json",
   },
   openGraph: {
-    title: "YAML to JSON Converter - Free Online Developer Tool | Kaizer",
+    title: "YAML to JSON Converter - Free Online Developer Tool",
     description: "Convert YAML configurations into standard JSON format instantly. Validates syntax, highlights errors, and formats the output perfectly in your browser.",
     url: "https://kaizer.page/yaml-to-json",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "YAML to JSON Converter - Free Online Developer Tool | Kaizer",
+    title: "YAML to JSON Converter - Free Online Developer Tool",
     description: "Convert YAML configurations into standard JSON format instantly. Validates syntax, highlights errors, and formats the output perfectly in your browser.",
   }
 };

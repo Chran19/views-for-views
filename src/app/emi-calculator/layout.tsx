@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs | Kaizer",
+  title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs",
   description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Visualize principal vs interest breakdowns.",
   keywords: [
     "emi calculator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/emi-calculator",
   },
   openGraph: {
-    title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs | Kaizer",
+    title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs",
     description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Visualize principal vs interest breakdowns.",
     url: "https://kaizer.page/emi-calculator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs | Kaizer",
+    title: "EMI Calculator - Calculate Home, Car & Personal Loan EMIs",
     description: "Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans instantly. Visualize principal vs interest breakdowns.",
   }
 };

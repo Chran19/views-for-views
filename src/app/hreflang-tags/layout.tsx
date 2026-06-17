@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Hreflang Tags Generator - Multilingual SEO Tool | Kaizer",
+  title: "Hreflang Tags Generator - Multilingual SEO Tool",
   description: "Generate hreflang tags to tell Google which language and regional URL it should serve to users. Free online international SEO tool.",
   keywords: [
     "hreflang",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/hreflang-tags",
   },
   openGraph: {
-    title: "Hreflang Tags Generator - Multilingual SEO Tool | Kaizer",
+    title: "Hreflang Tags Generator - Multilingual SEO Tool",
     description: "Generate hreflang tags to tell Google which language and regional URL it should serve to users. Free online international SEO tool.",
     url: "https://kaizer.page/hreflang-tags",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hreflang Tags Generator - Multilingual SEO Tool | Kaizer",
+    title: "Hreflang Tags Generator - Multilingual SEO Tool",
     description: "Generate hreflang tags to tell Google which language and regional URL it should serve to users. Free online international SEO tool.",
   }
 };

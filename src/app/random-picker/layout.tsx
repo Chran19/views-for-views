@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Random Picker Wheel - Spin to Pick a Name Online | Kaizer",
+  title: "Random Picker Wheel - Spin to Pick a Name Online",
   description: "Free online random picker. Paste a list of names or items and spin the wheel to randomly select a winner. Perfect for giveaways, teachers, and deciding what to eat.",
   keywords: [
     "random picker",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/random-picker",
   },
   openGraph: {
-    title: "Random Picker Wheel - Spin to Pick a Name Online | Kaizer",
+    title: "Random Picker Wheel - Spin to Pick a Name Online",
     description: "Free online random picker. Paste a list of names or items and spin the wheel to randomly select a winner. Perfect for giveaways, teachers, and deciding what to eat.",
     url: "https://kaizer.page/random-picker",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Random Picker Wheel - Spin to Pick a Name Online | Kaizer",
+    title: "Random Picker Wheel - Spin to Pick a Name Online",
     description: "Free online random picker. Paste a list of names or items and spin the wheel to randomly select a winner. Perfect for giveaways, teachers, and deciding what to eat.",
   }
 };

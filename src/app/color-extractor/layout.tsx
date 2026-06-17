@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Color Extractor - Get HEX & RGB from Images | Kaizer",
+  title: "Color Extractor - Get HEX & RGB from Images",
   description: "Free online color extractor. Upload an image, click anywhere on the photo, and instantly get the exact HEX and RGB color codes.",
   keywords: [
     "color extractor",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/color-extractor",
   },
   openGraph: {
-    title: "Color Extractor - Get HEX & RGB from Images | Kaizer",
+    title: "Color Extractor - Get HEX & RGB from Images",
     description: "Free online color extractor. Upload an image, click anywhere on the photo, and instantly get the exact HEX and RGB color codes.",
     url: "https://kaizer.page/color-extractor",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Color Extractor - Get HEX & RGB from Images | Kaizer",
+    title: "Color Extractor - Get HEX & RGB from Images",
     description: "Free online color extractor. Upload an image, click anywhere on the photo, and instantly get the exact HEX and RGB color codes.",
   }
 };

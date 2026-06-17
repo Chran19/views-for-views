@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "JPG to PNG Converter - Convert JPGs Online Losslessly | Kaizer",
+  title: "JPG to PNG Converter - Convert JPGs Online Losslessly",
   description: "Free online JPG to PNG converter. Instantly convert standard JPEG images into the high-quality PNG format online. Fast, free, and 100% private.",
   keywords: [
     "jpg to png",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/jpg-to-png",
   },
   openGraph: {
-    title: "JPG to PNG Converter - Convert JPGs Online | Kaizer",
+    title: "JPG to PNG Converter - Convert JPGs Online",
     description: "Free online JPG to PNG converter. Instantly convert standard JPEG images into the high-quality PNG format online. Fast, free, and 100% private.",
     url: "https://kaizer.page/jpg-to-png",
     type: "website",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JPG to PNG Converter - Convert JPGs Online | Kaizer",
+    title: "JPG to PNG Converter - Convert JPGs Online",
     description: "Free online JPG to PNG converter. Instantly convert standard JPEG images into the high-quality PNG format online. Fast, free, and 100% private.",
   }
 };

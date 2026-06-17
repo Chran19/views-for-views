@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "WHOIS Domain Lookup - Check Domain Registration Info | Kaizer",
+  title: "WHOIS Domain Lookup - Check Domain Registration Info",
   description: "Find out who owns a domain name, registration details, expiration dates, and nameservers. Free WHOIS lookup tool.",
   keywords: [
     "whois",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/whois-lookup",
   },
   openGraph: {
-    title: "WHOIS Domain Lookup - Check Domain Registration Info | Kaizer",
+    title: "WHOIS Domain Lookup - Check Domain Registration Info",
     description: "Find out who owns a domain name, registration details, expiration dates, and nameservers. Free WHOIS lookup tool.",
     url: "https://kaizer.page/whois-lookup",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "WHOIS Domain Lookup - Check Domain Registration Info | Kaizer",
+    title: "WHOIS Domain Lookup - Check Domain Registration Info",
     description: "Find out who owns a domain name, registration details, expiration dates, and nameservers. Free WHOIS lookup tool.",
   }
 };

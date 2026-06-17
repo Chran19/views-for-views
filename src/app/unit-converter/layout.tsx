@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Unit Converter - Length, Weight, Temperature Online | Kaizer",
+  title: "Unit Converter - Length, Weight, Temperature Online",
   description: "Free online unit converter. Instantly convert length, weight, temperature, and data storage metrics. Easy, fast, and secure client-side processing.",
   keywords: [
     "unit converter",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/unit-converter",
   },
   openGraph: {
-    title: "Unit Converter - Length, Weight, Temperature Online | Kaizer",
+    title: "Unit Converter - Length, Weight, Temperature Online",
     description: "Free online unit converter. Instantly convert length, weight, temperature, and data storage metrics. Easy, fast, and secure client-side processing.",
     url: "https://kaizer.page/unit-converter",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Unit Converter - Length, Weight, Temperature Online | Kaizer",
+    title: "Unit Converter - Length, Weight, Temperature Online",
     description: "Free online unit converter. Instantly convert length, weight, temperature, and data storage metrics. Easy, fast, and secure client-side processing.",
   }
 };

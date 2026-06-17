@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "CSS Gradient Generator - Create Beautiful Gradients | Kaizer",
+  title: "CSS Gradient Generator - Create Beautiful Gradients",
   description: "Visually create and customize beautiful linear and radial CSS gradients. Export the CSS code instantly for your web projects.",
   keywords: [
     "css gradient",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/css-gradient-generator",
   },
   openGraph: {
-    title: "CSS Gradient Generator - Create Beautiful Gradients | Kaizer",
+    title: "CSS Gradient Generator - Create Beautiful Gradients",
     description: "Visually create and customize beautiful linear and radial CSS gradients. Export the CSS code instantly for your web projects.",
     url: "https://kaizer.page/css-gradient-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CSS Gradient Generator - Create Beautiful Gradients | Kaizer",
+    title: "CSS Gradient Generator - Create Beautiful Gradients",
     description: "Visually create and customize beautiful linear and radial CSS gradients. Export the CSS code instantly for your web projects.",
   }
 };

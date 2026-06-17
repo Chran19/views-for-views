@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Pixel to REM Converter - CSS Units Calculator | Kaizer",
+  title: "Pixel to REM Converter - CSS Units Calculator",
   description: "Instantly convert Pixel (px) values to REM values based on your project's root font size. Essential for responsive CSS design.",
   keywords: [
     "px to rem",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/pixel-to-rem",
   },
   openGraph: {
-    title: "Pixel to REM Converter - CSS Units Calculator | Kaizer",
+    title: "Pixel to REM Converter - CSS Units Calculator",
     description: "Instantly convert Pixel (px) values to REM values based on your project's root font size. Essential for responsive CSS design.",
     url: "https://kaizer.page/pixel-to-rem",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pixel to REM Converter - CSS Units Calculator | Kaizer",
+    title: "Pixel to REM Converter - CSS Units Calculator",
     description: "Instantly convert Pixel (px) values to REM values based on your project's root font size. Essential for responsive CSS design.",
   }
 };

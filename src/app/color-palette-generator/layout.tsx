@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Color Palette Generator - Create Beautiful UI Colors | Kaizer",
+  title: "Color Palette Generator - Create Beautiful UI Colors",
   description: "Generate cohesive color palettes for your web and app designs. Explore complementary, analogous, and triadic colors instantly.",
   keywords: [
     "color palette generator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/color-palette-generator",
   },
   openGraph: {
-    title: "Color Palette Generator - Create Beautiful UI Colors | Kaizer",
+    title: "Color Palette Generator - Create Beautiful UI Colors",
     description: "Generate cohesive color palettes for your web and app designs. Explore complementary, analogous, and triadic colors instantly.",
     url: "https://kaizer.page/color-palette-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Color Palette Generator - Create Beautiful UI Colors | Kaizer",
+    title: "Color Palette Generator - Create Beautiful UI Colors",
     description: "Generate cohesive color palettes for your web and app designs. Explore complementary, analogous, and triadic colors instantly.",
   }
 };

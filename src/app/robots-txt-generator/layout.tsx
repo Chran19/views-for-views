@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Robots.txt Generator - Free SEO Tool | Kaizer",
+  title: "Robots.txt Generator - Free SEO Tool",
   description: "Easily generate a robots.txt file to control how search engines crawl your website. Create perfectly formatted directives instantly.",
   keywords: [
     "robots txt generator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/robots-txt-generator",
   },
   openGraph: {
-    title: "Robots.txt Generator - Free SEO Tool | Kaizer",
+    title: "Robots.txt Generator - Free SEO Tool",
     description: "Easily generate a robots.txt file to control how search engines crawl your website. Create perfectly formatted directives instantly.",
     url: "https://kaizer.page/robots-txt-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Robots.txt Generator - Free SEO Tool | Kaizer",
+    title: "Robots.txt Generator - Free SEO Tool",
     description: "Easily generate a robots.txt file to control how search engines crawl your website. Create perfectly formatted directives instantly.",
   }
 };

@@ -2,7 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Kaizer",
+  title: "Contact Us",
   description: "Get in touch with the Kaizer team for support, tool requests, or feedback.",
   alternates: {
     canonical: "https://kaizer.page/contact",

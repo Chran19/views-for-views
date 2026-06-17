@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "JSON Validator - Check & Format JSON Online | Kaizer",
+  title: "JSON Validator - Check & Format JSON Online",
   description: "Free online JSON Validator. Instantly check JSON syntax, find exact error locations, and format your JSON data. Secure, fast, client-side processing.",
   keywords: [
     "json validator",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/json-validator",
   },
   openGraph: {
-    title: "JSON Validator - Check & Format JSON Online | Kaizer",
+    title: "JSON Validator - Check & Format JSON Online",
     description: "Free online JSON Validator. Instantly check JSON syntax, find exact error locations, and format your JSON data. Secure, fast, client-side processing.",
     url: "https://kaizer.page/json-validator",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JSON Validator - Check & Format JSON Online | Kaizer",
+    title: "JSON Validator - Check & Format JSON Online",
     description: "Free online JSON Validator. Instantly check JSON syntax, find exact error locations, and format your JSON data. Secure, fast, client-side processing.",
   }
 };

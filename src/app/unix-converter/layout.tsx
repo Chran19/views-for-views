@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Unix Timestamp Converter - Epoch to Date Generator Online | Kaizer",
+  title: "Unix Timestamp Converter - Epoch to Date Generator Online",
   description: "Free online Unix Epoch Timestamp Converter. Instantly convert epoch timestamps to human-readable dates, or human dates to Unix timestamps.",
   keywords: [
     "unix timestamp converter",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/unix-converter",
   },
   openGraph: {
-    title: "Unix Timestamp Converter - Epoch to Date Generator Online | Kaizer",
+    title: "Unix Timestamp Converter - Epoch to Date Generator Online",
     description: "Free online Unix Epoch Timestamp Converter. Instantly convert epoch timestamps to human-readable dates, or human dates to Unix timestamps.",
     url: "https://kaizer.page/unix-converter",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Unix Timestamp Converter - Epoch to Date Generator Online | Kaizer",
+    title: "Unix Timestamp Converter - Epoch to Date Generator Online",
     description: "Free online Unix Epoch Timestamp Converter. Instantly convert epoch timestamps to human-readable dates, or human dates to Unix timestamps.",
   }
 };

@@ -12,7 +12,7 @@ export default function RegexTesterPage() {
   const [flagM, setFlagM] = useState(false);
   const [flagS, setFlagS] = useState(false);
   
-  const [testString, setTestString] = useState<string>("Welcome to ToolPilot! This is a simple Regex Tester. You can match Words and Numbers like 12345 easily.");
+  const [testString, setTestString] = useState<string>("Welcome to Kaizer! This is a simple Regex Tester. You can match Words and Numbers like 12345 easily.");
   
   const highlightRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);

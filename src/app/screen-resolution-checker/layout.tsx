@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Screen Resolution Checker - Find Your Monitor Size Online | Kaizer",
+  title: "Screen Resolution Checker - Find Your Monitor Size Online",
   description: "Instantly check your exact screen resolution, viewport size, pixel ratio, and color depth for free online. No downloads required.",
   keywords: [
     "screen resolution checker",
@@ -11,13 +11,13 @@ export const metadata: Metadata = {
     "pixel ratio checker"
   ],
   openGraph: {
-    title: "Screen Resolution Checker - Find Your Monitor Size Online | Kaizer",
+    title: "Screen Resolution Checker - Find Your Monitor Size Online",
     description: "Instantly check your exact screen resolution, viewport size, pixel ratio, and color depth for free online. No downloads required.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Screen Resolution Checker - Find Your Monitor Size Online | Kaizer",
+    title: "Screen Resolution Checker - Find Your Monitor Size Online",
     description: "Instantly check your exact screen resolution, viewport size, pixel ratio, and color depth for free online. No downloads required.",
   },
 };
@@ -37,7 +37,7 @@ export default function ScreenResolutionLayout({
             "@context": "https://schema.org",
             "@type": "WebApplication",
             "name": "Screen Resolution Checker",
-            "url": "https://toolpilot.ai/screen-resolution-checker",
+            "url": "https://kaizer.page/screen-resolution-checker",
             "applicationCategory": "UtilityApplication",
             "operatingSystem": "All",
             "description": "Instantly check your exact screen resolution, viewport size, pixel ratio, and color depth for free online. No downloads required.",

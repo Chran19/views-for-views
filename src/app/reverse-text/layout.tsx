@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Reverse Text Generator - Backwards Text Maker | Kaizer",
+  title: "Reverse Text Generator - Backwards Text Maker",
   description: "Reverse text backwards, flip word order, or reverse the order of lines instantly. Supports emojis and complex characters. Free online tool.",
   keywords: ["reverse text", "backwards text", "text reverser", "flip text", "reverse string"],
   alternates: {
     canonical: "https://kaizer.page/reverse-text",
   },
   openGraph: {
-    title: "Reverse Text Generator - Backwards Text Maker | Kaizer",
+    title: "Reverse Text Generator - Backwards Text Maker",
     description: "Reverse text backwards, flip word order, or reverse the order of lines instantly. Supports emojis and complex characters.",
     url: "https://kaizer.page/reverse-text",
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Reverse Text Generator - Backwards Text Maker | Kaizer",
+    title: "Reverse Text Generator - Backwards Text Maker",
     description: "Reverse text backwards, flip word order, or reverse the order of lines instantly. Supports emojis and complex characters.",
   }
 };

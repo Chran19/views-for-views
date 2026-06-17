@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Neumorphism CSS Generator - Soft UI Builder | Kaizer",
+  title: "Neumorphism CSS Generator - Soft UI Builder",
   description: "Create soft UI Neumorphic shadows and generate the CSS code. Perfect for modern, tactile web designs. Adjust size, radius, distance, and intensity.",
   keywords: [
     "neumorphism generator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/neumorphism-generator",
   },
   openGraph: {
-    title: "Neumorphism CSS Generator - Soft UI Builder | Kaizer",
+    title: "Neumorphism CSS Generator - Soft UI Builder",
     description: "Create soft UI Neumorphic shadows and generate the CSS code. Perfect for modern, tactile web designs. Adjust size, radius, distance, and intensity.",
     url: "https://kaizer.page/neumorphism-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Neumorphism CSS Generator - Soft UI Builder | Kaizer",
+    title: "Neumorphism CSS Generator - Soft UI Builder",
     description: "Create soft UI Neumorphic shadows and generate the CSS code. Perfect for modern, tactile web designs. Adjust size, radius, distance, and intensity.",
   }
 };

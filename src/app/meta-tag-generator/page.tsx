@@ -133,7 +133,7 @@ export default function MetaTagGeneratorPage() {
                      {title.length}/60
                    </span>
                  </div>
-                 <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. ToolPilot - Best Free Online Tools" className="w-full rounded-xl border border-input-border bg-input px-4 py-3 text-sm font-medium text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-inner" />
+                 <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Kaizer - Best Free Online Tools" className="w-full rounded-xl border border-input-border bg-input px-4 py-3 text-sm font-medium text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-inner" />
                </div>
 
                {/* Description */}

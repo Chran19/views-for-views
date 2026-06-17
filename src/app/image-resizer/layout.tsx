@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Image Resizer - Resize Images Online for Free | Kaizer",
+  title: "Image Resizer - Resize Images Online for Free",
   description: "Free online image resizer. Change the dimensions of any JPG, PNG, or WEBP image instantly in your browser. 100% private and secure.",
   keywords: [
     "image resizer",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/image-resizer",
   },
   openGraph: {
-    title: "Image Resizer - Resize Images Online for Free | Kaizer",
+    title: "Image Resizer - Resize Images Online for Free",
     description: "Free online image resizer. Change the dimensions of any JPG, PNG, or WEBP image instantly in your browser. 100% private and secure.",
     url: "https://kaizer.page/image-resizer",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Image Resizer - Resize Images Online for Free | Kaizer",
+    title: "Image Resizer - Resize Images Online for Free",
     description: "Free online image resizer. Change the dimensions of any JPG, PNG, or WEBP image instantly in your browser. 100% private and secure.",
   }
 };

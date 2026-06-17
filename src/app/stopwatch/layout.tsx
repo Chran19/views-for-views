@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Online Stopwatch - Free Timer with Laps | Kaizer",
+  title: "Online Stopwatch - Free Timer with Laps",
   description: "A free, easy-to-use online stopwatch with split lap times. Perfect for sports, studying, workouts, and cooking. Precise to the millisecond.",
   keywords: ["online stopwatch", "stop watch", "timer", "lap timer", "digital stopwatch"],
   alternates: {
     canonical: "https://kaizer.page/stopwatch",
   },
   openGraph: {
-    title: "Online Stopwatch - Free Timer with Laps | Kaizer",
+    title: "Online Stopwatch - Free Timer with Laps",
     description: "A free, easy-to-use online stopwatch with split lap times. Perfect for sports, studying, workouts, and cooking.",
     url: "https://kaizer.page/stopwatch",
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Online Stopwatch - Free Timer with Laps | Kaizer",
+    title: "Online Stopwatch - Free Timer with Laps",
     description: "A free, easy-to-use online stopwatch with split lap times. Perfect for sports, studying, workouts, and cooking.",
   }
 };

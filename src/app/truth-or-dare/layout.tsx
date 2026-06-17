@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Truth or Dare Generator - Random Questions & Challenges | Kaizer",
+  title: "Truth or Dare Generator - Random Questions & Challenges",
   description: "Free online truth or dare generator. Play the classic party game with hundreds of curated, fun, and safe truths and dares. Perfect for sleepovers, parties, and friends.",
   keywords: [
     "truth or dare",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/truth-or-dare",
   },
   openGraph: {
-    title: "Truth or Dare Generator - Random Questions & Challenges | Kaizer",
+    title: "Truth or Dare Generator - Random Questions & Challenges",
     description: "Free online truth or dare generator. Play the classic party game with hundreds of curated, fun, and safe truths and dares. Perfect for sleepovers, parties, and friends.",
     url: "https://kaizer.page/truth-or-dare",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Truth or Dare Generator - Random Questions & Challenges | Kaizer",
+    title: "Truth or Dare Generator - Random Questions & Challenges",
     description: "Free online truth or dare generator. Play the classic party game with hundreds of curated, fun, and safe truths and dares. Perfect for sleepovers, parties, and friends.",
   }
 };

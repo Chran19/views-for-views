@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "JSON to CSV Converter - Convert JSON Array to Excel | Kaizer",
+  title: "JSON to CSV Converter - Convert JSON Array to Excel",
   description: "Free online JSON to CSV converter. Instantly convert JSON arrays and nested objects into perfectly formatted CSV files for Excel. 100% private and secure.",
   keywords: [
     "json to csv",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/json-to-csv",
   },
   openGraph: {
-    title: "JSON to CSV Converter - Convert JSON Array to Excel | Kaizer",
+    title: "JSON to CSV Converter - Convert JSON Array to Excel",
     description: "Free online JSON to CSV converter. Instantly convert JSON arrays and nested objects into perfectly formatted CSV files for Excel. 100% private and secure.",
     url: "https://kaizer.page/json-to-csv",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JSON to CSV Converter - Convert JSON Array to Excel | Kaizer",
+    title: "JSON to CSV Converter - Convert JSON Array to Excel",
     description: "Free online JSON to CSV converter. Instantly convert JSON arrays and nested objects into perfectly formatted CSV files for Excel. 100% private and secure.",
   }
 };

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "CSS Minifier - Compress CSS Code Online | Kaizer",
+  title: "CSS Minifier - Compress CSS Code Online",
   description: "Free online CSS Minifier. Instantly compress your CSS code by removing comments and whitespace to improve your website's load speed and SEO.",
   keywords: [
     "css minifier",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/css-minifier",
   },
   openGraph: {
-    title: "CSS Minifier - Compress CSS Code Online | Kaizer",
+    title: "CSS Minifier - Compress CSS Code Online",
     description: "Free online CSS Minifier. Instantly compress your CSS code by removing comments and whitespace to improve your website's load speed and SEO.",
     url: "https://kaizer.page/css-minifier",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CSS Minifier - Compress CSS Code Online | Kaizer",
+    title: "CSS Minifier - Compress CSS Code Online",
     description: "Free online CSS Minifier. Instantly compress your CSS code by removing comments and whitespace to improve your website's load speed and SEO.",
   }
 };

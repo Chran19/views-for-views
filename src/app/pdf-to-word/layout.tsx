@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "PDF to Word Converter - Convert PDF to DOCX Free | Kaizer",
+  title: "PDF to Word Converter - Convert PDF to DOCX Free",
   description: "Convert your PDF files to editable Word documents (.docx) seamlessly while preserving original formatting.",
   keywords: [
     "pdf to word",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/pdf-to-word",
   },
   openGraph: {
-    title: "PDF to Word Converter - Convert PDF to DOCX Free | Kaizer",
+    title: "PDF to Word Converter - Convert PDF to DOCX Free",
     description: "Convert your PDF files to editable Word documents (.docx) seamlessly while preserving original formatting.",
     url: "https://kaizer.page/pdf-to-word",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PDF to Word Converter - Convert PDF to DOCX Free | Kaizer",
+    title: "PDF to Word Converter - Convert PDF to DOCX Free",
     description: "Convert your PDF files to editable Word documents (.docx) seamlessly while preserving original formatting.",
   }
 };

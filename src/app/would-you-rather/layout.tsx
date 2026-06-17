@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Would You Rather? - Play the Game Online | Kaizer",
+  title: "Would You Rather? - Play the Game Online",
   description: "Play the classic 'Would You Rather' game online. Over 50 fun, crazy, and difficult scenarios to choose from. See what other people voted!",
   keywords: [
     "would you rather",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/would-you-rather",
   },
   openGraph: {
-    title: "Would You Rather? - Play the Game Online | Kaizer",
+    title: "Would You Rather? - Play the Game Online",
     description: "Play the classic 'Would You Rather' game online. Over 50 fun, crazy, and difficult scenarios to choose from. See what other people voted!",
     url: "https://kaizer.page/would-you-rather",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Would You Rather? - Play the Game Online | Kaizer",
+    title: "Would You Rather? - Play the Game Online",
     description: "Play the classic 'Would You Rather' game online. Over 50 fun, crazy, and difficult scenarios to choose from. See what other people voted!",
   }
 };

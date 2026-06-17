@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Online Countdown Timer - Free Alarm Clock | Kaizer",
+  title: "Online Countdown Timer - Free Alarm Clock",
   description: "Set a free online countdown timer for your tasks, study sessions, or workouts. Rings a loud alarm when the time is up. Precise and runs in the background.",
   keywords: ["countdown timer", "online timer", "timer", "alarm clock", "countdown clock"],
   alternates: {
     canonical: "https://kaizer.page/countdown-timer",
   },
   openGraph: {
-    title: "Online Countdown Timer - Free Alarm Clock | Kaizer",
+    title: "Online Countdown Timer - Free Alarm Clock",
     description: "Set a free online countdown timer for your tasks, study sessions, or workouts. Rings a loud alarm when the time is up.",
     url: "https://kaizer.page/countdown-timer",
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Online Countdown Timer - Free Alarm Clock | Kaizer",
+    title: "Online Countdown Timer - Free Alarm Clock",
     description: "Set a free online countdown timer for your tasks, study sessions, or workouts. Rings a loud alarm when the time is up.",
   }
 };

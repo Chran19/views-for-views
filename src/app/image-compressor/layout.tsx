@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Image Compressor - Compress JPG, PNG, WEBP Online | Kaizer",
+  title: "Image Compressor - Compress JPG, PNG, WEBP Online",
   description: "Free online image compressor. Reduce file size of JPG, PNG, and WEBP images locally in your browser. 100% private, no server uploads.",
   keywords: [
     "image compressor",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/image-compressor",
   },
   openGraph: {
-    title: "Image Compressor - Compress JPG, PNG, WEBP Online | Kaizer",
+    title: "Image Compressor - Compress JPG, PNG, WEBP Online",
     description: "Free online image compressor. Reduce file size of JPG, PNG, and WEBP images locally in your browser. 100% private, no server uploads.",
     url: "https://kaizer.page/image-compressor",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Image Compressor - Compress JPG, PNG, WEBP Online | Kaizer",
+    title: "Image Compressor - Compress JPG, PNG, WEBP Online",
     description: "Free online image compressor. Reduce file size of JPG, PNG, and WEBP images locally in your browser. 100% private, no server uploads.",
   }
 };

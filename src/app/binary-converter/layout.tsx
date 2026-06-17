@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Binary Converter - Text to Binary & Binary to Text Translation | Kaizer",
+  title: "Binary Converter - Text to Binary & Binary to Text Translation",
   description: "Free online Binary Converter. Instantly translate regular text into binary code (0s and 1s) or decode binary back into readable text.",
   keywords: [
     "binary converter",
@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     "0101 translator"
   ],
   openGraph: {
-    title: "Binary Converter - Text to Binary & Binary to Text Translation | Kaizer",
+    title: "Binary Converter - Text to Binary & Binary to Text Translation",
     description: "Free online Binary Converter. Instantly translate regular text into binary code (0s and 1s) or decode binary back into readable text.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Binary Converter - Text to Binary & Binary to Text Translation | Kaizer",
+    title: "Binary Converter - Text to Binary & Binary to Text Translation",
     description: "Free online Binary Converter. Instantly translate regular text into binary code (0s and 1s) or decode binary back into readable text.",
   },
 };
@@ -38,7 +38,7 @@ export default function BinaryConverterLayout({
             "@context": "https://schema.org",
             "@type": "WebApplication",
             "name": "Binary Converter",
-            "url": "https://toolpilot.ai/binary-converter",
+            "url": "https://kaizer.page/binary-converter",
             "applicationCategory": "UtilityApplication",
             "operatingSystem": "All",
             "description": "Free online Binary Converter. Instantly translate regular text into binary code (0s and 1s) or decode binary back into readable text.",

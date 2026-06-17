@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Image to Base64 Converter - Encode Images Online | Kaizer",
+  title: "Image to Base64 Converter - Encode Images Online",
   description: "Free online Image to Base64 encoder. Instantly convert JPG, PNG, SVG, and WEBP images into Base64 strings or Data URIs for HTML and CSS embedding.",
   keywords: [
     "image to base64",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/image-to-base64",
   },
   openGraph: {
-    title: "Image to Base64 Converter - Encode Images Online | Kaizer",
+    title: "Image to Base64 Converter - Encode Images Online",
     description: "Free online Image to Base64 encoder. Instantly convert JPG, PNG, SVG, and WEBP images into Base64 strings or Data URIs for HTML and CSS embedding.",
     url: "https://kaizer.page/image-to-base64",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Image to Base64 Converter - Encode Images Online | Kaizer",
+    title: "Image to Base64 Converter - Encode Images Online",
     description: "Free online Image to Base64 encoder. Instantly convert JPG, PNG, SVG, and WEBP images into Base64 strings or Data URIs for HTML and CSS embedding.",
   }
 };

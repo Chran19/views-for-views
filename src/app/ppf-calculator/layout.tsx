@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "PPF Calculator - Public Provident Fund Maturity Value | Kaizer",
+  title: "PPF Calculator - Public Provident Fund Maturity Value",
   description: "Calculate your Public Provident Fund (PPF) maturity value, interest earned, and yearly balances over 15+ years. Plan your tax-free retirement corpus.",
   keywords: [
     "ppf calculator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/ppf-calculator",
   },
   openGraph: {
-    title: "PPF Calculator - Public Provident Fund Maturity Value | Kaizer",
+    title: "PPF Calculator - Public Provident Fund Maturity Value",
     description: "Calculate your Public Provident Fund (PPF) maturity value, interest earned, and yearly balances over 15+ years. Plan your tax-free retirement corpus.",
     url: "https://kaizer.page/ppf-calculator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PPF Calculator - Public Provident Fund Maturity Value | Kaizer",
+    title: "PPF Calculator - Public Provident Fund Maturity Value",
     description: "Calculate your Public Provident Fund (PPF) maturity value, interest earned, and yearly balances over 15+ years. Plan your tax-free retirement corpus.",
   }
 };

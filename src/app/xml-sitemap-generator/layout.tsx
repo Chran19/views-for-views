@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "XML Sitemap Generator - Create Sitemaps Free Online | Kaizer",
+  title: "XML Sitemap Generator - Create Sitemaps Free Online",
   description: "Create an XML sitemap for your website instantly from a list of URLs. Help search engines discover and index your pages faster.",
   keywords: [
     "xml sitemap",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/xml-sitemap-generator",
   },
   openGraph: {
-    title: "XML Sitemap Generator - Create Sitemaps Free Online | Kaizer",
+    title: "XML Sitemap Generator - Create Sitemaps Free Online",
     description: "Create an XML sitemap for your website instantly from a list of URLs. Help search engines discover and index your pages faster.",
     url: "https://kaizer.page/xml-sitemap-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "XML Sitemap Generator - Create Sitemaps Free Online | Kaizer",
+    title: "XML Sitemap Generator - Create Sitemaps Free Online",
     description: "Create an XML sitemap for your website instantly from a list of URLs. Help search engines discover and index your pages faster.",
   }
 };

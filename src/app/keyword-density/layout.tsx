@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Keyword Density Analyzer - Free SEO Tool | Kaizer",
+  title: "Keyword Density Analyzer - Free SEO Tool",
   description: "Analyze the keyword density of your text to optimize your content for search engines. Find 1-word, 2-word, and 3-word phrase frequencies instantly.",
   keywords: [
     "keyword density",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/keyword-density",
   },
   openGraph: {
-    title: "Keyword Density Analyzer - Free SEO Tool | Kaizer",
+    title: "Keyword Density Analyzer - Free SEO Tool",
     description: "Analyze the keyword density of your text to optimize your content for search engines. Find 1-word, 2-word, and 3-word phrase frequencies instantly.",
     url: "https://kaizer.page/keyword-density",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Keyword Density Analyzer - Free SEO Tool | Kaizer",
+    title: "Keyword Density Analyzer - Free SEO Tool",
     description: "Analyze the keyword density of your text to optimize your content for search engines. Find 1-word, 2-word, and 3-word phrase frequencies instantly.",
   }
 };

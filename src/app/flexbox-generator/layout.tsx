@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "CSS Flexbox Layout Generator - Visual Flexbox Builder | Kaizer",
+  title: "CSS Flexbox Layout Generator - Visual Flexbox Builder",
   description: "Visually build CSS Flexbox layouts. Adjust alignment, direction, and spacing in real-time, then copy the CSS code.",
   keywords: [
     "flexbox generator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/flexbox-generator",
   },
   openGraph: {
-    title: "CSS Flexbox Layout Generator - Visual Flexbox Builder | Kaizer",
+    title: "CSS Flexbox Layout Generator - Visual Flexbox Builder",
     description: "Visually build CSS Flexbox layouts. Adjust alignment, direction, and spacing in real-time, then copy the CSS code.",
     url: "https://kaizer.page/flexbox-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CSS Flexbox Layout Generator - Visual Flexbox Builder | Kaizer",
+    title: "CSS Flexbox Layout Generator - Visual Flexbox Builder",
     description: "Visually build CSS Flexbox layouts. Adjust alignment, direction, and spacing in real-time, then copy the CSS code.",
   }
 };

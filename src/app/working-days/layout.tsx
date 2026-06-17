@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Working Days Calculator - Business Days Between Dates | Kaizer",
+  title: "Working Days Calculator - Business Days Between Dates",
   description: "Free online working days calculator. Quickly find the number of business days between two dates, excluding weekends (Saturdays and Sundays).",
   keywords: [
     "working days calculator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/working-days",
   },
   openGraph: {
-    title: "Working Days Calculator - Business Days Between Dates | Kaizer",
+    title: "Working Days Calculator - Business Days Between Dates",
     description: "Free online working days calculator. Quickly find the number of business days between two dates, excluding weekends (Saturdays and Sundays).",
     url: "https://kaizer.page/working-days",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Working Days Calculator - Business Days Between Dates | Kaizer",
+    title: "Working Days Calculator - Business Days Between Dates",
     description: "Free online working days calculator. Quickly find the number of business days between two dates, excluding weekends (Saturdays and Sundays).",
   }
 };

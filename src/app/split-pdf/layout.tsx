@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Split PDF Tool - Extract Pages from PDF | Kaizer",
+  title: "Split PDF Tool - Extract Pages from PDF",
   description: "Separate one page or a whole set for easy conversion into independent PDF files. Fast, free, and completely online.",
   keywords: [
     "split pdf",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/split-pdf",
   },
   openGraph: {
-    title: "Split PDF Tool - Extract Pages from PDF | Kaizer",
+    title: "Split PDF Tool - Extract Pages from PDF",
     description: "Separate one page or a whole set for easy conversion into independent PDF files. Fast, free, and completely online.",
     url: "https://kaizer.page/split-pdf",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Split PDF Tool - Extract Pages from PDF | Kaizer",
+    title: "Split PDF Tool - Extract Pages from PDF",
     description: "Separate one page or a whole set for easy conversion into independent PDF files. Fast, free, and completely online.",
   }
 };

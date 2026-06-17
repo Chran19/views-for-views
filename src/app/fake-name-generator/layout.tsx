@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Fake Name Generator - Random Identity Creator | Kaizer",
+  title: "Fake Name Generator - Random Identity Creator",
   description: "Free online Fake Name Generator. Instantly generate completely random, realistic fake identities including name, age, gender, and profession.",
   keywords: [
     "fake name generator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/fake-name-generator",
   },
   openGraph: {
-    title: "Fake Name Generator - Random Identity Creator | Kaizer",
+    title: "Fake Name Generator - Random Identity Creator",
     description: "Free online Fake Name Generator. Instantly generate completely random, realistic fake identities including name, age, gender, and profession.",
     url: "https://kaizer.page/fake-name-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fake Name Generator - Random Identity Creator | Kaizer",
+    title: "Fake Name Generator - Random Identity Creator",
     description: "Free online Fake Name Generator. Instantly generate completely random, realistic fake identities including name, age, gender, and profession.",
   }
 };

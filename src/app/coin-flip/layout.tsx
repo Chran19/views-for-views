@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Coin Flip - Heads or Tails Online | Kaizer",
+  title: "Coin Flip - Heads or Tails Online",
   description: "Flip a virtual coin online. A simple, 3D-animated heads or tails coin flipper for making quick decisions or settling disputes.",
   keywords: [
     "coin flip",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/coin-flip",
   },
   openGraph: {
-    title: "Coin Flip - Heads or Tails Online | Kaizer",
+    title: "Coin Flip - Heads or Tails Online",
     description: "Flip a virtual coin online. A simple, 3D-animated heads or tails coin flipper for making quick decisions or settling disputes.",
     url: "https://kaizer.page/coin-flip",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Coin Flip - Heads or Tails Online | Kaizer",
+    title: "Coin Flip - Heads or Tails Online",
     description: "Flip a virtual coin online. A simple, 3D-animated heads or tails coin flipper for making quick decisions or settling disputes.",
   }
 };

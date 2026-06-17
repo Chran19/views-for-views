@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Word Counter - Free Online Tool | Kaizer",
+  title: "Word Counter - Free Online Tool",
   description: "Count words, characters, sentences, and paragraphs instantly online. Get reading time and speaking time estimates. Free, no signup required.",
   keywords: [
     "word counter",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/word-counter",
   },
   openGraph: {
-    title: "Word Counter - Free Online Tool | Kaizer",
+    title: "Word Counter - Free Online Tool",
     description: "Count words, characters, sentences, and paragraphs instantly online. Get reading time and speaking time estimates. Free, no signup required.",
     url: "https://kaizer.page/word-counter",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Word Counter - Free Online Tool | Kaizer",
+    title: "Word Counter - Free Online Tool",
     description: "Count words, characters, sentences, and paragraphs instantly online. Get reading time and speaking time estimates. Free, no signup required.",
   }
 };

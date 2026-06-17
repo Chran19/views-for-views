@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Discount Calculator - Find Sale Price & Savings | Kaizer",
+  title: "Discount Calculator - Find Sale Price & Savings",
   description: "Calculate the final price after a percentage discount and optionally apply tax. Find out exactly how much you're saving.",
   keywords: ["discount calculator", "percent off calculator", "sale price calculator", "markup calculator"],
   alternates: {
     canonical: "https://kaizer.page/discount-calculator",
   },
   openGraph: {
-    title: "Discount Calculator - Find Sale Price & Savings | Kaizer",
+    title: "Discount Calculator - Find Sale Price & Savings",
     description: "Calculate the final price after a percentage discount and optionally apply tax. Find out exactly how much you're saving.",
     url: "https://kaizer.page/discount-calculator",
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Discount Calculator - Find Sale Price & Savings | Kaizer",
+    title: "Discount Calculator - Find Sale Price & Savings",
     description: "Calculate the final price after a percentage discount and optionally apply tax. Find out exactly how much you're saving.",
   }
 };

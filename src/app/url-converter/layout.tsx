@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "URL Encoder & Decoder - Free Online Tool | Kaizer",
+  title: "URL Encoder & Decoder - Free Online Tool",
   description: "Safely encode URLs with percent-encoding or decode URL strings into readable text instantly online. Free, no signup required.",
   keywords: ["url encode", "url decode", "percent encoding", "online url encoder", "decode uri"],
   alternates: {
     canonical: "https://kaizer.page/url-converter",
   },
   openGraph: {
-    title: "URL Encoder & Decoder - Free Online Tool | Kaizer",
+    title: "URL Encoder & Decoder - Free Online Tool",
     description: "Safely encode URLs with percent-encoding or decode URL strings into readable text instantly online. Free, no signup required.",
     url: "https://kaizer.page/url-converter",
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "URL Encoder & Decoder - Free Online Tool | Kaizer",
+    title: "URL Encoder & Decoder - Free Online Tool",
     description: "Safely encode URLs with percent-encoding or decode URL strings into readable text instantly online.",
   }
 };

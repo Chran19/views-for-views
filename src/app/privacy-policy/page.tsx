@@ -2,7 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Kaizer",
+  title: "Privacy Policy",
   description: "Read our privacy policy to understand how Kaizer handles your data securely and privately.",
   alternates: {
     canonical: "https://kaizer.page/privacy-policy",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "CRON Expression Generator - Build & Test CRON Schedules | Kaizer",
+  title: "CRON Expression Generator - Build & Test CRON Schedules",
   description: "A visual tool to build, explain, and validate cron schedule expressions for your background jobs. See human-readable descriptions and next execution dates.",
   keywords: [
     "cron generator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/cron-expression-generator",
   },
   openGraph: {
-    title: "CRON Expression Generator - Build & Test CRON Schedules | Kaizer",
+    title: "CRON Expression Generator - Build & Test CRON Schedules",
     description: "A visual tool to build, explain, and validate cron schedule expressions for your background jobs. See human-readable descriptions and next execution dates.",
     url: "https://kaizer.page/cron-expression-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CRON Expression Generator - Build & Test CRON Schedules | Kaizer",
+    title: "CRON Expression Generator - Build & Test CRON Schedules",
     description: "A visual tool to build, explain, and validate cron schedule expressions for your background jobs. See human-readable descriptions and next execution dates.",
   }
 };

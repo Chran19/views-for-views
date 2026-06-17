@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SVG Pattern Generator - Create Seamless Backgrounds | Kaizer",
+  title: "SVG Pattern Generator - Create Seamless Backgrounds",
   description: "Create beautiful, repeatable, and seamless SVG background patterns. Adjust colors, scale, and spacing, then export the SVG or CSS code.",
   keywords: [
     "svg pattern generator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/svg-pattern-generator",
   },
   openGraph: {
-    title: "SVG Pattern Generator - Create Seamless Backgrounds | Kaizer",
+    title: "SVG Pattern Generator - Create Seamless Backgrounds",
     description: "Create beautiful, repeatable, and seamless SVG background patterns. Adjust colors, scale, and spacing, then export the SVG or CSS code.",
     url: "https://kaizer.page/svg-pattern-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SVG Pattern Generator - Create Seamless Backgrounds | Kaizer",
+    title: "SVG Pattern Generator - Create Seamless Backgrounds",
     description: "Create beautiful, repeatable, and seamless SVG background patterns. Adjust colors, scale, and spacing, then export the SVG or CSS code.",
   }
 };

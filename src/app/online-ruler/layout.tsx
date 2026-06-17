@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Online Ruler – Actual Size in CM, MM & Inches | Kaizer",
+  title: "Online Ruler – Actual Size in CM, MM & Inches",
   description: "Measure objects directly on your screen with this highly accurate online ruler. Features full-screen mode, draggable floating ruler, and precise monitor calibration.",
   keywords: [
     "online ruler",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/online-ruler",
   },
   openGraph: {
-    title: "Online Ruler – Actual Size in CM, MM & Inches | Kaizer",
+    title: "Online Ruler – Actual Size in CM, MM & Inches",
     description: "Measure objects directly on your screen with this highly accurate online ruler. Features full-screen mode, draggable floating ruler, and precise monitor calibration.",
     url: "https://kaizer.page/online-ruler",
     type: "website",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Online Ruler – Actual Size in CM, MM & Inches | Kaizer",
+    title: "Online Ruler – Actual Size in CM, MM & Inches",
     description: "Measure objects directly on your screen with this highly accurate online ruler. Features full-screen mode, draggable floating ruler, and precise monitor calibration.",
   }
 };

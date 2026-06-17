@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Dice Roller - Roll Virtual 3D Dice Online | Kaizer",
+  title: "Dice Roller - Roll Virtual 3D Dice Online",
   description: "Free online virtual dice roller. Roll anywhere from 1 to 6 dice simultaneously with beautiful animations and instant total sum calculations.",
   keywords: [
     "dice roller",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/dice-roller",
   },
   openGraph: {
-    title: "Dice Roller - Roll Virtual 3D Dice Online | Kaizer",
+    title: "Dice Roller - Roll Virtual 3D Dice Online",
     description: "Free online virtual dice roller. Roll anywhere from 1 to 6 dice simultaneously with beautiful animations and instant total sum calculations.",
     url: "https://kaizer.page/dice-roller",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dice Roller - Roll Virtual 3D Dice Online | Kaizer",
+    title: "Dice Roller - Roll Virtual 3D Dice Online",
     description: "Free online virtual dice roller. Roll anywhere from 1 to 6 dice simultaneously with beautiful animations and instant total sum calculations.",
   }
 };

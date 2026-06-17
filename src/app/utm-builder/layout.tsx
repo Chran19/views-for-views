@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "UTM Link Builder - Create Tracking URLs for Google Analytics | Kaizer",
+  title: "UTM Link Builder - Create Tracking URLs for Google Analytics",
   description: "Generate properly formatted UTM tracking links for your Google Analytics campaigns. Free, fast, and secure URL builder.",
   keywords: [
     "utm builder",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/utm-builder",
   },
   openGraph: {
-    title: "UTM Link Builder - Create Tracking URLs | Kaizer",
+    title: "UTM Link Builder - Create Tracking URLs",
     description: "Generate properly formatted UTM tracking links for your Google Analytics campaigns. Free, fast, and secure URL builder.",
     url: "https://kaizer.page/utm-builder",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "UTM Link Builder - Create Tracking URLs | Kaizer",
+    title: "UTM Link Builder - Create Tracking URLs",
     description: "Generate properly formatted UTM tracking links for your Google Analytics campaigns. Free, fast, and secure URL builder.",
   }
 };

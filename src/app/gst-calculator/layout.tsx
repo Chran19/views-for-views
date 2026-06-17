@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "GST Calculator - Add or Remove Goods and Services Tax | Kaizer",
+  title: "GST Calculator - Add or Remove Goods and Services Tax",
   description: "Calculate Goods and Services Tax (GST) easily. Add or remove GST from your product prices in a single click. Find net, gross, and tax amounts instantly.",
   keywords: [
     "gst calculator",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/gst-calculator",
   },
   openGraph: {
-    title: "GST Calculator - Add or Remove Goods and Services Tax | Kaizer",
+    title: "GST Calculator - Add or Remove Goods and Services Tax",
     description: "Calculate Goods and Services Tax (GST) easily. Add or remove GST from your product prices in a single click. Find net, gross, and tax amounts instantly.",
     url: "https://kaizer.page/gst-calculator",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GST Calculator - Add or Remove Goods and Services Tax | Kaizer",
+    title: "GST Calculator - Add or Remove Goods and Services Tax",
     description: "Calculate Goods and Services Tax (GST) easily. Add or remove GST from your product prices in a single click. Find net, gross, and tax amounts instantly.",
   }
 };

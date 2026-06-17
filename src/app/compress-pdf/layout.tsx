@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Compress PDF Tool - Reduce PDF File Size Online | Kaizer",
+  title: "Compress PDF Tool - Reduce PDF File Size Online",
   description: "Reduce the file size of your PDF documents while maintaining the best possible quality. Perfect for optimizing PDFs for email attachments.",
   keywords: [
     "compress pdf",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/compress-pdf",
   },
   openGraph: {
-    title: "Compress PDF Tool - Reduce PDF File Size Online | Kaizer",
+    title: "Compress PDF Tool - Reduce PDF File Size Online",
     description: "Reduce the file size of your PDF documents while maintaining the best possible quality. Perfect for optimizing PDFs for email attachments.",
     url: "https://kaizer.page/compress-pdf",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Compress PDF Tool - Reduce PDF File Size Online | Kaizer",
+    title: "Compress PDF Tool - Reduce PDF File Size Online",
     description: "Reduce the file size of your PDF documents while maintaining the best possible quality. Perfect for optimizing PDFs for email attachments.",
   }
 };

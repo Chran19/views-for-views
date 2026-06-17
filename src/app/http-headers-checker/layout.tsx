@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "HTTP Headers Checker - Analyze Server Responses | Kaizer",
+  title: "HTTP Headers Checker - Analyze Server Responses",
   description: "Inspect the HTTP response headers returned by a web server. Check redirects, content types, server details, and security headers instantly.",
   keywords: [
     "http headers",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/http-headers-checker",
   },
   openGraph: {
-    title: "HTTP Headers Checker - Analyze Server Responses | Kaizer",
+    title: "HTTP Headers Checker - Analyze Server Responses",
     description: "Inspect the HTTP response headers returned by a web server. Check redirects, content types, server details, and security headers instantly.",
     url: "https://kaizer.page/http-headers-checker",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "HTTP Headers Checker - Analyze Server Responses | Kaizer",
+    title: "HTTP Headers Checker - Analyze Server Responses",
     description: "Inspect the HTTP response headers returned by a web server. Check redirects, content types, server details, and security headers instantly.",
   }
 };

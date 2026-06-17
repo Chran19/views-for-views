@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Open Graph Generator - Create Social Media OG Meta Tags | Kaizer",
+  title: "Open Graph Generator - Create Social Media OG Meta Tags",
   description: "Generate Open Graph (OG) meta tags to make your shared links look perfect on Facebook, Twitter, and LinkedIn. Free OG tag builder.",
   keywords: [
     "open graph",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/open-graph-generator",
   },
   openGraph: {
-    title: "Open Graph Generator - Create Social Media OG Meta Tags | Kaizer",
+    title: "Open Graph Generator - Create Social Media OG Meta Tags",
     description: "Generate Open Graph (OG) meta tags to make your shared links look perfect on Facebook, Twitter, and LinkedIn. Free OG tag builder.",
     url: "https://kaizer.page/open-graph-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Open Graph Generator - Create Social Media OG Meta Tags | Kaizer",
+    title: "Open Graph Generator - Create Social Media OG Meta Tags",
     description: "Generate Open Graph (OG) meta tags to make your shared links look perfect on Facebook, Twitter, and LinkedIn. Free OG tag builder.",
   }
 };

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SIP Calculator - Systematic Investment Plan Returns | Kaizer",
+  title: "SIP Calculator - Systematic Investment Plan Returns",
   description: "Calculate compound interest and wealth accumulation over time for your Systematic Investment Plans (SIP). Plan your financial future visually.",
   keywords: [
     "sip calculator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/sip-calculator",
   },
   openGraph: {
-    title: "SIP Calculator - Systematic Investment Plan Returns | Kaizer",
+    title: "SIP Calculator - Systematic Investment Plan Returns",
     description: "Calculate compound interest and wealth accumulation over time for your Systematic Investment Plans (SIP). Plan your financial future visually.",
     url: "https://kaizer.page/sip-calculator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SIP Calculator - Systematic Investment Plan Returns | Kaizer",
+    title: "SIP Calculator - Systematic Investment Plan Returns",
     description: "Calculate compound interest and wealth accumulation over time for your Systematic Investment Plans (SIP). Plan your financial future visually.",
   }
 };

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Favicon Generator - Create Web Icons Free | Kaizer",
+  title: "Favicon Generator - Create Web Icons Free",
   description: "Convert your logo into web-ready favicons for all devices, including modern PNG icons, Apple Touch icons, and Android sizes.",
   keywords: [
     "favicon generator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/favicon-generator",
   },
   openGraph: {
-    title: "Favicon Generator - Create Web Icons Free | Kaizer",
+    title: "Favicon Generator - Create Web Icons Free",
     description: "Convert your logo into web-ready favicons for all devices, including modern PNG icons, Apple Touch icons, and Android sizes.",
     url: "https://kaizer.page/favicon-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Favicon Generator - Create Web Icons Free | Kaizer",
+    title: "Favicon Generator - Create Web Icons Free",
     description: "Convert your logo into web-ready favicons for all devices, including modern PNG icons, Apple Touch icons, and Android sizes.",
   }
 };

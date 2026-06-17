@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Add Watermark to Image - Free Online Watermark Maker | Kaizer",
+  title: "Add Watermark to Image - Free Online Watermark Maker",
   description: "Protect your images by adding custom text or logo watermarks. Fully functional in your browser. Customize font, size, opacity, and color.",
   keywords: [
     "watermark maker",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/watermark-image",
   },
   openGraph: {
-    title: "Add Watermark to Image - Free Online Watermark Maker | Kaizer",
+    title: "Add Watermark to Image - Free Online Watermark Maker",
     description: "Protect your images by adding custom text or logo watermarks. Fully functional in your browser. Customize font, size, opacity, and color.",
     url: "https://kaizer.page/watermark-image",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Add Watermark to Image - Free Online Watermark Maker | Kaizer",
+    title: "Add Watermark to Image - Free Online Watermark Maker",
     description: "Protect your images by adding custom text or logo watermarks. Fully functional in your browser. Customize font, size, opacity, and color.",
   }
 };

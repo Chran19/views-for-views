@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import ToolLayout from "@/components/ToolLayout";
 import { marked } from "marked";
 
-const DEFAULT_MARKDOWN = `# Welcome to ToolPilot Markdown Editor
+const DEFAULT_MARKDOWN = `# Welcome to Kaizer Markdown Editor
 
 This is a **live preview** markdown editor. Type on the left, and see the HTML output on the right!
 

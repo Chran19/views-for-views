@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Cryptocurrency Converter - Live Crypto to Fiat Exchange Rates | Kaizer",
+  title: "Cryptocurrency Converter - Live Crypto to Fiat Exchange Rates",
   description: "Convert between various cryptocurrencies (Bitcoin, Ethereum, etc.) and fiat currencies instantly using live market rates.",
   keywords: [
     "crypto converter",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/crypto-converter",
   },
   openGraph: {
-    title: "Cryptocurrency Converter - Live Crypto to Fiat Exchange Rates | Kaizer",
+    title: "Cryptocurrency Converter - Live Crypto to Fiat Exchange Rates",
     description: "Convert between various cryptocurrencies (Bitcoin, Ethereum, etc.) and fiat currencies instantly using live market rates.",
     url: "https://kaizer.page/crypto-converter",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cryptocurrency Converter - Live Crypto to Fiat Exchange Rates | Kaizer",
+    title: "Cryptocurrency Converter - Live Crypto to Fiat Exchange Rates",
     description: "Convert between various cryptocurrencies (Bitcoin, Ethereum, etc.) and fiat currencies instantly using live market rates.",
   }
 };

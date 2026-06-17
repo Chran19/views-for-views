@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Markdown to HTML Converter - Free Online Developer Tool | Kaizer",
+  title: "Markdown to HTML Converter - Free Online Developer Tool",
   description: "Convert Markdown syntax into clean HTML code instantly. Preview the formatted output live as you type. Secure, fast, and completely free.",
   keywords: [
     "markdown to html",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/markdown-to-html",
   },
   openGraph: {
-    title: "Markdown to HTML Converter - Free Online Developer Tool | Kaizer",
+    title: "Markdown to HTML Converter - Free Online Developer Tool",
     description: "Convert Markdown syntax into clean HTML code instantly. Preview the formatted output live as you type. Secure, fast, and completely free.",
     url: "https://kaizer.page/markdown-to-html",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Markdown to HTML Converter - Free Online Developer Tool | Kaizer",
+    title: "Markdown to HTML Converter - Free Online Developer Tool",
     description: "Convert Markdown syntax into clean HTML code instantly. Preview the formatted output live as you type. Secure, fast, and completely free.",
   }
 };

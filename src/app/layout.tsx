@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://kaizer.page"),
   title: {
     default: "Kaizer - 50+ Free Online Developer & SEO Tools",
-    template: "%s | Kaizer",
+    template: "%s",
   },
   description: "Kaizer offers a suite of 50+ free, fast, and secure online tools for developers, designers, and marketers.",
   keywords: ["online tools", "developer tools", "seo tools", "utility tools"],

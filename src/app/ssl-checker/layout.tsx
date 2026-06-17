@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SSL Certificate Checker - Verify HTTPS Security | Kaizer",
+  title: "SSL Certificate Checker - Verify HTTPS Security",
   description: "Verify the installation and validity of an SSL certificate. Check expiration dates, issuer details, and encryption strength.",
   keywords: [
     "ssl checker",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/ssl-checker",
   },
   openGraph: {
-    title: "SSL Certificate Checker - Verify HTTPS Security | Kaizer",
+    title: "SSL Certificate Checker - Verify HTTPS Security",
     description: "Verify the installation and validity of an SSL certificate. Check expiration dates, issuer details, and encryption strength.",
     url: "https://kaizer.page/ssl-checker",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SSL Certificate Checker - Verify HTTPS Security | Kaizer",
+    title: "SSL Certificate Checker - Verify HTTPS Security",
     description: "Verify the installation and validity of an SSL certificate. Check expiration dates, issuer details, and encryption strength.",
   }
 };

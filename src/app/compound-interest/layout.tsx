@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Compound Interest Calculator - Visualize Your Wealth Growth | Kaizer",
+  title: "Compound Interest Calculator - Visualize Your Wealth Growth",
   description: "Calculate how your money grows over time with the power of compound interest. Factor in regular contributions and compounding frequencies.",
   keywords: [
     "compound interest",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/compound-interest",
   },
   openGraph: {
-    title: "Compound Interest Calculator - Visualize Your Wealth Growth | Kaizer",
+    title: "Compound Interest Calculator - Visualize Your Wealth Growth",
     description: "Calculate how your money grows over time with the power of compound interest. Factor in regular contributions and compounding frequencies.",
     url: "https://kaizer.page/compound-interest",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Compound Interest Calculator - Visualize Your Wealth Growth | Kaizer",
+    title: "Compound Interest Calculator - Visualize Your Wealth Growth",
     description: "Calculate how your money grows over time with the power of compound interest. Factor in regular contributions and compounding frequencies.",
   }
 };

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "VTT to SRT Converter - Convert Subtitles Online Free | Kaizer",
+  title: "VTT to SRT Converter - Convert Subtitles Online Free",
   description: "Convert WebVTT subtitle files (.vtt) to standard SubRip (.srt) format instantly right in your browser.",
   keywords: [
     "vtt to srt",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/vtt-to-srt",
   },
   openGraph: {
-    title: "VTT to SRT Converter - Convert Subtitles Online Free | Kaizer",
+    title: "VTT to SRT Converter - Convert Subtitles Online Free",
     description: "Convert WebVTT subtitle files (.vtt) to standard SubRip (.srt) format instantly right in your browser.",
     url: "https://kaizer.page/vtt-to-srt",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "VTT to SRT Converter - Convert Subtitles Online Free | Kaizer",
+    title: "VTT to SRT Converter - Convert Subtitles Online Free",
     description: "Convert WebVTT subtitle files (.vtt) to standard SubRip (.srt) format instantly right in your browser.",
   }
 };

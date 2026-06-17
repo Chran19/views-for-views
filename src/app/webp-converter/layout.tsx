@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Convert to WEBP - Modernize Your Images Online | Kaizer",
+  title: "Convert to WEBP - Modernize Your Images Online",
   description: "Free online WEBP converter. Instantly convert JPG and PNG images into the next-gen WEBP format for massive file size savings and better SEO.",
   keywords: [
     "webp converter",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/webp-converter",
   },
   openGraph: {
-    title: "Convert to WEBP - Modernize Your Images Online | Kaizer",
+    title: "Convert to WEBP - Modernize Your Images Online",
     description: "Free online WEBP converter. Instantly convert JPG and PNG images into the next-gen WEBP format for massive file size savings and better SEO.",
     url: "https://kaizer.page/webp-converter",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Convert to WEBP - Modernize Your Images Online | Kaizer",
+    title: "Convert to WEBP - Modernize Your Images Online",
     description: "Free online WEBP converter. Instantly convert JPG and PNG images into the next-gen WEBP format for massive file size savings and better SEO.",
   }
 };

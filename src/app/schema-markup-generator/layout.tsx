@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Schema Markup Generator - Create JSON-LD Free | Kaizer",
+  title: "Schema Markup Generator - Create JSON-LD Free",
   description: "Create JSON-LD schema markup for your website to get rich snippets in Google search results. Supports Article, Organization, and FAQ schemas.",
   keywords: [
     "schema markup",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/schema-markup-generator",
   },
   openGraph: {
-    title: "Schema Markup Generator - Create JSON-LD Free | Kaizer",
+    title: "Schema Markup Generator - Create JSON-LD Free",
     description: "Create JSON-LD schema markup for your website to get rich snippets in Google search results. Supports Article, Organization, and FAQ schemas.",
     url: "https://kaizer.page/schema-markup-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Schema Markup Generator - Create JSON-LD Free | Kaizer",
+    title: "Schema Markup Generator - Create JSON-LD Free",
     description: "Create JSON-LD schema markup for your website to get rich snippets in Google search results. Supports Article, Organization, and FAQ schemas.",
   }
 };

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Lorem Ipsum Generator - Dummy Text Online | Kaizer",
+  title: "Lorem Ipsum Generator - Dummy Text Online",
   description: "Generate standard dummy text for your designs. Choose between paragraphs, words, or sentences, with HTML wrapping support. Free online tool.",
   keywords: ["lorem ipsum generator", "dummy text generator", "placeholder text", "random text generator", "lipsum"],
   alternates: {
     canonical: "https://kaizer.page/lorem-ipsum",
   },
   openGraph: {
-    title: "Lorem Ipsum Generator - Dummy Text Online | Kaizer",
+    title: "Lorem Ipsum Generator - Dummy Text Online",
     description: "Generate standard dummy text for your designs. Choose between paragraphs, words, or sentences, with HTML wrapping support. Free online tool.",
     url: "https://kaizer.page/lorem-ipsum",
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lorem Ipsum Generator - Dummy Text Online | Kaizer",
+    title: "Lorem Ipsum Generator - Dummy Text Online",
     description: "Generate standard dummy text for your designs. Choose between paragraphs, words, or sentences, with HTML wrapping support.",
   }
 };

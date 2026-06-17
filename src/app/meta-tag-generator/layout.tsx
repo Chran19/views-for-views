@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Meta Tag Generator - Create SEO HTML Tags Online | Kaizer",
+  title: "Meta Tag Generator - Create SEO HTML Tags Online",
   description: "Free online Meta Tag Generator. Instantly generate standard HTML meta tags and Open Graph (OG) tags to improve your website's SEO and social media sharing.",
   keywords: [
     "meta tag generator",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/meta-tag-generator",
   },
   openGraph: {
-    title: "Meta Tag Generator - Create SEO HTML Tags Online | Kaizer",
+    title: "Meta Tag Generator - Create SEO HTML Tags Online",
     description: "Free online Meta Tag Generator. Instantly generate standard HTML meta tags and Open Graph (OG) tags to improve your website's SEO and social media sharing.",
     url: "https://kaizer.page/meta-tag-generator",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Meta Tag Generator - Create SEO HTML Tags Online | Kaizer",
+    title: "Meta Tag Generator - Create SEO HTML Tags Online",
     description: "Free online Meta Tag Generator. Instantly generate standard HTML meta tags and Open Graph (OG) tags to improve your website's SEO and social media sharing.",
   }
 };

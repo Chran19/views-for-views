@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "BMI Calculator - Free Online Tool | Kaizer",
+  title: "BMI Calculator - Free Online Tool",
   description: "Calculate your Body Mass Index (BMI) with metric or imperial units. Get your BMI category and healthy weight range. Free, no signup required.",
   keywords: [
     "bmi calculator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/bmi-calculator",
   },
   openGraph: {
-    title: "BMI Calculator - Free Online Tool | Kaizer",
+    title: "BMI Calculator - Free Online Tool",
     description: "Calculate your Body Mass Index (BMI) with metric or imperial units. Get your BMI category and healthy weight range. Free, no signup required.",
     url: "https://kaizer.page/bmi-calculator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BMI Calculator - Free Online Tool | Kaizer",
+    title: "BMI Calculator - Free Online Tool",
     description: "Calculate your Body Mass Index (BMI) with metric or imperial units. Get your BMI category and healthy weight range. Free, no signup required.",
   }
 };

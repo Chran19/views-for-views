@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Compound Interest Calculator - Investment Growth Tool | Kaizer",
+  title: "Compound Interest Calculator - Investment Growth Tool",
   description: "Calculate how your money can grow over time with compound interest. See the magic of compounding on your investments.",
   keywords: ["compound interest calculator", "investment calculator", "apy calculator", "savings calculator"],
   alternates: {
     canonical: "https://kaizer.page/compound-interest-calculator",
   },
   openGraph: {
-    title: "Compound Interest Calculator - Investment Growth Tool | Kaizer",
+    title: "Compound Interest Calculator - Investment Growth Tool",
     description: "Calculate how your money can grow over time with compound interest. See the magic of compounding on your investments.",
     url: "https://kaizer.page/compound-interest-calculator",
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Compound Interest Calculator - Investment Growth Tool | Kaizer",
+    title: "Compound Interest Calculator - Investment Growth Tool",
     description: "Calculate how your money can grow over time with compound interest. See the magic of compounding on your investments.",
   }
 };

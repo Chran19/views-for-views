@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Password Generator - Free Secure Tool | Kaizer",
+  title: "Password Generator - Free Secure Tool",
   description: "Generate strong, secure passwords instantly. Customizable length, character types, and bulk generation. Uses cryptographic randomness. Free, no signup.",
   keywords: [
     "password generator",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/password-generator",
   },
   openGraph: {
-    title: "Password Generator - Free Secure Tool | Kaizer",
+    title: "Password Generator - Free Secure Tool",
     description: "Generate strong, secure passwords instantly. Customizable length, character types, and bulk generation. Uses cryptographic randomness. Free, no signup.",
     url: "https://kaizer.page/password-generator",
     type: "website",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Password Generator - Free Secure Tool | Kaizer",
+    title: "Password Generator - Free Secure Tool",
     description: "Generate strong, secure passwords instantly. Customizable length, character types, and bulk generation. Uses cryptographic randomness. Free, no signup.",
   }
 };

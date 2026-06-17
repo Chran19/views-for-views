@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "CSS Box Shadow Generator - Create Neumorphic & Soft Shadows | Kaizer",
+  title: "CSS Box Shadow Generator - Create Neumorphic & Soft Shadows",
   description: "Visually generate CSS box-shadow properties. Create soft UI shadows, inset shadows, and neomorphic designs instantly and copy the CSS code.",
   keywords: [
     "box shadow generator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/box-shadow-generator",
   },
   openGraph: {
-    title: "CSS Box Shadow Generator - Create Neumorphic & Soft Shadows | Kaizer",
+    title: "CSS Box Shadow Generator - Create Neumorphic & Soft Shadows",
     description: "Visually generate CSS box-shadow properties. Create soft UI shadows, inset shadows, and neomorphic designs instantly and copy the CSS code.",
     url: "https://kaizer.page/box-shadow-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CSS Box Shadow Generator - Create Neumorphic & Soft Shadows | Kaizer",
+    title: "CSS Box Shadow Generator - Create Neumorphic & Soft Shadows",
     description: "Visually generate CSS box-shadow properties. Create soft UI shadows, inset shadows, and neomorphic designs instantly and copy the CSS code.",
   }
 };

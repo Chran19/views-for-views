@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Regex Tester - Test & Debug Regular Expressions Online | Kaizer",
+  title: "Regex Tester - Test & Debug Regular Expressions Online",
   description: "Free online Regex tester. Test, debug, and learn Regular Expressions (RegEx) in real-time with instant match highlighting. 100% client-side and secure.",
   keywords: [
     "regex tester",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/regex-tester",
   },
   openGraph: {
-    title: "Regex Tester - Test & Debug Regular Expressions Online | Kaizer",
+    title: "Regex Tester - Test & Debug Regular Expressions Online",
     description: "Free online Regex tester. Test, debug, and learn Regular Expressions (RegEx) in real-time with instant match highlighting. 100% client-side and secure.",
     url: "https://kaizer.page/regex-tester",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Regex Tester - Test & Debug Regular Expressions Online | Kaizer",
+    title: "Regex Tester - Test & Debug Regular Expressions Online",
     description: "Free online Regex tester. Test, debug, and learn Regular Expressions (RegEx) in real-time with instant match highlighting. 100% client-side and secure.",
   }
 };

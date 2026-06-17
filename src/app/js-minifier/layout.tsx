@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "JavaScript Minifier - Compress JS Code Online | Kaizer",
+  title: "JavaScript Minifier - Compress JS Code Online",
   description: "Free online JS Minifier. Instantly compress your JavaScript code by removing comments and whitespace to optimize your scripts for faster website performance.",
   keywords: [
     "js minifier",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/js-minifier",
   },
   openGraph: {
-    title: "JavaScript Minifier - Compress JS Code Online | Kaizer",
+    title: "JavaScript Minifier - Compress JS Code Online",
     description: "Free online JS Minifier. Instantly compress your JavaScript code by removing comments and whitespace to optimize your scripts for faster website performance.",
     url: "https://kaizer.page/js-minifier",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JavaScript Minifier - Compress JS Code Online | Kaizer",
+    title: "JavaScript Minifier - Compress JS Code Online",
     description: "Free online JS Minifier. Instantly compress your JavaScript code by removing comments and whitespace to optimize your scripts for faster website performance.",
   }
 };

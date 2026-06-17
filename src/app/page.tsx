@@ -81,7 +81,7 @@ export default function HomePage() {
 
   useEffect(() => {
     setIsClient(true);
-    const saved = localStorage.getItem("toolpilot_favorites");
+    const saved = localStorage.getItem("kaizer_favorites");
     if (saved) {
       try {
         setFavorites(JSON.parse(saved));
@@ -99,7 +99,7 @@ export default function HomePage() {
       newFavs = [...favorites, slug];
     }
     setFavorites(newFavs);
-    localStorage.setItem("toolpilot_favorites", JSON.stringify(newFavs));
+    localStorage.setItem("kaizer_favorites", JSON.stringify(newFavs));
   };
 
   const filtered = tools.filter((tool) => {
@@ -244,11 +244,11 @@ export default function HomePage() {
       {/* SEO Content */}
       <section className="mt-16 rounded-2xl border border-border bg-card p-8">
         <h2 className="mb-4 text-2xl font-bold text-foreground">
-          About ToolPilot
+          About Kaizer
         </h2>
         <div className="space-y-3 text-muted-foreground">
           <p>
-            ToolPilot is a collection of free online tools designed to help you
+            Kaizer is a collection of free online tools designed to help you
             with everyday tasks. Whether you need to count words, generate QR
             codes, create strong passwords, or format JSON data — we&apos;ve got
             you covered.

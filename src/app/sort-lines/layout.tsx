@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Sort Lines Alphabetically - Online List Sorter | Kaizer",
+  title: "Sort Lines Alphabetically - Online List Sorter",
   description: "Easily sort lists of text alphabetically or numerically (A-Z or Z-A). Supports natural number sorting and case-insensitivity. Free online tool.",
   keywords: ["sort lines", "alphabetical sorter", "sort list online", "order alphabetically", "sort a to z"],
   alternates: {
     canonical: "https://kaizer.page/sort-lines",
   },
   openGraph: {
-    title: "Sort Lines Alphabetically - Online List Sorter | Kaizer",
+    title: "Sort Lines Alphabetically - Online List Sorter",
     description: "Easily sort lists of text alphabetically or numerically (A-Z or Z-A). Supports natural number sorting and case-insensitivity.",
     url: "https://kaizer.page/sort-lines",
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sort Lines Alphabetically - Online List Sorter | Kaizer",
+    title: "Sort Lines Alphabetically - Online List Sorter",
     description: "Easily sort lists of text alphabetically or numerically (A-Z or Z-A). Supports natural number sorting and case-insensitivity.",
   }
 };

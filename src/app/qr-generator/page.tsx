@@ -10,7 +10,7 @@ export default function QrGeneratorPage() {
   const [activeTab, setActiveTab] = useState<QrType>("url");
   
   // Content States
-  const [url, setUrl] = useState("https://toolpilot.site");
+  const [url, setUrl] = useState("https://kaizer.page");
   const [text, setText] = useState("");
   
   // WiFi
@@ -48,7 +48,7 @@ export default function QrGeneratorPage() {
   const [excavate, setExcavate] = useState(true);
 
   // The final string passed to the QR generator
-  const [qrValue, setQrValue] = useState("https://toolpilot.site");
+  const [qrValue, setQrValue] = useState("https://kaizer.page");
 
   const canvasRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);

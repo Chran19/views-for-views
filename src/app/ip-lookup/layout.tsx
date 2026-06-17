@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "IP Address Lookup - Trace Any IP Location | Kaizer",
+  title: "IP Address Lookup - Trace Any IP Location",
   description: "Find out your public IP address and trace the geographical location, ISP, and network details of any IPv4 or IPv6 address instantly.",
   keywords: [
     "ip lookup",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/ip-lookup",
   },
   openGraph: {
-    title: "IP Address Lookup - Trace Any IP Location | Kaizer",
+    title: "IP Address Lookup - Trace Any IP Location",
     description: "Find out your public IP address and trace the geographical location, ISP, and network details of any IPv4 or IPv6 address instantly.",
     url: "https://kaizer.page/ip-lookup",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "IP Address Lookup - Trace Any IP Location | Kaizer",
+    title: "IP Address Lookup - Trace Any IP Location",
     description: "Find out your public IP address and trace the geographical location, ISP, and network details of any IPv4 or IPv6 address instantly.",
   }
 };

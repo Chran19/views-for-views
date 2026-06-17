@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SQL Formatter - Beautify SQL Queries Online | Kaizer",
+  title: "SQL Formatter - Beautify SQL Queries Online",
   description: "Beautify and format messy SQL queries instantly. Add syntax highlighting and proper indentation to your database scripts. Free and secure.",
   keywords: [
     "sql formatter",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/sql-formatter",
   },
   openGraph: {
-    title: "SQL Formatter - Beautify SQL Queries Online | Kaizer",
+    title: "SQL Formatter - Beautify SQL Queries Online",
     description: "Beautify and format messy SQL queries instantly. Add syntax highlighting and proper indentation to your database scripts. Free and secure.",
     url: "https://kaizer.page/sql-formatter",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SQL Formatter - Beautify SQL Queries Online | Kaizer",
+    title: "SQL Formatter - Beautify SQL Queries Online",
     description: "Beautify and format messy SQL queries instantly. Add syntax highlighting and proper indentation to your database scripts. Free and secure.",
   }
 };

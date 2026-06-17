@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "XML to JSON Converter - Free Online Developer Tool | Kaizer",
+  title: "XML to JSON Converter - Free Online Developer Tool",
   description: "Parse XML documents and convert them to standard JSON object format for easy API integration. Fast, secure, and runs entirely in your browser.",
   keywords: [
     "xml to json",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/xml-to-json",
   },
   openGraph: {
-    title: "XML to JSON Converter - Free Online Developer Tool | Kaizer",
+    title: "XML to JSON Converter - Free Online Developer Tool",
     description: "Parse XML documents and convert them to standard JSON object format for easy API integration. Fast, secure, and runs entirely in your browser.",
     url: "https://kaizer.page/xml-to-json",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "XML to JSON Converter - Free Online Developer Tool | Kaizer",
+    title: "XML to JSON Converter - Free Online Developer Tool",
     description: "Parse XML documents and convert them to standard JSON object format for easy API integration. Fast, secure, and runs entirely in your browser.",
   }
 };

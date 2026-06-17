@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Scientific Calculator - Free Online Math Tool | Kaizer",
+  title: "Scientific Calculator - Free Online Math Tool",
   description: "A free online scientific calculator with advanced mathematical functions including trigonometry, logarithms, and exponents.",
   keywords: ["scientific calculator", "math calculator", "trigonometry calculator", "advanced calculator"],
   alternates: {
     canonical: "https://kaizer.page/scientific-calculator",
   },
   openGraph: {
-    title: "Scientific Calculator - Free Online Math Tool | Kaizer",
+    title: "Scientific Calculator - Free Online Math Tool",
     description: "A free online scientific calculator with advanced mathematical functions including trigonometry, logarithms, and exponents.",
     url: "https://kaizer.page/scientific-calculator",
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Scientific Calculator - Free Online Math Tool | Kaizer",
+    title: "Scientific Calculator - Free Online Math Tool",
     description: "A free online scientific calculator with advanced mathematical functions including trigonometry, logarithms, and exponents.",
   }
 };

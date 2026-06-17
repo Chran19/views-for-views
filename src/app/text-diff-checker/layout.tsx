@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Text Diff Checker - Compare Text & Code Differences Online | Kaizer",
+  title: "Text Diff Checker - Compare Text & Code Differences Online",
   description: "Free online text diff checker. Compare two text files, code snippets, or documents line-by-line or word-by-word instantly to find differences.",
   keywords: [
     "text diff checker",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/text-diff-checker",
   },
   openGraph: {
-    title: "Text Diff Checker - Compare Text & Code Differences Online | Kaizer",
+    title: "Text Diff Checker - Compare Text & Code Differences Online",
     description: "Free online text diff checker. Compare two text files, code snippets, or documents line-by-line or word-by-word instantly to find differences.",
     url: "https://kaizer.page/text-diff-checker",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Text Diff Checker - Compare Text & Code Differences Online | Kaizer",
+    title: "Text Diff Checker - Compare Text & Code Differences Online",
     description: "Free online text diff checker. Compare two text files, code snippets, or documents line-by-line or word-by-word instantly to find differences.",
   }
 };

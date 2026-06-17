@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Image Cropper - Crop Photos Online for Free | Kaizer",
+  title: "Image Cropper - Crop Photos Online for Free",
   description: "Free online image cropper. Easily cut out unwanted parts of your photos or reframe your images to perfect dimensions without losing quality.",
   keywords: [
     "image cropper",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/image-cropper",
   },
   openGraph: {
-    title: "Image Cropper - Crop Photos Online for Free | Kaizer",
+    title: "Image Cropper - Crop Photos Online for Free",
     description: "Free online image cropper. Easily cut out unwanted parts of your photos or reframe your images to perfect dimensions without losing quality.",
     url: "https://kaizer.page/image-cropper",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Image Cropper - Crop Photos Online for Free | Kaizer",
+    title: "Image Cropper - Crop Photos Online for Free",
     description: "Free online image cropper. Easily cut out unwanted parts of your photos or reframe your images to perfect dimensions without losing quality.",
   }
 };

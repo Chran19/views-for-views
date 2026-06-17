@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "JSON Formatter - Free Online Tool | Kaizer",
+  title: "JSON Formatter - Free Online Tool",
   description: "Format, validate, and beautify JSON data online. Minify or prettify JSON with error detection. Free, no signup required.",
   keywords: [
     "json formatter",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/json-formatter",
   },
   openGraph: {
-    title: "JSON Formatter - Free Online Tool | Kaizer",
+    title: "JSON Formatter - Free Online Tool",
     description: "Format, validate, and beautify JSON data online. Minify or prettify JSON with error detection. Free, no signup required.",
     url: "https://kaizer.page/json-formatter",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JSON Formatter - Free Online Tool | Kaizer",
+    title: "JSON Formatter - Free Online Tool",
     description: "Format, validate, and beautify JSON data online. Minify or prettify JSON with error detection. Free, no signup required.",
   }
 };

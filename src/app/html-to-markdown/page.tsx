@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import ToolLayout from "@/components/ToolLayout";
 import TurndownService from "turndown";
 
-const DEFAULT_HTML = `<h1>Welcome to ToolPilot HTML Converter</h1>
+const DEFAULT_HTML = `<h1>Welcome to Kaizer HTML Converter</h1>
 <p>This tool converts your existing <strong>HTML</strong> back into clean <em>Markdown</em> syntax instantly.</p>
 
 <h2>Features Supported</h2>

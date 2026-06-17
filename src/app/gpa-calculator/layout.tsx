@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "GPA Calculator - Calculate College & High School GPA | Kaizer",
+  title: "GPA Calculator - Calculate College & High School GPA",
   description: "Free online GPA calculator. Easily calculate your semester GPA and cumulative CGPA. Add your classes, credits, and grades to see your academic standing instantly.",
   keywords: [
     "gpa calculator",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/gpa-calculator",
   },
   openGraph: {
-    title: "GPA Calculator - Calculate College & High School GPA | Kaizer",
+    title: "GPA Calculator - Calculate College & High School GPA",
     description: "Free online GPA calculator. Easily calculate your semester GPA and cumulative CGPA. Add your classes, credits, and grades to see your academic standing instantly.",
     url: "https://kaizer.page/gpa-calculator",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GPA Calculator - Calculate College & High School GPA | Kaizer",
+    title: "GPA Calculator - Calculate College & High School GPA",
     description: "Free online GPA calculator. Easily calculate your semester GPA and cumulative CGPA. Add your classes, credits, and grades to see your academic standing instantly.",
   }
 };

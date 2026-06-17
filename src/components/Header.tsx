@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useTheme } from "./ThemeProvider";
 import { tools, categories, getToolsByCategory } from "@/lib/tools";
+import KaizerLogo from "@/components/KaizerLogo";
 
 export default function Header() {
   const { theme, toggleTheme } = useTheme();
@@ -58,10 +59,7 @@ export default function Header() {
               href="/"
               className="flex items-center gap-2 text-xl font-bold text-foreground no-underline hover:opacity-80 shrink-0"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-lg text-primary-foreground">
-                ⚡
-              </span>
-              <span className="hidden sm:inline-block">ToolPilot</span>
+              <KaizerLogo className="h-8 w-auto" />
             </Link>
 
             <nav className="hidden items-center gap-1 md:flex">

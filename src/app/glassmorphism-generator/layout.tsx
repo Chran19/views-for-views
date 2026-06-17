@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Glassmorphism CSS Generator - Frosted Glass UI Builder | Kaizer",
+  title: "Glassmorphism CSS Generator - Frosted Glass UI Builder",
   description: "Visually generate CSS for the popular Glassmorphism design trend. Adjust blur, transparency, and borders to create the perfect frosted glass effect.",
   keywords: [
     "glassmorphism generator",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/glassmorphism-generator",
   },
   openGraph: {
-    title: "Glassmorphism CSS Generator - Frosted Glass UI Builder | Kaizer",
+    title: "Glassmorphism CSS Generator - Frosted Glass UI Builder",
     description: "Visually generate CSS for the popular Glassmorphism design trend. Adjust blur, transparency, and borders to create the perfect frosted glass effect.",
     url: "https://kaizer.page/glassmorphism-generator",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Glassmorphism CSS Generator - Frosted Glass UI Builder | Kaizer",
+    title: "Glassmorphism CSS Generator - Frosted Glass UI Builder",
     description: "Visually generate CSS for the popular Glassmorphism design trend. Adjust blur, transparency, and borders to create the perfect frosted glass effect.",
   }
 };

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "HTML Encoder & Decoder - Escape HTML Entities Online | Kaizer",
+  title: "HTML Encoder & Decoder - Escape HTML Entities Online",
   description: "Free online HTML encoder and decoder. Instantly escape dangerous characters to prevent XSS attacks, or decode HTML entities back to raw text.",
   keywords: [
     "html encoder",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://kaizer.page/html-encoder",
   },
   openGraph: {
-    title: "HTML Encoder & Decoder - Escape HTML Entities Online | Kaizer",
+    title: "HTML Encoder & Decoder - Escape HTML Entities Online",
     description: "Free online HTML encoder and decoder. Instantly escape dangerous characters to prevent XSS attacks, or decode HTML entities back to raw text.",
     url: "https://kaizer.page/html-encoder",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "HTML Encoder & Decoder - Escape HTML Entities Online | Kaizer",
+    title: "HTML Encoder & Decoder - Escape HTML Entities Online",
     description: "Free online HTML encoder and decoder. Instantly escape dangerous characters to prevent XSS attacks, or decode HTML entities back to raw text.",
   }
 };
