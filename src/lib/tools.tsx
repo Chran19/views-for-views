@@ -1,5 +1,4 @@
-import React from "react";
-import { Grid2x2, Hexagon, Target, MousePointerClick, Keyboard } from "lucide-react";
+import { Grid2x2, Hexagon, Target, MousePointerClick, Keyboard, Network, FlaskConical, LayoutGrid } from "lucide-react";
 
 export interface Tool {
   slug: string;
@@ -61,6 +60,36 @@ export const tools: Tool[] = [
     category: "Games",
     icon: <Hexagon className="w-5 h-5 text-yellow-500 fill-yellow-500/20" />,
     keywords: ["game", "spelling", "bee", "words", "honeycomb"],
+    isNew: true,
+  },
+  {
+    slug: "connections",
+    name: "Connect Game",
+    description: "Group words that share a common thread. Find the 4 secret categories in this viral puzzle clone.",
+    shortDescription: "Group the Words",
+    category: "Games",
+    icon: <Network className="w-5 h-5 text-indigo-500" />,
+    keywords: ["game", "connections", "words", "groups", "puzzle"],
+    isNew: true,
+  },
+  {
+    slug: "color-sort",
+    name: "Color Sort Puzzle",
+    description: "A highly addictive, visual logic puzzle where you sort neon colored balls into glass tubes.",
+    shortDescription: "Sort the colors",
+    category: "Games",
+    icon: <FlaskConical className="w-5 h-5 text-pink-500" />,
+    keywords: ["game", "color", "sort", "puzzle", "tubes", "logic"],
+    isNew: true,
+  },
+  {
+    slug: "memory-match",
+    name: "Memory Match",
+    description: "Test your memory in this premium card matching game featuring beautiful 3D animations.",
+    shortDescription: "Card flip memory game",
+    category: "Games",
+    icon: <LayoutGrid className="w-5 h-5 text-emerald-500" />,
+    keywords: ["game", "memory", "match", "cards", "flip"],
     isNew: true,
   },
   {
