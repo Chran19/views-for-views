@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getRelatedTools } from "@/lib/tools";
+import ShareButton from "@/components/ShareButton";
 
 export interface FAQ {
   question: string;
@@ -156,6 +157,8 @@ export default function ToolLayout({
               Advertisement
             </p>
           </div>
+
+          <ShareButton title={title} />
 
           {/* Related Tools */}
           <div>

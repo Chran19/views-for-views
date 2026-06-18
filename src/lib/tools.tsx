@@ -1,4 +1,5 @@
 import React from "react";
+import { Grid2x2, Hexagon, Target, MousePointerClick, Keyboard } from "lucide-react";
 
 export interface Tool {
   slug: string;
@@ -8,6 +9,7 @@ export interface Tool {
   category: ToolCategory;
   icon: React.ReactNode;
   keywords: string[];
+  isNew?: boolean;
 }
 
 export type ToolCategory =
@@ -18,7 +20,8 @@ export type ToolCategory =
   | "Converter Tools"
   | "Utility Tools"
   | "Time Tools"
-  | "Image Tools";
+  | "Image Tools"
+  | "Games";
 
 // SVG Helper for extremely clean inline icons
 const IconWrapper = ({ children }: { children: React.ReactNode }) => (
@@ -36,9 +39,67 @@ export const CATEGORY_ICONS: Record<ToolCategory, React.ReactNode> = {
   "Utility Tools": <IconWrapper><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></IconWrapper>,
   "Time Tools": <IconWrapper><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></IconWrapper>,
   "Image Tools": <IconWrapper><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></IconWrapper>,
+  "Games": <IconWrapper><path d="M6 12h4m-2-2v4m10-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm-4 2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><rect x="2" y="6" width="20" height="12" rx="4" ry="4"/></IconWrapper>,
 };
 
 export const tools: Tool[] = [
+  {
+    slug: "wordle",
+    name: "Wordle Clone",
+    description: "A premium daily word puzzle game with unlimited modes and semantic hints.",
+    shortDescription: "Daily Word Puzzle",
+    category: "Games",
+    icon: <Grid2x2 className="w-5 h-5 text-green-500" />,
+    keywords: ["game", "wordle", "puzzle", "words", "daily"],
+    isNew: true,
+  },
+  {
+    slug: "spellbee",
+    name: "SpellBee",
+    description: "Make as many words as possible from 7 letters in a honeycomb grid.",
+    shortDescription: "7-Letter Word Game",
+    category: "Games",
+    icon: <Hexagon className="w-5 h-5 text-yellow-500 fill-yellow-500/20" />,
+    keywords: ["game", "spelling", "bee", "words", "honeycomb"],
+    isNew: true,
+  },
+  {
+    slug: "reaction-darts",
+    name: "Reaction Darts (Aim Trainer)",
+    description: "Test your cognitive reaction speed and physical mouse precision in this highly addictive hybrid aim trainer.",
+    shortDescription: "Esports Aim Trainer",
+    category: "Games",
+    icon: <Target className="w-5 h-5 text-red-500" />,
+    keywords: ["game", "reaction", "aim", "darts", "trainer", "reflexes"],
+    isNew: true,
+  },
+  {
+    slug: "idle-clicker",
+    name: "Idle Clicker (Capitalist)",
+    description: "A terrifyingly addictive idle game where you click a cookie, buy grandmas, and build an industrial clicking empire.",
+    shortDescription: "Cookie Clicker Clone",
+    category: "Games",
+    icon: <MousePointerClick className="w-5 h-5 text-blue-500" />,
+    keywords: ["game", "idle", "clicker", "incremental", "capitalist"],
+  },
+  {
+    slug: "typing-speed-test",
+    name: "Typing Speed Test",
+    description: "Test your typing speed with an ultra-minimalist, Monkeytype-inspired interface. Includes WPM, accuracy, and detailed charts.",
+    shortDescription: "Monkeytype Clone",
+    category: "Games",
+    icon: <Keyboard className="w-5 h-5 text-zinc-500" />,
+    keywords: ["typing test", "typing speed", "wpm test", "typing game"],
+  },
+  {
+    slug: "2048-game",
+    name: "2048 Game",
+    description: "Play the addictive 2048 sliding puzzle game online. Merge tiles to reach 2048 and beat your high score.",
+    shortDescription: "Play the classic 2048 puzzle game",
+    category: "Games",
+    icon: <IconWrapper><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></IconWrapper>,
+    keywords: ["2048", "puzzle game", "sliding tile", "math game"],
+  },
   {
     slug: "word-counter",
     name: "Word Counter",
