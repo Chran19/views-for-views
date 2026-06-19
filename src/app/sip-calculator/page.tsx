@@ -74,7 +74,7 @@ export default function SipCalculatorTool() {
 
     let currentInvested = 0;
     for (let year = 1; year <= timePeriodYears; year++) {
-      labels.push(\`Year \${year}\`);
+      labels.push(`Year ${year}`);
       currentInvested += P * 12;
       investedData.push(currentInvested);
 

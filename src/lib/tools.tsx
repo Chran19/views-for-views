@@ -1,4 +1,4 @@
-import { Grid2x2, Hexagon, Target, MousePointerClick, Keyboard, Network, FlaskConical, LayoutGrid } from "lucide-react";
+import { Grid2x2, Hexagon, Target, MousePointerClick, Keyboard, Network, FlaskConical, LayoutGrid, Activity } from "lucide-react";
 
 export interface Tool {
   slug: string;
@@ -20,7 +20,10 @@ export type ToolCategory =
   | "Utility Tools"
   | "Time Tools"
   | "Image Tools"
-  | "Games";
+  | "Games"
+  | "Fun Tools"
+  | "Design Tools"
+  | "Financial Tools";
 
 // SVG Helper for extremely clean inline icons
 const IconWrapper = ({ children }: { children: React.ReactNode }) => (
@@ -42,6 +45,46 @@ export const CATEGORY_ICONS: Record<ToolCategory, React.ReactNode> = {
 };
 
 export const tools: Tool[] = [
+  {
+    slug: "tetris",
+    name: "Tetris",
+    description: "The classic falling block puzzle game. Clear lines, score points, and survive as the speed increases. Features Ghost Pieces and Hold queue.",
+    shortDescription: "Classic block puzzle",
+    category: "Games",
+    icon: <Grid2x2 />,
+    keywords: ["tetris", "puzzle", "blocks", "game", "arcade"],
+    isNew: true,
+  },
+  {
+    slug: "snake",
+    name: "Snake Game",
+    description: "Play the classic arcade game with a modern twist. Enjoy multiple game modes, power-ups, difficulties, and custom cosmetics.",
+    shortDescription: "Premium modern Snake",
+    category: "Games",
+    icon: <Activity className="w-5 h-5 text-emerald-500" />,
+    keywords: ["snake", "game", "arcade", "retro", "classic"],
+    isNew: true,
+  },
+  {
+    slug: "tic-tac-toe",
+    name: "Tic-Tac-Toe",
+    description: "Play the classic Tic-Tac-Toe game. Challenge a friend locally or test your skills against our Unbeatable AI.",
+    shortDescription: "Play the classic game",
+    category: "Games",
+    icon: <Grid2x2 className="w-5 h-5 text-blue-500" />,
+    keywords: ["tic tac toe", "game", "minimax", "noughts and crosses"],
+    isNew: true,
+  },
+  {
+    slug: "tower-of-hanoi",
+    name: "Tower of Hanoi",
+    description: "Solve the classic mathematical puzzle. Move the entire stack of disks to the last peg.",
+    shortDescription: "Classic logic puzzle",
+    category: "Games",
+    icon: <Hexagon className="w-5 h-5 text-purple-500" />,
+    keywords: ["tower of hanoi", "game", "puzzle", "logic", "math"],
+    isNew: true,
+  },
   {
     slug: "wordle",
     name: "Wordle Clone",

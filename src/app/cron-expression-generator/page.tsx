@@ -19,7 +19,7 @@ export default function CronGeneratorTool() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const newExp = \`\${minute} \${hour} \${dayOfMonth} \${month} \${dayOfWeek}\`;
+    const newExp = `${minute} ${hour} ${dayOfMonth} ${month} ${dayOfWeek}`;
     setExpression(newExp);
   }, [minute, hour, dayOfMonth, month, dayOfWeek]);
 
@@ -100,11 +100,11 @@ export default function CronGeneratorTool() {
       ]}
     >
       <div className="mx-auto max-w-4xl space-y-8">
-        
+
         {/* Main Display Box */}
         <div className="rounded-3xl border border-border bg-surface p-8 sm:p-12 shadow-sm text-center relative overflow-hidden">
           <div className="absolute inset-0 pattern-grid opacity-5 pointer-events-none"></div>
-          
+
           <div className="relative z-10 max-w-2xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6 leading-tight min-h-[40px]">
               &quot;{humanReadable}&quot;
@@ -115,9 +115,8 @@ export default function CronGeneratorTool() {
                 type="text"
                 value={expression}
                 onChange={handleManualInput}
-                className={`text-center font-mono text-3xl sm:text-4xl font-bold bg-background border-2 rounded-xl py-4 px-6 w-full max-w-md focus:outline-none transition-colors ${
-                  error ? 'border-destructive/50 text-destructive' : 'border-primary/50 text-primary focus:border-primary'
-                }`}
+                className={`text-center font-mono text-3xl sm:text-4xl font-bold bg-background border-2 rounded-xl py-4 px-6 w-full max-w-md focus:outline-none transition-colors ${error ? 'border-destructive/50 text-destructive' : 'border-primary/50 text-primary focus:border-primary'
+                  }`}
               />
               <button
                 onClick={copyToClipboard}
@@ -140,7 +139,7 @@ export default function CronGeneratorTool() {
           {/* Builder Controls */}
           <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm space-y-6">
             <h3 className="font-semibold text-foreground border-b border-border pb-2">Expression Builder</h3>
-            
+
             <div className="space-y-4">
               <div className="flex items-center gap-4">
                 <label className="w-24 text-sm font-medium text-muted-foreground uppercase tracking-wider">Minute</label>
@@ -186,7 +185,7 @@ export default function CronGeneratorTool() {
               Next Executions
               <span className="text-xs font-normal text-muted-foreground">Local Timezone</span>
             </h3>
-            
+
             {nextDates.length > 0 ? (
               <ul className="space-y-3">
                 {nextDates.map((date, idx) => (
