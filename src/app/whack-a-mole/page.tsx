@@ -60,7 +60,7 @@ export default function WhackAMoleGame() {
         setTimeLeft(t => {
           if (t <= 1) {
             setGameState("gameover");
-            clearInterval(timerRef.current);
+            clearInterval(timerRef.current as NodeJS.Timeout);
             if (moleTimerRef.current) clearTimeout(moleTimerRef.current);
             setActiveMole(null);
             return 0;

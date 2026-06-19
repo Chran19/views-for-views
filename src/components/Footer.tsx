@@ -8,13 +8,13 @@ export default function Footer() {
         {/* Tool Links Grid */}
         <div className="columns-2 gap-8 sm:columns-3 lg:columns-5">
           {categories.map((cat) => (
-            <div key={cat} className="mb-8 break-inside-avoid inline-block w-full">
-              <h3 className="mb-3 text-sm font-semibold text-foreground">
+            <div key={cat} className="mb-8 w-full">
+              <h3 className="mb-3 text-sm font-semibold text-foreground break-after-avoid">
                 {cat}
               </h3>
               <ul className="space-y-2">
                 {getToolsByCategory(cat).map((tool) => (
-                  <li key={tool.slug}>
+                  <li key={tool.slug} className="break-inside-avoid">
                     <Link
                       href={`/${tool.slug}`}
                       className="text-sm text-muted-foreground no-underline hover:text-primary"

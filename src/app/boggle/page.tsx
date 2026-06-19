@@ -72,7 +72,7 @@ export default function BoggleGame() {
         setTimeLeft(t => {
           if (t <= 1) {
             setGameState("gameover");
-            clearInterval(timerRef.current);
+            clearInterval(timerRef.current as NodeJS.Timeout);
             return 0;
           }
           return t - 1;
