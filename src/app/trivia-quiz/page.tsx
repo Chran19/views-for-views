@@ -105,7 +105,13 @@ export default function TriviaQuizGame() {
         "Instant feedback",
         "Score tracking"
       ]}
-      faqs={[]}
+      faqs={[
+        { question: "How does the Trivia Quiz Game work?", answer: "Our Trivia Quiz is a fast-paced, multiple-choice testing game. You are presented with a series of 10 questions. For each question, you must select the correct answer from four possible options. Your goal is to get as many correct as possible to achieve a perfect score." },
+        { question: "What topics are included in the trivia questions?", answer: "The questions are carefully curated to test your general knowledge of technology, computer science, and web development. Topics range from HTML and CSS basics to database architectures and internet history." },
+        { question: "Do I get immediate feedback on my answers?", answer: "Yes! The moment you click an option, the game instantly reveals if you were right or wrong. Correct answers highlight in green, while incorrect choices turn red. This immediate feedback makes it a great learning tool." },
+        { question: "Is there a time limit for each question?", answer: "No, our trivia quiz is untimed. You can take as much time as you need to read the question, consider the options, and make an educated guess. It's designed to be a stress-free educational experience." },
+        { question: "Can I change my answer after clicking?", answer: "No. Once you click on an option, your answer is locked in, graded, and the game automatically prepares the next question. Choose carefully!" }
+      ]}
     >
       <div className="flex flex-col items-center gap-6 max-w-2xl mx-auto">
         

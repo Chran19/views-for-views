@@ -71,7 +71,7 @@ export default function SplitPDFTool() {
       copiedPages.forEach((page) => splitPdf.addPage(page));
 
       const splitPdfFile = await splitPdf.save();
-      const blob = new Blob([splitPdfFile], { type: "application/pdf" });
+      const blob = new Blob([splitPdfFile as any], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       
       setSplitUrl(url);

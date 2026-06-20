@@ -239,7 +239,13 @@ export default function BreakoutGame() {
         "Classic Arkanoid physics",
         "Score and lives tracking"
       ]}
-      faqs={[]}
+      faqs={[
+        { question: "What is the Breakout game and how do I play it online?", answer: "Breakout is a classic arcade game originally developed in the 1970s. In our free online version, you control a horizontal paddle at the bottom of the screen. Your goal is to bounce a ball upward to smash through a wall of colorful bricks. You must prevent the ball from falling past your paddle. It's a perfect test of reflexes and geometry!" },
+        { question: "Are there any tips to get a high score in Breakout?", answer: "To maximize your score in Breakout, aim to hit the ball with the edges of your paddle to create sharper angles. This allows the ball to slip behind the wall of bricks, bouncing rapidly between the ceiling and the top of the bricks. This 'tunneling' technique clears multiple bricks quickly and skyrockets your score." },
+        { question: "Can I play this Breakout clone on my mobile device?", answer: "Yes! Our Arkanoid and Breakout clone is fully responsive and optimized for mobile browsers. You can easily control the paddle using touch controls by dragging your finger across the screen, making it a great casual game to play on the go." },
+        { question: "Is this game completely free and unblocked?", answer: "Absolutely. This browser-based Breakout game is completely free to play with no downloads, no registration, and no hidden fees. Because it runs directly in your browser, it is typically unblocked on school or work networks, allowing you to enjoy a quick gaming break anywhere." },
+        { question: "What is the difference between Breakout and Arkanoid?", answer: "Breakout is the original brick-breaking game released in 1976. Arkanoid, released later in 1986, took the core Breakout gameplay and added power-ups, distinct levels, and enemies. Our version focuses on the pure, classic, fast-paced brick-breaking action that fans of both games will instantly recognize and love." }
+      ]}
     >
       <div className="flex flex-col items-center gap-6 max-w-4xl mx-auto">
         <div className="w-full flex justify-between bg-surface border border-border p-4 rounded-2xl shadow-sm">

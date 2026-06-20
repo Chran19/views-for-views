@@ -77,7 +77,13 @@ export default function AnagramGame() {
         "Score tracking",
         "Helpful hints"
       ]}
-      faqs={[]}
+      faqs={[
+        { question: "What is an Anagram Game and how do I play?", answer: "An anagram is a word or phrase formed by rearranging the letters of a different word. In our interactive game, you are presented with a scrambled word. Your task is to mentally unscramble the letters, type the correct original word into the input box, and submit it for points." },
+        { question: "What should I do if I get completely stuck?", answer: "Don't worry! Every scrambled puzzle comes with a contextual 'Hint' to help point you in the right direction. If you are still completely stumped after reading the hint, you can always click the 'Skip this word' link to move on to a fresh puzzle without losing points." },
+        { question: "What kind of vocabulary does the game use?", answer: "This specific anagram game focuses on a developer-centric dictionary. You will be unscrambling words related to programming languages, software development concepts, and web architecture. It's the perfect brain-teaser for tech enthusiasts." },
+        { question: "Are there penalties for wrong guesses?", answer: "No! If you type an incorrect guess, the input box will flash red to let you know, but you are not penalized. You can try as many times as you want until you find the correct answer." },
+        { question: "Is this a useful tool for brain training?", answer: "Absolutely. Anagrams and word scrambles are highly effective for improving vocabulary, pattern recognition, and cognitive flexibility. Playing regularly is a great way to keep your mind sharp." }
+      ]}
     >
       <div className="flex flex-col items-center gap-6 max-w-2xl mx-auto">
         

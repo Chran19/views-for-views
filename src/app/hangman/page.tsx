@@ -86,7 +86,13 @@ export default function HangmanGame() {
         "Keyboard support",
         "Tech-focused word list"
       ]}
-      faqs={[]}
+      faqs={[
+        { question: "How do you play the Hangman word game online?", answer: "Hangman is a classic word-guessing puzzle. You are presented with a series of blank spaces representing a hidden word. You must guess letters one by one. If you guess correctly, the letter fills in the blanks. If you guess incorrectly, a part of a stick figure is drawn." },
+        { question: "What happens if I make too many wrong guesses?", answer: "You have a strict limit of 6 incorrect guesses. Each mistake adds a body part to the gallows (head, body, left arm, right arm, left leg, right leg). If the drawing is completed before you guess the word, you lose the game." },
+        { question: "What kind of vocabulary is used in this game?", answer: "Our version of Hangman features a curated dictionary of words specifically related to technology, programming, and web development. It's a great educational tool for developers and tech enthusiasts to test their industry vocabulary." },
+        { question: "Is there a strategy to winning Hangman?", answer: "A common and highly effective strategy is to guess vowels first (A, E, I, O, U) since almost every word contains at least one. Once you have the vowels, try common consonants like T, N, S, R, and H to narrow down the possibilities." },
+        { question: "Can I play this on mobile?", answer: "Yes! Our Hangman game features a fully interactive on-screen keyboard, making it incredibly easy and intuitive to play on mobile phones and tablets without needing your device's native keyboard." }
+      ]}
     >
       <div className="flex flex-col items-center gap-8 max-w-2xl mx-auto">
         

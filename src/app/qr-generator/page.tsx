@@ -432,7 +432,7 @@ export default function QrGeneratorPage() {
                       bgColor={bgColor}
                       level={level}
                       includeMargin={includeMargin}
-                      imageSettings={logoSrc ? { ...imageSettings, height: logoSize * (1024/220), width: logoSize * (1024/220) } : undefined}
+                      imageSettings={logoSrc ? { src: logoSrc, excavate: excavate, height: logoSize * (1024/220), width: logoSize * (1024/220) } : undefined}
                     />
                   </div>
                 </>

@@ -30,7 +30,7 @@ export default function CronGeneratorTool() {
       setHumanReadable(readable);
 
       // 2. Get next 5 dates
-      const interval = cronParser.parseExpression(expression);
+      const interval = cronParser.parse(expression);
       const dates = [];
       for (let i = 0; i < 5; i++) {
         dates.push(interval.next().toDate().toLocaleString());

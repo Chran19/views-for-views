@@ -94,7 +94,7 @@ export default function HashGeneratorPage() {
     reader.onload = (event) => {
       const arrayBuffer = event.target?.result as ArrayBuffer;
       // Convert ArrayBuffer to CryptoJS WordArray
-      const words = [];
+      const words: number[] = [];
       const uint8 = new Uint8Array(arrayBuffer);
       for (let i = 0; i < uint8.length; i++) {
         words[i >>> 2] |= uint8[i] << (24 - (i % 4) * 8);

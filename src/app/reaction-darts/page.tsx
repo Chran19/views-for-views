@@ -459,7 +459,7 @@ export default function ReactionDartsPage() {
               </div>
 
               <div className="flex flex-col gap-3">
-                <ShareButton text={shareText} />
+                <ShareButton title={shareText} />
                 <button 
                   onClick={resetGame}
                   className="w-full py-4 rounded-xl font-bold text-white bg-white/10 hover:bg-white/20 transition-colors"

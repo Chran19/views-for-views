@@ -152,7 +152,13 @@ export default function CrosswordGame() {
         "Keyboard navigation",
         "Instant win validation"
       ]}
-      faqs={[]}
+      faqs={[
+        { question: "How do I play this interactive Crossword puzzle?", answer: "Playing our digital crossword is easy. Click or tap on any white square in the grid to select it. The corresponding clue will be highlighted. Simply type the answer using your physical keyboard or the on-screen keyboard. You can toggle between 'Across' and 'Down' directions by clicking the active square again." },
+        { question: "What is the theme of this crossword puzzle?", answer: "This specific mini-crossword puzzle is themed around technology and web development. The clues will test your knowledge of popular programming languages, frameworks, and core computing concepts." },
+        { question: "How do I know if I solved the puzzle correctly?", answer: "Our crossword game features instant validation. You do not need to click a 'submit' button. As soon as you fill the final square, the game instantly checks all your answers. If everything is correct, a congratulatory victory message will appear!" },
+        { question: "Can I navigate the grid without a mouse?", answer: "Yes, for desktop users, the game fully supports keyboard navigation. You can use the arrow keys (Up, Down, Left, Right) to seamlessly jump between grid squares, allowing for incredibly fast typing and solving." },
+        { question: "Is this crossword printable?", answer: "While this version is designed as a highly interactive, digital-first experience with real-time feedback, you can freely play it in your browser with zero downloads. We focus on providing a seamless digital puzzle experience." }
+      ]}
     >
       <div className="flex flex-col md:flex-row gap-8 max-w-5xl mx-auto">
         

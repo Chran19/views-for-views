@@ -173,7 +173,13 @@ export default function BoggleGame() {
         "Score calculation based on word length",
         "Real-time validation"
       ]}
-      faqs={[]}
+      faqs={[
+        { question: "How do you play the Word Grid (Boggle clone) online?", answer: "Our Word Grid game is inspired by classic games like Boggle. You are presented with a 4x4 grid of randomized letters. You must connect adjacent letters (up, down, left, right, or diagonally) to spell valid English words before the 60-second timer runs out." },
+        { question: "How do I select the letters to form words?", answer: "The game features intuitive swipe-and-drag controls. Click (or touch) the first letter, hold it down, and drag your cursor across adjacent letters to form a word. Once you release the click, the game instantly validates your word." },
+        { question: "What are the rules for creating valid words?", answer: "Words must be at least 3 letters long to be accepted. Furthermore, you can only connect to adjacent letter cubes, and you cannot use the exact same letter cube twice within a single word." },
+        { question: "How does the scoring system work?", answer: "In our Word Grid game, longer words are heavily rewarded. A basic 3-letter word is worth 1 point. However, every additional letter increases the score exponentially. Finding long, complex words is the key to dominating the scoreboard." },
+        { question: "Is there a specific dictionary used?", answer: "Yes, to keep the game fast and fully functional completely offline or purely client-side, we use a highly curated, tech-focused dictionary. You'll want to look for words related to web development, coding, and general technology." }
+      ]}
     >
       <div className="flex flex-col md:flex-row gap-8 max-w-4xl mx-auto">
         

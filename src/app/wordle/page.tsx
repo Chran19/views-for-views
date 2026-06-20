@@ -112,7 +112,7 @@ export default function WordleClonePage() {
       }
       
       const newGuesses = [...guesses, currentGuess];
-      let newStatus = status;
+      let newStatus: 'playing' | 'won' | 'lost' = status;
       
       if (currentGuess === targetWord.word) {
         newStatus = 'won';

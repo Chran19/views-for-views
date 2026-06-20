@@ -70,7 +70,7 @@ export default function DiceRollerPage() {
   };
 
   // Helper to render the dots for a specific face
-  const Dot = () => <div className="w-1/4 h-1/4 bg-[#1e293b] rounded-full shadow-inner"></div>;
+  const Dot = () => <div className="w-3.5 h-3.5 bg-slate-800 rounded-full shadow-inner"></div>;
   const Face1 = () => <div className="w-full h-full flex items-center justify-center"><Dot /></div>;
   const Face2 = () => <div className="w-full h-full flex flex-col justify-between p-3"><div className="self-end"><Dot /></div><div className="self-start"><Dot /></div></div>;
   const Face3 = () => <div className="w-full h-full flex flex-col justify-between p-3"><div className="self-end"><Dot /></div><div className="self-center"><Dot /></div><div className="self-start"><Dot /></div></div>;
@@ -161,35 +161,35 @@ export default function DiceRollerPage() {
                     {Array.from({ length: numDice }).map((_, idx) => (
                        <div 
                           key={idx}
-                          className="relative w-20 h-20 sm:w-24 sm:h-24"
+                          className="relative w-20 h-20 shrink-0"
                           style={{
                              transformStyle: "preserve-3d",
-                             transition: isRolling ? "transform 2s cubic-bezier(0.2, 0.8, 0.3, 1)" : "none",
+                             transition: "transform 2s cubic-bezier(0.2, 0.8, 0.3, 1)",
                              transform: `rotateX(${rotations[idx]?.x || 0}deg) rotateY(${rotations[idx]?.y || 0}deg)`
                           }}
                        >
                           {/* Face 1 (Front) */}
-                          <div className="absolute inset-0 bg-white border border-slate-200 rounded-xl shadow-md backface-hidden" style={{ transform: "translateZ(40px)", sm: {transform: "translateZ(48px)"} }}>
+                          <div className="absolute inset-0 bg-white border border-slate-200" style={{ transform: "translateZ(40px)" }}>
                              <Face1 />
                           </div>
                           {/* Face 6 (Back) */}
-                          <div className="absolute inset-0 bg-white border border-slate-200 rounded-xl shadow-md backface-hidden" style={{ transform: "rotateX(180deg) translateZ(40px)" }}>
+                          <div className="absolute inset-0 bg-white border border-slate-200" style={{ transform: "rotateX(180deg) translateZ(40px)" }}>
                              <Face6 />
                           </div>
                           {/* Face 2 (Right) */}
-                          <div className="absolute inset-0 bg-white border border-slate-200 rounded-xl shadow-md backface-hidden" style={{ transform: "rotateY(90deg) translateZ(40px)" }}>
+                          <div className="absolute inset-0 bg-white border border-slate-200" style={{ transform: "rotateY(90deg) translateZ(40px)" }}>
                              <Face2 />
                           </div>
                           {/* Face 5 (Left) */}
-                          <div className="absolute inset-0 bg-white border border-slate-200 rounded-xl shadow-md backface-hidden" style={{ transform: "rotateY(-90deg) translateZ(40px)" }}>
+                          <div className="absolute inset-0 bg-white border border-slate-200" style={{ transform: "rotateY(-90deg) translateZ(40px)" }}>
                              <Face5 />
                           </div>
                           {/* Face 3 (Top) */}
-                          <div className="absolute inset-0 bg-white border border-slate-200 rounded-xl shadow-md backface-hidden" style={{ transform: "rotateX(90deg) translateZ(40px)" }}>
+                          <div className="absolute inset-0 bg-white border border-slate-200" style={{ transform: "rotateX(90deg) translateZ(40px)" }}>
                              <Face3 />
                           </div>
                           {/* Face 4 (Bottom) */}
-                          <div className="absolute inset-0 bg-white border border-slate-200 rounded-xl shadow-md backface-hidden" style={{ transform: "rotateX(-90deg) translateZ(40px)" }}>
+                          <div className="absolute inset-0 bg-white border border-slate-200" style={{ transform: "rotateX(-90deg) translateZ(40px)" }}>
                              <Face4 />
                           </div>
                        </div>

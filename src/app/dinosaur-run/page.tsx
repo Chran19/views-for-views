@@ -213,7 +213,13 @@ export default function DinosaurRunGame() {
         "Progressive difficulty",
         "High score tracking"
       ]}
-      faqs={[]}
+      faqs={[
+        { question: "What is Dinosaur Run and how do I play?", answer: "Dinosaur Run is a highly addictive, endless runner game inspired by the famous 'No Internet' offline game found in browsers. You control a running T-Rex and must jump over approaching cacti and obstacles to survive as long as possible." },
+        { question: "How do I control the dinosaur?", answer: "Controls are incredibly simple. If you are on a desktop, simply press the Spacebar or the Up Arrow key to jump. If you are playing on a mobile device or tablet, tap anywhere on the game screen to make the dinosaur jump." },
+        { question: "Does the game get harder over time?", answer: "Yes! As your score increases, the ground speed of the game gradually accelerates. What starts as a slow jog quickly becomes a frantic sprint, requiring lightning-fast reflexes and perfect timing to clear the obstacles." },
+        { question: "What is the highest score possible?", answer: "Because it is an endless runner, there is no technical 'end' or maximum score. The game tracks your current score and your all-time high score for the session. Compete against yourself to see how far you can run!" },
+        { question: "Can I play this game while online?", answer: "Absolutely! Unlike the original browser easter egg that only appears when you lose your internet connection, our Dinosaur Run clone is available 24/7 directly on this page, regardless of your connection status." }
+      ]}
     >
       <div className="flex flex-col items-center gap-6 max-w-4xl mx-auto">
         <div className="w-full max-w-[800px] flex justify-between bg-surface border border-border p-4 rounded-2xl shadow-sm">

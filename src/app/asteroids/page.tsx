@@ -324,7 +324,13 @@ export default function AsteroidsGame() {
         "Asteroid splitting mechanics",
         "Infinite waves"
       ]}
-      faqs={[]}
+      faqs={[
+        { question: "How do I play Asteroids online?", answer: "In our free browser-based Asteroids game, you pilot a triangular spaceship in an asteroid field. You can rotate your ship, thrust forward, and fire lasers. Your objective is to survive by shooting the drifting asteroids while avoiding collisions." },
+        { question: "What happens when I shoot an asteroid?", answer: "When you shoot a large asteroid, it doesn't just disappear. Instead, it shatters into two medium-sized asteroids. Shooting a medium asteroid splits it into two small, fast-moving asteroids. You must destroy the small ones to clear them completely." },
+        { question: "What is 'screen wrap' and how does it work?", answer: "Asteroids features classic screen wrap mechanics. If your spaceship or an asteroid flies off the left edge of the screen, it will instantly reappear on the right edge. You can use this to your advantage to quickly escape danger or ambush asteroids." },
+        { question: "Are there any tips for surviving longer?", answer: "Don't hold down the thrust button constantly, as momentum can quickly cause you to crash into an asteroid. Instead, use short bursts of thrust. Also, try to deal with one large asteroid at a time rather than breaking all of them into chaotic small pieces simultaneously." },
+        { question: "Is this game free and unblocked?", answer: "Yes, this HTML5 Asteroids clone is completely free, requires no downloads, and is playable directly in your browser. It's unblocked on most networks, making it a great retro arcade game to play during downtime." }
+      ]}
     >
       <div className="flex flex-col items-center gap-6 max-w-4xl mx-auto">
         <div className="w-full flex justify-between bg-surface border border-border p-4 rounded-2xl shadow-sm">

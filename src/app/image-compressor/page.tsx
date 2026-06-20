@@ -24,6 +24,9 @@ export default function ImageCompressorPage() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const handleFileSelect = (selectedFile: File) => {
+    if (originalUrl) URL.revokeObjectURL(originalUrl);
+    if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+
     setFile(selectedFile);
     const url = URL.createObjectURL(selectedFile);
     setOriginalUrl(url);
@@ -32,6 +35,13 @@ export default function ImageCompressorPage() {
     img.onload = () => setImageObj(img);
     img.src = url;
   };
+
+  useEffect(() => {
+    return () => {
+      if (originalUrl) URL.revokeObjectURL(originalUrl);
+      if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+    };
+  }, [originalUrl, compressedUrl]);
 
   useEffect(() => {
     if (imageObj && file) {
@@ -72,14 +82,21 @@ export default function ImageCompressorPage() {
         return;
       }
       
-      // Clear canvas (important for transparency if drawing multiple times)
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(imageObj, 0, 0, finalWidth, finalHeight);
-
-      let outType = outputFormat;
+      let outType: string = outputFormat;
       if (outType === "auto") {
          outType = file.type === "image/png" ? "image/webp" : file.type;
       }
+
+      // Clear canvas (important for transparency if drawing multiple times)
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // If converting to JPEG, fill with white to prevent transparent areas from turning black
+      if (outType === "image/jpeg") {
+         ctx.fillStyle = "#FFFFFF";
+         ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      
+      ctx.drawImage(imageObj, 0, 0, finalWidth, finalHeight);
 
       canvas.toBlob(
         (blob) => {
@@ -107,7 +124,6 @@ export default function ImageCompressorPage() {
   const calculateSavings = () => {
     if (!file || !compressedBlob) return 0;
     const saved = file.size - compressedBlob.size;
-    if (saved <= 0) return 0;
     return ((saved / file.size) * 100).toFixed(1);
   };
 
@@ -265,7 +281,9 @@ export default function ImageCompressorPage() {
                     <span className="text-3xl font-black">{formatSize(compressedBlob.size)}</span>
                     <span className="text-xs font-bold opacity-80 mt-1 flex items-center justify-between">
                        {resizeMode === "width" || resizeMode === "percentage" ? "Resized" : "Original Dimensions"}
-                       <span className="font-black">-{calculateSavings()}% Saved</span>
+                       <span className="font-black">
+                          {Number(calculateSavings()) > 0 ? `-${calculateSavings()}% Saved` : `+${Math.abs(Number(calculateSavings()))}% Larger`}
+                        </span>
                     </span>
                  </div>
               </div>
