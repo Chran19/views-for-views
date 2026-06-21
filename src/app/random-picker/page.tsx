@@ -2,15 +2,22 @@
 
 import { useState, useEffect } from "react";
 import ToolLayout from "@/components/ToolLayout";
+import confetti from "canvas-confetti";
+
+const COLORS = [
+  "#ef4444", "#f97316", "#f59e0b", "#eab308", "#84cc16", 
+  "#22c55e", "#10b981", "#14b8a6", "#06b6d4", "#0ea5e9", 
+  "#3b82f6", "#6366f1", "#8b5cf6", "#a855f7", "#d946ef", "#ec4899"
+];
 
 export default function RandomPickerPage() {
   const [itemsText, setItemsText] = useState("Pizza\nBurgers\nSushi\nTacos\nPasta\nSalad");
   const [items, setItems] = useState<string[]>([]);
   const [spinning, setSpinning] = useState(false);
   const [winner, setWinner] = useState<string | null>(null);
-  const [displayItem, setDisplayItem] = useState<string>("Ready to Spin!");
   const [history, setHistory] = useState<string[]>([]);
   const [autoRemove, setAutoRemove] = useState(false);
+  const [rotation, setRotation] = useState(0);
 
   // Parse text area into array on change
   useEffect(() => {
@@ -23,7 +30,6 @@ export default function RandomPickerPage() {
      if (preset === "names") setItemsText("Alice\nBob\nCharlie\nDiana\nEthan\nFiona\nGeorge\nHannah");
      if (preset === "numbers") setItemsText(Array.from({length: 20}, (_, i) => String(i + 1)).join("\n"));
      setWinner(null);
-     setDisplayItem("Ready to Spin!");
   };
 
   const startSpin = () => {
@@ -34,36 +40,43 @@ export default function RandomPickerPage() {
     setSpinning(true);
     setWinner(null);
     
-    // Total spin duration ~ 3.5 seconds
-    const spinDuration = 3500;
-    let elapsed = 0;
-    let intervalTime = 40; 
+    const spinDuration = 4000; // 4 seconds
+    const winnerIndex = Math.floor(Math.random() * items.length);
+    const finalWinner = items[winnerIndex];
     
-    const easeOut = () => {
-       intervalTime *= 1.05; // Slow down effect
-       elapsed += intervalTime;
-       
-       const randomItem = items[Math.floor(Math.random() * items.length)];
-       setDisplayItem(randomItem);
+    const sliceAngle = 360 / items.length;
+    
+    // Add a slight random offset so it doesn't land perfectly on the center of the slice every time
+    // Offset is max 80% of half the slice so it doesn't land exactly on the border
+    const randomOffset = (Math.random() - 0.5) * (sliceAngle * 0.8); 
+    const targetAngle = winnerIndex * sliceAngle + (sliceAngle / 2) + randomOffset;
+    
+    const baseRotation = 360 - targetAngle;
+    const spins = 5 * 360; 
+    
+    const currentMod = rotation % 360;
+    const nextRotation = rotation + spins + (baseRotation - currentMod) + (baseRotation < currentMod ? 360 : 0);
 
-       if (elapsed >= spinDuration) {
-          // Final pick
-          const finalWinner = items[Math.floor(Math.random() * items.length)];
-          setDisplayItem(finalWinner);
-          setWinner(finalWinner);
-          setHistory(prev => [finalWinner, ...prev].slice(0, 10)); // Keep last 10
-          setSpinning(false);
-          
-          if (autoRemove) {
-             const newList = items.filter(item => item !== finalWinner);
-             setTimeout(() => setItemsText(newList.join("\n")), 1000);
-          }
-       } else {
-          setTimeout(easeOut, intervalTime);
+    setRotation(nextRotation);
+
+    setTimeout(() => {
+       setWinner(finalWinner);
+       setHistory(prev => [finalWinner, ...prev].slice(0, 10)); // Keep last 10
+       setSpinning(false);
+       
+       // Fire confetti!
+       confetti({
+          particleCount: 150,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#6366f1', '#a855f7', '#ec4899', '#22c55e', '#eab308']
+       });
+
+       if (autoRemove) {
+          const newList = items.filter(item => item !== finalWinner);
+          setTimeout(() => setItemsText(newList.join("\n")), 1500);
        }
-    };
-    
-    easeOut();
+    }, spinDuration);
   };
 
   const removeSpecificWinner = (name: string) => {
@@ -71,8 +84,22 @@ export default function RandomPickerPage() {
     setItemsText(newList.join("\n"));
     if (winner === name) {
        setWinner(null);
-       setDisplayItem("Ready to Spin!");
     }
+  };
+
+  // Generate CSS conic-gradient string for the wheel
+  const getConicGradient = () => {
+    if (items.length === 0) return "conic-gradient(var(--card) 0 360deg)";
+    
+    const sliceAngle = 360 / items.length;
+    let gradientParts = [];
+    for (let i = 0; i < items.length; i++) {
+       const color = COLORS[i % COLORS.length];
+       const start = i * sliceAngle;
+       const end = (i + 1) * sliceAngle;
+       gradientParts.push(`${color} ${start}deg ${end}deg`);
+    }
+    return `conic-gradient(${gradientParts.join(', ')})`;
   };
 
   return (
@@ -113,7 +140,7 @@ export default function RandomPickerPage() {
       <div className="flex flex-col xl:flex-row gap-8 max-w-7xl mx-auto w-full items-start">
         
         {/* Left Column: Input Form */}
-        <div className="flex flex-col gap-6 flex-1 w-full max-w-xl rounded-2xl border border-border bg-card p-6 md:p-8 shadow-sm">
+        <div className="flex flex-col gap-6 flex-1 w-full max-w-xl rounded-2xl border border-border bg-card p-6 md:p-8 shadow-sm z-10">
           <div className="flex justify-between items-center pb-4 border-b border-border">
             <h2 className="text-xl font-black text-foreground flex items-center gap-2">
                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
@@ -149,33 +176,60 @@ export default function RandomPickerPage() {
 
         {/* Right Column: The Picker UI & History */}
         <div className="flex flex-col gap-6 flex-[1.5] w-full">
-           <div className="flex flex-col items-center justify-center rounded-3xl border border-border bg-card p-6 md:p-12 shadow-lg min-h-[400px] relative overflow-hidden">
+           <div className="flex flex-col items-center justify-center rounded-3xl border border-border bg-card p-6 md:p-8 shadow-lg relative overflow-hidden text-center z-10 min-h-[400px]">
              
              {/* Decorative Background */}
              <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-card to-card pointer-events-none"></div>
 
-             <div className={`flex w-full flex-col items-center justify-center p-8 md:p-12 rounded-[2rem] border-4 transition-all duration-300 min-h-[250px] text-center relative z-10 shadow-inner ${
-               winner 
-                 ? "border-success bg-success/5 scale-[1.02] shadow-[inset_0_0_80px_rgba(34,197,94,0.1)]" 
-                 : spinning 
-                   ? "border-primary/50 bg-primary/5 scale-[1.01]" 
-                   : "border-border bg-surface"
-             }`}>
-               <span className={`text-sm font-black uppercase tracking-widest mb-6 ${winner ? 'text-success animate-bounce' : 'text-muted-foreground'}`}>
-                 {winner ? "🎉 WE HAVE A WINNER 🎉" : spinning ? "Picking Randomly..." : "Waiting to Spin..."}
+             {/* Status Text */}
+             <div className="mb-4 relative z-10 h-10 flex items-center justify-center">
+               <span className={`text-2xl sm:text-3xl font-black uppercase tracking-widest ${winner ? 'text-success animate-bounce' : 'text-foreground'}`}>
+                 {winner ? `🎉 ${winner} 🎉` : spinning ? "Spinning..." : "Ready to Spin!"}
                </span>
-               
-               <div className="overflow-hidden relative h-20 w-full flex items-center justify-center">
-                  <span className={`text-5xl sm:text-6xl lg:text-7xl font-black break-words max-w-full px-4 absolute w-full transition-all ${
-                    winner ? "text-success scale-110" : spinning ? "text-primary opacity-50 blur-[2px] translate-y-0" : "text-foreground"
-                  }`}>
-                    {displayItem}
-                  </span>
-               </div>
+             </div>
+
+             {/* The Wheel Container */}
+             <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 shrink-0 my-4">
+                {/* Pointer / Flapper */}
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 w-8 h-10 drop-shadow-2xl text-foreground">
+                   <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
+                      <path d="M12 22L2 2h20L12 22z" />
+                   </svg>
+                </div>
+                
+                {/* The Wheel */}
+                <div 
+                  className="w-full h-full rounded-full overflow-hidden border-8 border-card shadow-2xl relative bg-card"
+                  style={{
+                    background: getConicGradient(),
+                    transform: `rotate(${rotation}deg)`,
+                    transition: spinning ? 'transform 4s cubic-bezier(0.15, 0.85, 0.15, 1)' : 'transform 0.3s ease-out',
+                  }}
+                >
+                  {items.map((item, i) => {
+                     if (items.length > 70) return null; // Too many items to render text cleanly
+                     const sliceAngle = 360 / items.length;
+                     const textRotation = i * sliceAngle + (sliceAngle / 2);
+                     return (
+                        <div 
+                          key={i}
+                          className="absolute w-1/2 h-8 top-1/2 left-1/2 origin-left pointer-events-none flex items-center pl-8 sm:pl-12 pr-4"
+                          style={{ transform: `translateY(-50%) rotate(${textRotation - 90}deg)` }}
+                        >
+                           <span className="font-bold text-white text-xs sm:text-sm drop-shadow-md truncate w-full text-left">
+                             {item}
+                           </span>
+                        </div>
+                     )
+                  })}
+                </div>
+                
+                {/* Center dot */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-card shadow-md z-10 border-4 border-border"></div>
              </div>
 
              {winner && !autoRemove && (
-               <button onClick={() => removeSpecificWinner(winner)} className="mt-6 text-xs font-bold uppercase tracking-wider bg-danger/10 text-danger border border-danger/20 hover:bg-danger hover:text-white px-4 py-2 rounded-lg transition-colors relative z-10">
+               <button onClick={() => removeSpecificWinner(winner)} className="mt-4 text-xs font-bold uppercase tracking-wider bg-danger/10 text-danger border border-danger/20 hover:bg-danger hover:text-white px-4 py-2 rounded-lg transition-colors relative z-10">
                  Remove Winner from List
                </button>
              )}
@@ -183,9 +237,9 @@ export default function RandomPickerPage() {
              <button
                onClick={startSpin}
                disabled={spinning || items.length < 2}
-               className="w-full max-w-md mt-10 rounded-2xl bg-primary px-8 py-6 text-2xl font-black uppercase tracking-widest text-primary-foreground hover:bg-primary-hover active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all shadow-xl relative z-10"
+               className="w-full max-w-md mt-6 rounded-2xl bg-primary px-8 py-5 text-xl sm:text-2xl font-black uppercase tracking-widest text-primary-foreground hover:bg-primary-hover active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition-all shadow-xl relative z-10"
              >
-               {spinning ? "Selecting..." : "SPIN THE WHEEL!"}
+               {spinning ? "Spinning..." : "SPIN THE WHEEL!"}
              </button>
            </div>
 

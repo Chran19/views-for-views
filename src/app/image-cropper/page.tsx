@@ -181,19 +181,6 @@ export default function ImageCropperPage() {
       ]}
     >
       <div className="flex flex-col gap-8 max-w-6xl mx-auto w-full">
-        
-        {!file && (
-          <div className="w-full bg-card p-4 sm:p-8 rounded-3xl border border-border shadow-lg">
-             <ImageDropzone 
-               onFileSelect={handleFileSelect}
-               accept="image/*"
-               title="Upload Image to Crop"
-               subtitle="Drag and drop any JPG, PNG, or WEBP file here."
-             />
-          </div>
-        )}
-
-        {file && imgSrc && (
           <div className="flex flex-col lg:flex-row gap-8 w-full animate-in zoom-in-95 duration-500">
             
             {/* Left Column: Settings & Preview */}
@@ -203,12 +190,14 @@ export default function ImageCropperPage() {
                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/><path d="m9 9 10 10"/><path d="m19 9-10 10"/></svg>
                    Crop Settings
                 </h3>
-                <button 
-                  onClick={() => { setFile(null); setImgSrc(""); setCrop(undefined); setCompletedCrop(undefined); }}
-                  className="text-[10px] font-bold text-muted-foreground hover:text-danger uppercase tracking-wider bg-surface px-3 py-1.5 rounded-md border border-border transition-colors"
-                >
-                  Clear Image
-                </button>
+                {file && (
+                  <button 
+                    onClick={() => { setFile(null); setImgSrc(""); setCrop(undefined); setCompletedCrop(undefined); }}
+                    className="text-[10px] font-bold text-muted-foreground hover:text-danger uppercase tracking-wider bg-surface px-3 py-1.5 rounded-md border border-border transition-colors"
+                  >
+                    Clear Image
+                  </button>
+                )}
               </div>
 
               {/* Presets */}
@@ -253,7 +242,7 @@ export default function ImageCropperPage() {
                           }}
                         />
                     ) : (
-                       <span className="text-xs font-bold text-muted-foreground">Select an area to preview</span>
+                       <span className="text-xs font-bold text-muted-foreground">{!file ? "Upload an image first" : "Select an area to preview"}</span>
                     )}
                  </div>
               </div>
@@ -280,31 +269,38 @@ export default function ImageCropperPage() {
             <div className="flex flex-col flex-1 w-full rounded-3xl border border-border bg-card shadow-lg overflow-hidden">
                <div className="bg-surface px-6 py-4 border-b border-border flex justify-between items-center">
                   <h3 className="font-black text-foreground">Workspace</h3>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground bg-input px-2 py-1 rounded">Drag over image</span>
+                  {file && <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground bg-input px-2 py-1 rounded">Drag over image</span>}
                </div>
                
                <div className="w-full h-full min-h-[500px] flex items-center justify-center bg-input p-4 sm:p-8 relative">
-                 <ReactCrop
-                   crop={crop}
-                   onChange={(_, percentCrop) => setCrop(percentCrop)}
-                   onComplete={(c) => setCompletedCrop(c)}
-                   aspect={aspect}
-                   className="max-h-[70vh] max-w-full shadow-2xl rounded-sm"
-                 >
-                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                   <img
-                     ref={imgRef}
-                     alt="Crop me"
-                     src={imgSrc}
-                     className="max-h-[70vh] max-w-full object-contain"
+                 {!(file && imgSrc) ? (
+                   <ImageDropzone 
+                     onFileSelect={handleFileSelect}
+                     accept="image/*"
+                     title="Upload Image to Crop"
+                     subtitle="Drag and drop any JPG, PNG, or WEBP file here."
                    />
-                 </ReactCrop>
+                 ) : (
+                   <ReactCrop
+                     crop={crop}
+                     onChange={(_, percentCrop) => setCrop(percentCrop)}
+                     onComplete={(c) => setCompletedCrop(c)}
+                     aspect={aspect}
+                     className="max-h-[70vh] max-w-full shadow-2xl rounded-sm"
+                   >
+                     {/* eslint-disable-next-line @next/next/no-img-element */}
+                     <img
+                       ref={imgRef}
+                       alt="Crop me"
+                       src={imgSrc}
+                       className="max-h-[70vh] max-w-full object-contain"
+                     />
+                   </ReactCrop>
+                 )}
                </div>
             </div>
 
           </div>
-        )}
-
       </div>
     </ToolLayout>
   );
