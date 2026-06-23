@@ -6,6 +6,41 @@ import ImageDropzone from "@/components/ImageDropzone";
 import ReactCrop, { type Crop, type PixelCrop } from "react-image-crop";
 import "react-image-crop/dist/ReactCrop.css";
 
+const removeBackgroundFromSvg = (svgString: string) => {
+  try {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(svgString, "image/svg+xml");
+    
+    // Heuristic 1: Remove any <rect> that is 100% width/height
+    const rects = doc.querySelectorAll('rect');
+    let removed = false;
+    rects.forEach(r => {
+      const w = r.getAttribute('width');
+      const h = r.getAttribute('height');
+      if (w === '100%' || h === '100%') {
+        r.remove();
+        removed = true;
+      }
+    });
+
+    // Heuristic 2: If no 100% rects found, remove the very first <rect> or <path> assuming it's the background layer
+    if (!removed) {
+      const firstRect = doc.querySelector('rect');
+      if (firstRect) {
+         firstRect.remove();
+      } else {
+         const firstPath = doc.querySelector('path');
+         if (firstPath) firstPath.remove();
+      }
+    }
+
+    return new XMLSerializer().serializeToString(doc.documentElement);
+  } catch(e) {
+    console.error("Failed to parse and remove background", e);
+    return svgString;
+  }
+};
+
 export default function SvgCropperPage() {
   const [file, setFile] = useState<File | null>(null);
   const [imgSrc, setImgSrc] = useState("");
@@ -18,6 +53,8 @@ export default function SvgCropperPage() {
   
   const [isProcessing, setIsProcessing] = useState(false);
   const [originalSvgText, setOriginalSvgText] = useState("");
+  const [processedSvgText, setProcessedSvgText] = useState("");
+  const [removeBg, setRemoveBg] = useState(false);
 
   const handleFileSelect = (selectedFile: File) => {
     if (selectedFile.type !== "image/svg+xml" && !selectedFile.name.endsWith(".svg")) {
@@ -27,17 +64,30 @@ export default function SvgCropperPage() {
     setFile(selectedFile);
     setCrop(undefined); 
     setCompletedCrop(undefined);
+    setRemoveBg(false);
     
-    // Read as Data URL for the image tag
-    const urlReader = new FileReader();
-    urlReader.addEventListener("load", () => setImgSrc(urlReader.result?.toString() || ""));
-    urlReader.readAsDataURL(selectedFile);
-
-    // Read as Text for SVg extraction if needed later
     const textReader = new FileReader();
-    textReader.addEventListener("load", () => setOriginalSvgText(textReader.result?.toString() || ""));
+    textReader.addEventListener("load", () => {
+      const text = textReader.result?.toString() || "";
+      setOriginalSvgText(text);
+      setProcessedSvgText(text);
+      
+      const blob = new Blob([text], { type: "image/svg+xml" });
+      setImgSrc(URL.createObjectURL(blob));
+    });
     textReader.readAsText(selectedFile);
   };
+
+  useEffect(() => {
+    if (!originalSvgText) return;
+    let newText = originalSvgText;
+    if (removeBg) {
+      newText = removeBackgroundFromSvg(originalSvgText);
+    }
+    setProcessedSvgText(newText);
+    const blob = new Blob([newText], { type: "image/svg+xml" });
+    setImgSrc(URL.createObjectURL(blob));
+  }, [removeBg, originalSvgText]);
 
   // Generate a live preview thumbnail
   useEffect(() => {
@@ -46,6 +96,8 @@ export default function SvgCropperPage() {
     const image = imgRef.current;
     const canvas = previewCanvasRef.current;
     const crop = completedCrop;
+
+    if (!crop.width || !crop.height) return;
 
     const scaleX = image.naturalWidth / image.width;
     const scaleY = image.naturalHeight / image.height;
@@ -61,6 +113,8 @@ export default function SvgCropperPage() {
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     ctx.imageSmoothingQuality = "high";
 
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
     ctx.drawImage(
       image,
       crop.x * scaleX,
@@ -72,7 +126,7 @@ export default function SvgCropperPage() {
       crop.width * scaleX,
       crop.height * scaleY
     );
-  }, [completedCrop]);
+  }, [completedCrop, imgSrc]); // re-run if imgSrc changes
 
   const toggleAspect = (newAspect: number | undefined) => {
     setAspect(newAspect);
@@ -114,10 +168,13 @@ export default function SvgCropperPage() {
        const cropWidth = completedCrop.width * scaleX;
        const cropHeight = completedCrop.height * scaleY;
 
-       // Create an SVG wrapper that crops the original SVG using viewBox
-       // We embed the original SVG text inside
+       // Create an SVG wrapper that crops the processed SVG using viewBox
+       const cleanSvgText = processedSvgText
+         .replace(/<\?xml.*?\?>/gi, '')
+         .replace(/<!DOCTYPE.*?>/gi, '');
+
        const svgWrapper = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${cropX} ${cropY} ${cropWidth} ${cropHeight}" width="${cropWidth}" height="${cropHeight}">
-  ${originalSvgText.replace(/<\?xml.*?\?>/gi, '').replace(/<!DOCTYPE.*?>/gi, '')}
+  ${cleanSvgText}
 </svg>`;
 
        const blob = new Blob([svgWrapper], { type: "image/svg+xml" });
@@ -134,16 +191,18 @@ export default function SvgCropperPage() {
   return (
     <ToolLayout
       title="Advanced SVG Cropper"
-      description="Precision crop your SVG files online. Lock aspect ratios, preview your cuts in real-time, and download lossless SVG results."
+      description="Precision crop your SVG files online. Lock aspect ratios, remove backgrounds, preview your cuts in real-time, and download lossless SVG results."
       slug="svg-cropper"
       howToUse={[
         "Step 1: Drag and drop your SVG file into the upload box.",
         "Step 2: Choose an Aspect Ratio preset or use 'Freeform'.",
-        "Step 3: Click and drag your mouse over the image to create a crop selection box.",
-        "Step 4: Check the Live Preview window to ensure your crop is perfect.",
-        "Step 5: Click Download to instantly save your cropped SVG."
+        "Step 3: Toggle 'Remove Background' to dynamically strip solid background layers.",
+        "Step 4: Click and drag your mouse over the image to create a crop selection box.",
+        "Step 5: Check the Live Preview window to ensure your crop is perfect.",
+        "Step 6: Click Download to instantly save your cropped SVG."
       ]}
       features={[
+        "Auto Background Removal: Visually strip out solid background layers with one click.",
         "Vector Cropping: Retains true vector format (SVG) without rasterizing to PNG/JPG.",
         "Real-Time Preview Box: See exactly what the final cropped SVG will look like as you drag the handles.",
         "Lossless Quality: Retains the absolute highest quality of your original vector.",
@@ -173,7 +232,7 @@ export default function SvgCropperPage() {
                 </h3>
                 {file && (
                   <button 
-                    onClick={() => { setFile(null); setImgSrc(""); setCrop(undefined); setCompletedCrop(undefined); setOriginalSvgText(""); }}
+                    onClick={() => { setFile(null); setImgSrc(""); setCrop(undefined); setCompletedCrop(undefined); setOriginalSvgText(""); setProcessedSvgText(""); }}
                     className="text-[10px] font-bold text-muted-foreground hover:text-danger uppercase tracking-wider bg-surface px-3 py-1.5 rounded-md border border-border transition-colors"
                   >
                     Clear Image
@@ -206,11 +265,33 @@ export default function SvgCropperPage() {
                  </div>
               </div>
 
+              {/* Background Removal */}
+              <div className="flex flex-col gap-3 mt-2">
+                 <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground ml-1">Extra Options</label>
+                 <label className="flex items-center gap-3 p-3 bg-surface border border-border rounded-xl cursor-pointer hover:bg-input transition-colors">
+                   <div className="relative flex items-center">
+                     <input 
+                       type="checkbox" 
+                       className="peer sr-only" 
+                       checked={removeBg} 
+                       onChange={(e) => setRemoveBg(e.target.checked)} 
+                     />
+                     <div className="w-5 h-5 border-2 border-muted-foreground rounded bg-card peer-checked:bg-emerald-500 peer-checked:border-emerald-500 transition-colors flex items-center justify-center">
+                       <svg className="w-3 h-3 text-white opacity-0 peer-checked:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                     </div>
+                   </div>
+                   <div className="flex flex-col">
+                     <span className="text-sm font-bold text-foreground">Remove Background</span>
+                     <span className="text-[10px] text-muted-foreground leading-tight">Strips solid bg from preview and final crop.</span>
+                   </div>
+                 </label>
+              </div>
+
               {/* Live Preview */}
               <div className="flex flex-col gap-2 mt-4">
                  <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground ml-1">Live Preview</label>
                  <div className="w-full bg-checkerboard rounded-2xl border border-border shadow-inner p-4 min-h-[150px] flex items-center justify-center overflow-hidden">
-                    {completedCrop ? (
+                    {completedCrop && completedCrop.width > 0 && completedCrop.height > 0 ? (
                        <canvas
                           ref={previewCanvasRef}
                           style={{
@@ -223,7 +304,9 @@ export default function SvgCropperPage() {
                           }}
                         />
                     ) : (
-                       <span className="text-xs font-bold text-muted-foreground">{!file ? "Upload an SVG first" : "Select an area to preview"}</span>
+                       <span className="text-xs font-bold text-muted-foreground text-center">
+                          {!file ? "Upload an SVG first" : "Select an area to preview"}
+                       </span>
                     )}
                  </div>
               </div>
@@ -253,7 +336,7 @@ export default function SvgCropperPage() {
                   {file && <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground bg-input px-2 py-1 rounded">Drag over image</span>}
                </div>
                
-               <div className="w-full h-full min-h-[500px] flex items-center justify-center bg-input p-4 sm:p-8 relative">
+               <div className="w-full h-full min-h-[500px] flex items-center justify-center bg-input p-4 sm:p-8 relative overflow-auto">
                  {!(file && imgSrc) ? (
                    <ImageDropzone 
                      onFileSelect={handleFileSelect}
@@ -262,21 +345,25 @@ export default function SvgCropperPage() {
                      subtitle="Drag and drop any SVG file here."
                    />
                  ) : (
-                   <ReactCrop
-                     crop={crop}
-                     onChange={(_, percentCrop) => setCrop(percentCrop)}
-                     onComplete={(c) => setCompletedCrop(c)}
-                     aspect={aspect}
-                     className="max-h-[70vh] max-w-full shadow-2xl rounded-sm"
-                   >
-                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                     <img
-                       ref={imgRef}
-                       alt="Crop me"
-                       src={imgSrc}
-                       className="max-h-[70vh] max-w-full object-contain"
-                     />
-                   </ReactCrop>
+                   <div className="relative">
+                     {/* checkerboard background behind the image to show transparency clearly */}
+                     <div className="absolute inset-0 bg-checkerboard opacity-50 z-0"></div>
+                     <ReactCrop
+                       crop={crop}
+                       onChange={(_, percentCrop) => setCrop(percentCrop)}
+                       onComplete={(c) => setCompletedCrop(c)}
+                       aspect={aspect}
+                       className="max-h-[70vh] max-w-full shadow-2xl rounded-sm relative z-10"
+                     >
+                       {/* eslint-disable-next-line @next/next/no-img-element */}
+                       <img
+                         ref={imgRef}
+                         alt="Crop me"
+                         src={imgSrc}
+                         className="max-h-[70vh] max-w-full object-contain"
+                       />
+                     </ReactCrop>
+                   </div>
                  )}
                </div>
             </div>

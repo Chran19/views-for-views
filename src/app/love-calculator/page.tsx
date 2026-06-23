@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import confetti from "canvas-confetti";
+import * as htmlToImage from "html-to-image";
 import { getRelatedTools } from "@/lib/tools";
 import ShareButton from "@/components/ShareButton";
 
@@ -82,15 +83,67 @@ export default function LoveCalculatorPage() {
      return `I just tested my compatibility with ${name2} on the Love Calculator! We got a ${result.score}% match! 💖 Try it out!`;
   };
 
-  const shareResult = async () => {
+  const generateImage = async (): Promise<string | null> => {
+     const certElement = document.getElementById("love-certificate");
+     if (!certElement) return null;
+     
      try {
-       await navigator.clipboard.writeText(getShareText());
-       alert("Result copied to clipboard!");
-     } catch(e) {}
+       const actionBtns = document.getElementById("cert-action-btns");
+       if (actionBtns) actionBtns.style.display = "none";
+       
+       const dataUrl = await htmlToImage.toPng(certElement, { 
+         pixelRatio: 2, 
+         backgroundColor: '#fffdfa',
+       });
+       
+       if (actionBtns) actionBtns.style.display = "flex";
+       return dataUrl;
+     } catch (e) {
+       console.error("Failed to generate certificate image", e);
+       const actionBtns = document.getElementById("cert-action-btns");
+       if (actionBtns) actionBtns.style.display = "flex";
+       return null;
+     }
+  };
+
+  const handleDownload = async () => {
+     const dataUrl = await generateImage();
+     if (!dataUrl) return;
+     const link = document.createElement("a");
+     link.download = `Love-Certificate-${name1}-${name2}.png`;
+     link.href = dataUrl;
+     link.click();
+  };
+
+  const handleShare = async () => {
+     const dataUrl = await generateImage();
+     if (!dataUrl) return;
+     
+     try {
+       const blob = await (await fetch(dataUrl)).blob();
+       const file = new File([blob], `Love-Certificate-${name1}-${name2}.png`, { type: blob.type });
+       
+       if (navigator.canShare && navigator.canShare({ files: [file] })) {
+         await navigator.share({
+           title: "Certificate of True Love",
+           text: `I just tested my compatibility with ${name2} on the Kaizer Love Calculator! We got a ${result?.score}% match! 💖`,
+           files: [file]
+         });
+         return;
+       } else {
+         throw new Error("Native share API not supported for files.");
+       }
+     } catch (shareError) {
+       console.log("Native share failed", shareError);
+       try {
+         await navigator.clipboard.writeText(getShareText());
+         alert("Result text copied to clipboard! (Native image sharing unsupported)");
+       } catch(err) {}
+     }
   };
 
   return (
-    <main className="min-h-screen bg-[#fafafa] relative overflow-hidden font-sans selection:bg-[#ec4899]/30">
+    <main className="min-h-screen bg-[#fafafa] relative overflow-x-clip font-sans selection:bg-[#ec4899]/30">
       
       {/* Decorative Background Elements */}
       <div className="absolute top-0 left-0 w-full h-[500px] bg-gradient-to-b from-[#fff0f5] to-transparent pointer-events-none"></div>
@@ -202,72 +255,76 @@ export default function LoveCalculatorPage() {
                 <p className="text-xl font-black uppercase tracking-widest text-slate-300 animate-pulse">Waiting for names...</p>
               </div>
             ) : result !== null ? (
-              <div className="flex flex-col items-center w-full animate-in zoom-in duration-500">
-                
-                <div className="flex flex-col items-center mb-10">
-                   <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2">Overall Match Score</span>
-                   <div className={`text-[120px] leading-none font-black mb-4 tracking-tighter ${getColor(result.score)} drop-shadow-md`}>
-                     {result.score}%
-                   </div>
-                   <h3 className={`text-2xl sm:text-3xl font-black uppercase tracking-wider mb-4 ${getColor(result.score)}`}>
-                     {getMessage(result.score)}
-                   </h3>
-                   <div className="flex items-center justify-center gap-3 bg-slate-50 px-6 py-2.5 rounded-full border border-slate-100 shadow-inner">
-                     <span className="flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="text-[#ec4899]/70"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span className="font-black text-slate-700 text-sm">{name1}</span></span> 
-                     <span className="text-[#ec4899] font-black text-lg leading-none">+</span> 
-                     <span className="flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="text-[#ec4899]/70"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span className="font-black text-slate-700 text-sm">{name2}</span></span>
-                   </div>
-                </div>
+              <div className="w-full flex justify-center animate-in zoom-in duration-500 py-4">
+                 {/* The Letter/Certificate Card */}
+                 <div id="love-certificate" className="relative bg-[#fffdfa] w-full max-w-2xl rounded-xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] p-8 md:p-12 border-2 border-[#f3e7d3] transform -rotate-1 hover:rotate-0 transition-transform duration-500 overflow-hidden">
+                    {/* Decorative tape */}
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-32 h-8 bg-white/60 backdrop-blur-md border border-white shadow-sm rotate-2 z-20"></div>
+                    
+                    {/* Character SVGs */}
+                    <img src="/characters/boy.svg" alt="Boy" className="absolute -bottom-6 -left-6 w-40 h-auto opacity-50 drop-shadow-md pointer-events-none" />
+                    <img src="/characters/girl.svg" alt="Girl" className="absolute -top-6 -right-6 w-40 h-auto opacity-50 drop-shadow-md pointer-events-none" />
+                    
+                    <div className="relative z-10 flex flex-col items-center text-center">
+                       <h3 className="font-serif text-3xl md:text-4xl text-[#1e1b4b] mb-3 font-black tracking-tight">Certificate of True Love</h3>
+                       <div className="w-24 h-1 bg-pink-300 mb-8 rounded-full"></div>
+                       
+                       <p className="text-lg text-slate-500 mb-6 font-medium italic">This document officially certifies the cosmic compatibility between</p>
+                       
+                       <div className="flex flex-wrap items-center justify-center gap-4 w-full mb-10">
+                         <span className="font-black text-2xl text-slate-700 bg-white px-6 py-2 rounded-xl shadow-sm border border-slate-100">{name1}</span> 
+                         <span className="text-pink-500 font-black text-3xl drop-shadow-md">&hearts;</span> 
+                         <span className="font-black text-2xl text-slate-700 bg-white px-6 py-2 rounded-xl shadow-sm border border-slate-100">{name2}</span>
+                       </div>
 
-                {/* Advanced Metrics */}
-                <div className="w-full max-w-2xl grid sm:grid-cols-2 gap-x-12 gap-y-8 mt-2 p-8 bg-slate-50 rounded-[2rem] border border-slate-100">
-                   
-                   <div className="flex flex-col gap-2">
-                      <div className="flex justify-between items-end">
-                         <span className="text-[11px] font-black uppercase tracking-widest text-slate-500">Trust & Loyalty</span>
-                         <span className="text-sm font-black text-[#1e1b4b]">{result.trust}%</span>
-                      </div>
-                      <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
-                         <div className={`h-full ${getBgColor(result.trust)} rounded-full`} style={{ width: `${result.trust}%` }}></div>
-                      </div>
-                   </div>
+                       <div className="flex flex-col items-center mb-10 border-4 border-dashed border-pink-200 p-8 rounded-full w-48 h-48 justify-center shadow-inner bg-white relative">
+                         <span className="text-[10px] font-bold uppercase tracking-widest text-pink-400 mb-1">Match Score</span>
+                         <div className={`text-7xl leading-none font-black tracking-tighter ${getColor(result.score)} drop-shadow-md`}>
+                           {result.score}%
+                         </div>
+                       </div>
+                       
+                       <h3 className={`text-xl sm:text-2xl font-black uppercase tracking-wider mb-8 ${getColor(result.score)}`}>
+                         {getMessage(result.score)}
+                       </h3>
 
-                   <div className="flex flex-col gap-2">
-                      <div className="flex justify-between items-end">
-                         <span className="text-[11px] font-black uppercase tracking-widest text-slate-500">Passion & Romance</span>
-                         <span className="text-sm font-black text-[#1e1b4b]">{result.passion}%</span>
-                      </div>
-                      <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
-                         <div className={`h-full ${getBgColor(result.passion)} rounded-full`} style={{ width: `${result.passion}%` }}></div>
-                      </div>
-                   </div>
+                       {/* Advanced Metrics Mini */}
+                       <div className="grid grid-cols-2 gap-x-8 gap-y-4 w-full text-left bg-[#fcf9f2]/80 backdrop-blur-sm p-6 rounded-xl border border-[#f3e7d3]">
+                         <div className="flex justify-between items-center border-b border-[#f3e7d3] pb-2">
+                           <span className="text-xs font-bold uppercase tracking-widest text-slate-500">Trust</span>
+                           <span className="text-sm font-black text-[#1e1b4b]">{result.trust}%</span>
+                         </div>
+                         <div className="flex justify-between items-center border-b border-[#f3e7d3] pb-2">
+                           <span className="text-xs font-bold uppercase tracking-widest text-slate-500">Passion</span>
+                           <span className="text-sm font-black text-[#1e1b4b]">{result.passion}%</span>
+                         </div>
+                         <div className="flex justify-between items-center">
+                           <span className="text-xs font-bold uppercase tracking-widest text-slate-500">Comm.</span>
+                           <span className="text-sm font-black text-[#1e1b4b]">{result.communication}%</span>
+                         </div>
+                         <div className="flex justify-between items-center">
+                           <span className="text-xs font-bold uppercase tracking-widest text-slate-500">Humor</span>
+                           <span className="text-sm font-black text-[#1e1b4b]">{result.humor}%</span>
+                         </div>
+                       </div>
 
-                   <div className="flex flex-col gap-2">
-                      <div className="flex justify-between items-end">
-                         <span className="text-[11px] font-black uppercase tracking-widest text-slate-500">Communication</span>
-                         <span className="text-sm font-black text-[#1e1b4b]">{result.communication}%</span>
-                      </div>
-                      <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
-                         <div className={`h-full ${getBgColor(result.communication)} rounded-full`} style={{ width: `${result.communication}%` }}></div>
-                      </div>
-                   </div>
+                       <div className="mt-8 text-xs font-bold text-slate-400 uppercase tracking-widest bg-white/50 px-4 py-2 rounded-full border border-pink-100 shadow-sm">
+                         Test your cosmic compatibility at <span className="text-pink-500">kaizer.com/love-calculator</span>
+                       </div>
 
-                   <div className="flex flex-col gap-2">
-                      <div className="flex justify-between items-end">
-                         <span className="text-[11px] font-black uppercase tracking-widest text-slate-500">Humor & Fun</span>
-                         <span className="text-sm font-black text-[#1e1b4b]">{result.humor}%</span>
-                      </div>
-                      <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
-                         <div className={`h-full ${getBgColor(result.humor)} rounded-full`} style={{ width: `${result.humor}%` }}></div>
-                      </div>
-                   </div>
-                </div>
+                       <div id="cert-action-btns" className="mt-8 flex flex-col sm:flex-row gap-3 w-full">
+                         <button onClick={handleDownload} className="text-sm font-bold uppercase tracking-widest text-[#ec4899] hover:bg-pink-50 active:scale-95 flex items-center justify-center gap-2 bg-white w-full py-4 rounded-xl shadow-sm border border-pink-200 transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                            Download
+                         </button>
+                         <button onClick={handleShare} className="text-sm font-bold uppercase tracking-widest text-white hover:scale-105 active:scale-95 flex items-center justify-center gap-2 bg-gradient-to-r from-pink-500 to-rose-500 w-full py-4 rounded-xl shadow-[0_10px_20px_rgba(236,72,153,0.3)] transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                            Direct Share
+                         </button>
+                       </div>
 
-                <button onClick={shareResult} className="mt-10 text-[11px] font-bold uppercase tracking-widest text-slate-400 hover:text-[#ec4899] flex items-center gap-2 bg-white px-5 py-2.5 rounded-full border border-slate-200 shadow-sm transition-colors">
-                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
-                   Share Result
-                </button>
-
+                    </div>
+                 </div>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-4 opacity-30">
@@ -290,7 +347,7 @@ export default function LoveCalculatorPage() {
 
       {/* SEO Content & Layout Grid */}
       <section className="relative z-10 w-full max-w-[1200px] mx-auto px-4 pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
           
           {/* Left Column (Content) */}
           <div className="lg:col-span-2 space-y-8">
@@ -390,8 +447,7 @@ export default function LoveCalculatorPage() {
           </div>
 
           {/* Right Column (Sidebar) */}
-          <div className="lg:col-span-1">
-             <div className="sticky top-24 space-y-8">
+          <div className="lg:col-span-1 self-start sticky top-24 space-y-8">
                 
                 {/* Share Block */}
                 <div>
@@ -417,7 +473,6 @@ export default function LoveCalculatorPage() {
                 </div>
 
              </div>
-          </div>
 
         </div>
       </section>

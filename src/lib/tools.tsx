@@ -675,6 +675,16 @@ export const tools: Tool[] = [
     isNew: true,
   },
   {
+    slug: "svg-sprite-cropper",
+    name: "SVG Sprite Cropper",
+    description: "Crop multiple characters from a single SVG sprite sheet instantly. Define a grid to align your sprites and download them all as individual SVG files in a ZIP archive.",
+    shortDescription: "Crop SVG sprite sheets to ZIP",
+    category: "Image Tools",
+    icon: <IconWrapper><path d="M3 3h7v7H3z" /><path d="M14 3h7v7h-7z" /><path d="M14 14h7v7h-7z" /><path d="M3 14h7v7H3z" /></IconWrapper>, // Grid
+    keywords: ["svg sprite cropper", "sprite sheet", "svg cropper", "cut multiple svg", "batch crop svg"],
+    isNew: true,
+  },
+  {
     slug: "color-extractor",
     name: "Color Extractor",
     description: "Extract beautiful color palettes from any image. Instantly get HEX and RGB codes by clicking anywhere on your photo.",
