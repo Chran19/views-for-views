@@ -242,27 +242,53 @@ export default function HomePage() {
       )}
 
       {/* SEO Content */}
-      <section className="mt-16 rounded-2xl border border-border bg-card p-8">
-        <h2 className="mb-4 text-2xl font-bold text-foreground">
-          About Kaizer
-        </h2>
-        <div className="space-y-3 text-muted-foreground">
-          <p>
-            Kaizer is a collection of free online tools designed to help you
-            with everyday tasks. Whether you need to count words, generate QR
-            codes, create strong passwords, or format JSON data — we&apos;ve got
-            you covered.
-          </p>
-          <p>
-            All our tools are <strong>100% free</strong>,{" "}
-            <strong>work offline</strong> after the first load, and require{" "}
-            <strong>no sign-up or downloads</strong>. Your data never leaves your
-            browser — everything is processed locally on your device.
-          </p>
-          <p>
-            We&apos;re constantly adding new tools. Bookmark this page and check
-            back regularly for updates!
-          </p>
+      <section className="mt-16 rounded-2xl border border-border bg-card p-6 sm:p-10">
+        <div className="mx-auto max-w-4xl space-y-8">
+          <div>
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground">
+              Your Ultimate Suite of Free Online Tools
+            </h2>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Welcome to Kaizer, the internet&apos;s most comprehensive and privacy-focused collection of free online utilities. Whether you are a software developer looking to format JSON, a student needing a quick scientific calculator, or a writer looking to count words and characters, Kaizer provides an elegant, blazing-fast solution directly in your browser. With over 100+ specialized tools, we aim to be the only bookmark you need for everyday digital tasks.
+            </p>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-2">
+            <div>
+              <h3 className="mb-3 text-xl font-bold text-foreground">
+                Privacy-First, Client-Side Processing
+              </h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Unlike traditional tool websites that upload your sensitive data to remote servers, Kaizer is built on a modern architecture that processes everything <strong>locally on your device</strong>. When you use our Password Generator, Image Compressor, or Code Formatters, your data never leaves your browser. This client-side approach ensures zero latency and military-grade privacy. What happens on your device, stays on your device.
+              </p>
+            </div>
+            <div>
+              <h3 className="mb-3 text-xl font-bold text-foreground">
+                Tools for Every Profession
+              </h3>
+              <p className="text-muted-foreground leading-relaxed">
+                We have meticulously categorized our utilities to help you find exactly what you need instantly. Our <strong>Developer Tools</strong> include encoders, formatters, and minifiers. Our <strong>Text Tools</strong> offer advanced string manipulation and analysis. We also feature comprehensive <strong>Financial Calculators</strong> for loan and investment planning, alongside high-quality <strong>Image Tools</strong> for quick conversions.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="mb-3 text-xl font-bold text-foreground">
+              Take a Break with Classic Browser Games
+            </h3>
+            <p className="text-muted-foreground leading-relaxed">
+              Productivity is important, but so is taking a well-deserved break. That&apos;s why Kaizer includes a curated selection of classic arcade and puzzle games. From Tetris and Snake to Wordle and 2048, our games run seamlessly in your browser with no downloads or installations required. Perfect for a quick five-minute mental reset before jumping back into work.
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-primary/5 border border-primary/20 p-6 mt-4">
+            <h3 className="mb-2 text-lg font-bold text-foreground">
+              100% Free, Forever
+            </h3>
+            <p className="text-muted-foreground leading-relaxed">
+              Kaizer is entirely free to use. There are no hidden subscription fees, no premium tiers, and no mandatory account registrations. We believe that basic digital utilities should be accessible to everyone, everywhere, without friction. Bookmark Kaizer today and join thousands of users who have streamlined their daily workflow.
+            </p>
+          </div>
         </div>
       </section>
     </main>

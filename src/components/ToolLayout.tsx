@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getRelatedTools } from "@/lib/tools";
+import { tools, getRelatedTools } from "@/lib/tools";
 import ShareButton from "@/components/ShareButton";
 
 export interface FAQ {
@@ -17,6 +17,31 @@ interface ToolLayoutProps {
   faqs: FAQ[];
 }
 
+const THEME_CLASSES = {
+  blue: { text: "text-blue-500", textHover: "hover:text-blue-500", bgLight: "bg-blue-500/10" },
+  emerald: { text: "text-emerald-500", textHover: "hover:text-emerald-500", bgLight: "bg-emerald-500/10" },
+  rose: { text: "text-rose-500", textHover: "hover:text-rose-500", bgLight: "bg-rose-500/10" },
+  violet: { text: "text-violet-500", textHover: "hover:text-violet-500", bgLight: "bg-violet-500/10" },
+  amber: { text: "text-amber-500", textHover: "hover:text-amber-500", bgLight: "bg-amber-500/10" },
+  cyan: { text: "text-cyan-500", textHover: "hover:text-cyan-500", bgLight: "bg-cyan-500/10" },
+  fuchsia: { text: "text-fuchsia-500", textHover: "hover:text-fuchsia-500", bgLight: "bg-fuchsia-500/10" },
+} as const;
+
+const CATEGORY_THEMES: Record<string, keyof typeof THEME_CLASSES> = {
+  "Text Tools": "blue",
+  "Generator Tools": "violet",
+  "Calculator Tools": "emerald",
+  "Developer Tools": "cyan",
+  "Converter Tools": "amber",
+  "Utility Tools": "blue",
+  "Time Tools": "fuchsia",
+  "Image Tools": "rose",
+  "Games": "fuchsia",
+  "Fun Tools": "rose",
+  "Design Tools": "rose",
+  "Financial Tools": "emerald",
+};
+
 export default function ToolLayout({
   title,
   description,
@@ -27,6 +52,9 @@ export default function ToolLayout({
   faqs,
 }: ToolLayoutProps) {
   const related = getRelatedTools(slug, 4);
+  const currentTool = tools.find(t => t.slug === slug);
+  const themeName = currentTool ? CATEGORY_THEMES[currentTool.category] || "blue" : "blue";
+  const theme = THEME_CLASSES[themeName];
 
   return (
     <main className="mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6">
@@ -37,7 +65,7 @@ export default function ToolLayout({
       >
         <ol className="flex items-center gap-1.5 list-none p-0 m-0">
           <li>
-            <Link href="/" className="no-underline hover:text-primary">
+            <Link href="/" className={`no-underline transition-colors ${theme.textHover}`}>
               Home
             </Link>
           </li>
@@ -72,7 +100,7 @@ export default function ToolLayout({
             <ol className="space-y-3 list-none p-0 m-0 counter-reset-steps">
               {howToUse.map((step, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${theme.bgLight} ${theme.text}`}>
                     {i + 1}
                   </span>
                   <span className="pt-0.5 text-muted-foreground">{step}</span>
@@ -93,7 +121,7 @@ export default function ToolLayout({
                   className="flex items-start gap-2 text-muted-foreground"
                 >
                   <svg
-                    className="mt-0.5 h-5 w-5 shrink-0 text-success"
+                    className={`mt-0.5 h-5 w-5 shrink-0 ${theme.text}`}
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -150,13 +178,14 @@ export default function ToolLayout({
         </div>
 
         {/* Sidebar */}
-        <aside className="space-y-6">
-          {/* Ad Slot Placeholder */}
+        <aside className="self-start sticky top-24 space-y-6">
+          {/* Ad Slot Placeholder (Commented out for AdSense Approval)
           <div className="rounded-xl border border-dashed border-border bg-muted/30 p-4">
             <p className="text-center text-xs text-muted-foreground">
               Advertisement
             </p>
           </div>
+          */}
 
           <ShareButton title={title} />
 
@@ -172,7 +201,7 @@ export default function ToolLayout({
                   href={`/${tool.slug}`}
                   className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3 no-underline hover:bg-surface-hover hover:border-border-hover"
                 >
-                  <span className="text-xl text-primary">{tool.icon}</span>
+                  <span className={`text-xl ${theme.text}`}>{tool.icon}</span>
                   <div>
                     <div className="text-sm font-medium text-foreground">
                       {tool.name}

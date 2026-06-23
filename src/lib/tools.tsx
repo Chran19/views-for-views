@@ -829,15 +829,6 @@ export const tools: Tool[] = [
     keywords: ["loan calculator", "auto loan calculator", "personal loan calculator", "interest calculator"],
   },
   {
-    slug: "compound-interest-calculator",
-    name: "Compound Interest Calculator",
-    description: "Calculate how your money can grow over time with compound interest. See the magic of compounding on your investments.",
-    shortDescription: "Calculate investment growth",
-    category: "Calculator Tools",
-    icon: <IconWrapper><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></IconWrapper>,
-    keywords: ["compound interest calculator", "investment calculator", "apy calculator", "savings calculator"],
-  },
-  {
     slug: "pdf-to-word",
     name: "PDF to Word Converter",
     description: "Convert your PDF files to editable Word documents (.docx) seamlessly while preserving original formatting.",

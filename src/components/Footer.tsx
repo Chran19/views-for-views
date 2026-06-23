@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { tools, categories, getToolsByCategory } from "@/lib/tools";
+import KaizerLogo from "@/components/KaizerLogo";
 
 export default function Footer() {
   return (
@@ -30,11 +31,8 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-sm text-primary-foreground">
-              ⚡
-            </span>
-            <span className="font-semibold text-foreground">Kaizer</span>
-            <span>© {new Date().getFullYear()}</span>
+            <KaizerLogo className="h-6 w-auto grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all" />
+            <span className="ml-1">© {new Date().getFullYear()}</span>
           </div>
           <div className="flex gap-6 text-sm text-muted-foreground">
             <Link href="/privacy-policy" className="no-underline hover:text-primary">
@@ -42,6 +40,9 @@ export default function Footer() {
             </Link>
             <Link href="/terms-of-service" className="no-underline hover:text-primary">
               Terms of Service
+            </Link>
+            <Link href="/disclaimer" className="no-underline hover:text-primary">
+              Disclaimer
             </Link>
             <Link href="/about" className="no-underline hover:text-primary">
               About

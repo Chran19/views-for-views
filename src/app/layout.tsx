@@ -5,6 +5,7 @@ import { ThemeProvider, themeScript } from "@/components/ThemeProvider";
 import Script from "next/script";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CookieConsent from "@/components/CookieConsent";
 import "./globals.css";
 
 const inter = Inter({
@@ -90,6 +91,7 @@ export default function RootLayout({
             {children}
           </div>
           <Footer />
+          <CookieConsent />
         </ThemeProvider>
       </body>
     </html>

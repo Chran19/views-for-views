@@ -73,6 +73,46 @@ export default function Header() {
               >
                 Home
               </Link>
+              <Link
+                href="/about"
+                className={`rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors ${
+                  isActive("/about") 
+                    ? "bg-primary/10 text-primary" 
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                About
+              </Link>
+              <Link
+                href="/contact"
+                className={`rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors ${
+                  isActive("/contact") 
+                    ? "bg-primary/10 text-primary" 
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                Contact
+              </Link>
+              <Link
+                href="/privacy-policy"
+                className={`rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors ${
+                  isActive("/privacy-policy") 
+                    ? "bg-primary/10 text-primary" 
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                Privacy
+              </Link>
+              <Link
+                href="/terms-of-service"
+                className={`rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors ${
+                  isActive("/terms-of-service") 
+                    ? "bg-primary/10 text-primary" 
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                Terms
+              </Link>
 
               {/* Tools Dropdown */}
               <div
@@ -254,6 +294,50 @@ export default function Header() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Home
+              </Link>
+              <Link
+                href="/about"
+                className={`block rounded-lg px-3 py-2.5 text-sm font-medium no-underline transition-colors ${
+                  isActive("/about") 
+                    ? "bg-primary/10 text-primary" 
+                    : "text-foreground hover:bg-muted"
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                About
+              </Link>
+              <Link
+                href="/contact"
+                className={`block rounded-lg px-3 py-2.5 text-sm font-medium no-underline transition-colors ${
+                  isActive("/contact") 
+                    ? "bg-primary/10 text-primary" 
+                    : "text-foreground hover:bg-muted"
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Contact
+              </Link>
+              <Link
+                href="/privacy-policy"
+                className={`block rounded-lg px-3 py-2.5 text-sm font-medium no-underline transition-colors ${
+                  isActive("/privacy-policy") 
+                    ? "bg-primary/10 text-primary" 
+                    : "text-foreground hover:bg-muted"
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Privacy
+              </Link>
+              <Link
+                href="/terms-of-service"
+                className={`block rounded-lg px-3 py-2.5 text-sm font-medium no-underline transition-colors ${
+                  isActive("/terms-of-service") 
+                    ? "bg-primary/10 text-primary" 
+                    : "text-foreground hover:bg-muted"
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Terms
               </Link>
               
               <div className="mt-4 mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground px-3">
