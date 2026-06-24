@@ -352,7 +352,7 @@ export default function LoveCalculatorPage() {
           {/* Left Column (Content) */}
           <div className="lg:col-span-2 space-y-8">
              
-             {/* Advertisement Placeholder */}
+             {/* Advertisement Placeholder (Commented out for AdSense Approval)
              <div>
                 <h2 className="text-xl font-bold text-[#1e1b4b] mb-4">Advertisement</h2>
                 <div className="w-full bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col items-center justify-center p-8 min-h-[200px] border-dashed">
@@ -360,6 +360,7 @@ export default function LoveCalculatorPage() {
                    <p className="text-sm text-slate-400 mt-2">Optimized rectangular slot for primary ad network placement.</p>
                 </div>
              </div>
+             */}
 
              {/* How to Use */}
              <div className="bg-white rounded-[2rem] border border-slate-100 shadow-sm p-8">

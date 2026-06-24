@@ -362,7 +362,7 @@ export default function SplitPDFTool() {
           {/* Main Content (Left 75%) */}
           <div className="w-full lg:w-[75%] flex flex-col gap-12">
             
-            {/* Advertisement */}
+            {/* Advertisement (Commented out for AdSense Approval)
             <div className="flex flex-col">
               <h2 className="text-2xl font-bold text-foreground mb-4">Advertisement</h2>
               <div className="w-full border-2 border-dashed border-border rounded-[12px] bg-surface flex flex-col items-center justify-center text-muted-foreground p-8 text-center h-[200px] shadow-inner">
@@ -370,6 +370,7 @@ export default function SplitPDFTool() {
                 <p className="text-xs max-w-sm">Optimized rectangular slot for primary ad network placement.</p>
               </div>
             </div>
+            */}
 
             {/* How to Use */}
             <div className="bg-card border border-border rounded-[24px] p-10">

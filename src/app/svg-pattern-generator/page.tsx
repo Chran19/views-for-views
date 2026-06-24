@@ -193,7 +193,8 @@ export default function SvgPatternTool() {
             className="rounded-2xl border border-border flex items-center justify-center shadow-inner relative overflow-hidden transition-all duration-300"
             style={{ 
               height: '250px',
-              ...Object.fromEntries(cssCode.split(';').map(s => s.split(':').map(str => str?.trim())).filter(arr => arr.length === 2))
+              backgroundColor: bgColor,
+              backgroundImage: cssCode ? cssCode.match(/url\("([^"]+)"\)/)?.[0] : "none"
             }}
           >
             {/* The background style automatically renders the SVG via data URI */}
