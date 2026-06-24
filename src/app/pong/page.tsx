@@ -499,6 +499,11 @@ export default function PongGame() {
     });
   };
 
+  const changeDifficulty = (d: Difficulty) => {
+    setDifficulty(d);
+    stateRef.current.difficulty = d;
+  };
+
   const handleMuteToggle = () => {
     const muted = !sfxMuted;
     setSfxMuted(muted);
@@ -548,19 +553,27 @@ export default function PongGame() {
       } else if (e.key === "Down" || e.key === "ArrowDown" || e.key === "s") {
         s.downPressed = true;
         if (e.key === "Down" || e.key === "ArrowDown") e.preventDefault();
-      } else if (e.key === "p" || e.key === "P" || e.key === "Escape") {
+      } else if (e.key === "Escape") {
         togglePause();
         e.preventDefault();
       } else if (e.key === " " || e.code === "Space") {
-        // Sticky release
-        s.balls.forEach((ball) => {
-          if (ball.isStuck && ball.lastHitBy === "player") {
-            ball.isStuck = false;
-            ball.dx = 6;
-            ball.dy = (Math.random() - 0.5) * 6;
-            audioEngineRef.current?.playPaddleHit();
+        if (s.state === "paused") {
+          togglePause();
+        } else {
+          const anyStuck = s.balls.some((b) => b.isStuck && b.lastHitBy === "player");
+          if (anyStuck) {
+            s.balls.forEach((ball) => {
+              if (ball.isStuck && ball.lastHitBy === "player") {
+                ball.isStuck = false;
+                ball.dx = 6;
+                ball.dy = (Math.random() - 0.5) * 6;
+                audioEngineRef.current?.playPaddleHit();
+              }
+            });
+          } else {
+            togglePause();
           }
-        });
+        }
         e.preventDefault();
       }
     };
@@ -1351,7 +1364,7 @@ export default function PongGame() {
                       </div>
                       <h3 className="text-3xl font-black text-zinc-100 tracking-tight mb-2">GAME PAUSED</h3>
                       <p className="text-xs text-zinc-400 mb-6 font-mono">
-                        Press P or click Resume to continue playing
+                        Press SPACE or click Resume to continue playing
                       </p>
                       <button
                         onClick={togglePause}
@@ -1484,6 +1497,26 @@ export default function PongGame() {
           {/* Control Settings */}
           <div className="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl shadow-lg w-full flex flex-col gap-4">
             <div>
+              <h4 className="text-xs text-zinc-500 font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5 font-mono">
+                <Award className="w-3.5 h-3.5 text-zinc-400" /> Match Difficulty
+              </h4>
+              <div className="grid grid-cols-2 gap-2 bg-zinc-950 p-1.5 rounded-xl border border-zinc-800">
+                {(["easy", "medium", "hard", "impossible"] as Difficulty[]).map((d) => (
+                  <button
+                    key={d}
+                    onClick={() => changeDifficulty(d)}
+                    className={`text-[9px] py-1.5 px-2 rounded-lg font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                      difficulty === d
+                        ? "bg-zinc-800 text-cyan-400 border border-zinc-700"
+                        : "text-zinc-500 hover:text-zinc-300"
+                    }`}
+                  >
+                    {d}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
               <h4 className="text-xs text-zinc-500 font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5">
                 <Keyboard className="w-3.5 h-3.5 text-zinc-400" /> Control Mode
               </h4>
@@ -1560,7 +1593,7 @@ export default function PongGame() {
                       : "border-zinc-800 bg-zinc-950 text-zinc-300 hover:bg-zinc-800"
                   }`}
                 >
-                  {gameState === "paused" ? "Resume Game (P)" : "Pause Game (P)"}
+                  {gameState === "paused" ? "Resume Game (Space)" : "Pause Game (Space)"}
                 </button>
               </div>
             )}

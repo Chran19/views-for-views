@@ -661,19 +661,30 @@ export default function BreakoutGame() {
         s.rightPressed = true;
       } else if (e.key === "Left" || e.key === "ArrowLeft") {
         s.leftPressed = true;
-      } else if (e.key === "p" || e.key === "P" || e.key === "Escape") {
+      } else if (e.key === "Escape") {
         togglePause();
         e.preventDefault();
       } else if (e.key === " " || e.code === "Space") {
         s.spacePressed = true;
-        // Launch ball if stuck
-        s.balls.forEach((ball) => {
-          if (ball.isStuck) {
-            ball.isStuck = false;
-            ball.dx = (Math.random() - 0.5) * 3;
-            ball.dy = -5;
+        if (s.state === "paused") {
+          togglePause();
+        } else {
+          const anyStuck = s.balls.some((b) => b.isStuck);
+          if (anyStuck) {
+            s.balls.forEach((ball) => {
+              if (ball.isStuck) {
+                ball.isStuck = false;
+                ball.dx = (Math.random() - 0.5) * 3;
+                ball.dy = -5;
+                audioEngineRef.current?.playPaddleHit();
+              }
+            });
+          } else if (s.activePowerUps.LASER_PADDLE > 0) {
+            // Space shoots laser, do not pause
+          } else {
+            togglePause();
           }
-        });
+        }
         e.preventDefault();
       }
     };
@@ -1513,7 +1524,7 @@ export default function BreakoutGame() {
                       </div>
                       <h3 className="text-3xl font-black text-zinc-100 tracking-tight mb-2">GAME PAUSED</h3>
                       <p className="text-xs text-zinc-400 mb-6 font-mono">
-                        Press P or click Resume to continue playing
+                        Press SPACE or click Resume to continue playing
                       </p>
                       <button
                         onClick={togglePause}
@@ -1638,6 +1649,26 @@ export default function BreakoutGame() {
           {/* Control Settings */}
           <div className="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl shadow-lg w-full flex flex-col gap-4">
             <div>
+              <h4 className="text-xs text-zinc-500 font-bold uppercase tracking-wider mb-2.5 flex items-center gap-1.5 font-mono">
+                <Award className="w-3.5 h-3.5 text-zinc-400" /> Level Select
+              </h4>
+              <div className="grid grid-cols-2 gap-2 bg-zinc-950 p-1.5 rounded-xl border border-zinc-800">
+                {LEVELS.map((lvl, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => resetGame(idx)}
+                    className={`text-[9px] py-1.5 px-2 rounded-lg font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                      level === idx
+                        ? "bg-zinc-800 text-cyan-400 border border-zinc-700"
+                        : "text-zinc-500 hover:text-zinc-300"
+                    }`}
+                  >
+                    Lvl {idx + 1}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
               <h4 className="text-xs text-zinc-500 font-bold uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
                 <Keyboard className="w-3.5 h-3.5 text-zinc-400" /> Control Mode
               </h4>
@@ -1714,7 +1745,7 @@ export default function BreakoutGame() {
                       : "border-zinc-800 bg-zinc-950 text-zinc-300 hover:bg-zinc-800"
                   }`}
                 >
-                  {gameState === "paused" ? "Resume Game (P)" : "Pause Game (P)"}
+                  {gameState === "paused" ? "Resume Game (Space)" : "Pause Game (Space)"}
                 </button>
               </div>
             )}
