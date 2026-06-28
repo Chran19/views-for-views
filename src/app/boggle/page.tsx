@@ -11,12 +11,9 @@ const DICE = [
   "EIOSST", "ELRTTY", "HIMNQU", "HLNNRZ"
 ];
 
-// A small subset dictionary for this demo
-const DICTIONARY = new Set([
-  "REACT", "NEXT", "CODE", "WEB", "APP", "NODE", "HTML", "CSS", "API",
-  "DATA", "USER", "TECH", "DEV", "TEST", "RUN", "BUG", "FIX", "GIT",
-  "THE", "AND", "THAT", "HAVE", "FOR", "NOT", "WITH", "YOU", "THIS", "BUT"
-]);
+// A large, hardcoded 0-cost offline dictionary (Common words + tech)
+const COMMON_WORDS_STRING = "THE AND THAT HAVE FOR NOT WITH YOU THIS BUT HIS THEY HER SHE WILL ONE ALL WOULD THERE THEIR WHAT OUT ABOUT WHO GET WHICH WHEN MAKE CAN LIKE TIME JUST HIM KNOW TAKE PEOPLE INTO YEAR YOUR GOOD SOME COULD THEM SEE OTHER THAN THEN NOW LOOK ONLY COME ITS OVER THINK ALSO BACK AFTER USE TWO HOW OUR WORK FIRST WELL WAY EVEN NEW WANT BECAUSE ANY THESE GIVE DAY MOST ARE WAS WERE BEEN BEING HAS HAD DOES DID DONE SAY SAID SAYS WENT GONE MAKES MADE KNOWS KNEW KNOWN THINKS THOUGHT TAKES TOOK TAKEN SEES SAW SEEN COMES CAME WANTS WANTED LOOKS LOOKED USES USED FIND FINDS FOUND GIVES GAVE GIVEN TELL TELLS TOLD WORKS WORKED MAY SHOULD CALL CALLS CALLED TRY TRIES TRIED ASK ASKS ASKED NEED NEEDS NEEDED FEEL FEELS FELT BECOME BECOMES BECAME LEAVE LEAVES LEFT PUT PUTS MEAN MEANS MEANT KEEP KEEPS KEPT LET LETS BEGIN BEGINS BEGAN BEGUN SEEM SEEMS SEEMED HELP HELPS HELPED TALK TALKS TALKED TURN TURNS TURNED START STARTS STARTED MIGHT SHOW SHOWS SHOWED HEAR HEARS HEARD PLAY PLAYS PLAYED RUN RUNS RAN MOVE MOVES MOVED LIKES LIKED LIVE LIVES LIVED BELIEVE BELIEVES BELIEVED HOLD HOLDS HELD BRING BRINGS BROUGHT HAPPEN HAPPENS HAPPENED WRITE WRITES WROTE WRITTEN PROVIDE PROVIDES PROVIDED SIT SITS SAT STAND STANDS STOOD LOSE LOSES LOST PAY PAYS PAID MEET MEETS MET INCLUDE INCLUDES INCLUDED CONTINUE CONTINUES CONTINUED SET SETS LEARN LEARNS LEARNED CHANGE CHANGES CHANGED LEAD LEADS LED UNDERSTAND UNDERSTANDS UNDERSTOOD WATCH WATCHES WATCHED FOLLOW FOLLOWS FOLLOWED STOP STOPS STOPPED CREATE CREATES CREATED SPEAK SPEAKS SPOKE SPOKEN READ READS ALLOW ALLOWS ALLOWED ADD ADDS ADDED SPEND SPENDS SPENT GROW GROWS GREW GROWN OPEN OPENS OPENED WALK WALKS WALKED WIN WINS WON OFFER OFFERS OFFERED REMEMBER REMEMBERS REMEMBERED LOVE LOVES LOVED CONSIDER CONSIDERS CONSIDERED APPEAR APPEARS APPEARED BUY BUYS BOUGHT WAIT WAITS WAITED SERVE SERVES SERVED DIE DIES DIED SEND SENDS SENT EXPECT EXPECTS EXPECTED BUILD BUILDS BUILT STAY STAYS STAYED FALL FALLS FELL FALLEN CUT CUTS REACH REACHES REACHED KILL KILLS KILLED REMAIN REMAINS REMAINED SUGGEST SUGGESTS SUGGESTED RAISE RAISES RAISED PASS PASSES PASSED SELL SELLS SOLD REQUIRE REQUIRES REQUIRED REPORT REPORTS REPORTED DECIDE DECIDES DECIDED PULL PULLS PULLED RETURN RETURNS RETURNED EXPLAIN EXPLAINS EXPLAINED HOPE HOPES HOPED DEVELOP DEVELOPS DEVELOPED CARRY CARRIES CARRIED BREAK BREAKS BROKE BROKEN RECEIVE RECEIVES RECEIVED AGREE AGREES AGREED SUPPORT SUPPORTS SUPPORTED HIT HITS PRODUCE PRODUCES PRODUCED EAT EATS ATE EATEN COVER COVERS COVERED CATCH CATCHES CAUGHT DRAW DRAWS DREW DRAWN CHOOSE CHOOSES CHOSE CHOSEN MAN MEN WOMAN WOMEN CHILD CHILDREN MOTHER FATHER PARENT SISTER BROTHER DAUGHTER SON WIFE HUSBAND FAMILY FRIEND NEIGHBOR BOY GIRL PERSON PEOPLE GUY BIRD CAT DOG HORSE COW PIG SHEEP CHICKEN FISH ANIMAL TREE PLANT FLOWER GRASS LEAF SUN MOON STAR SKY RAIN SNOW WIND CLOUD WEATHER WATER FIRE EARTH WORLD PLANET SPACE MOUNTAIN RIVER LAKE OCEAN SEA BEACH ISLAND FOREST CITY TOWN VILLAGE COUNTRY STATE ROAD STREET HOUSE BUILDING ROOM WALL FLOOR CEILING DOOR WINDOW BED CHAIR TABLE CAR BUS TRAIN PLANE BOAT SHIP BICYCLE SCHOOL TEACHER STUDENT CLASS BOOK PEN PENCIL PAPER DESK COMPUTER PHONE SCREEN CAMERA PICTURE MOVIE MUSIC SONG ART GAME SPORT TEAM BALL GOAL POINT SCORE TIME MINUTE HOUR DAY WEEK MONTH MORNING AFTERNOON EVENING NIGHT TODAY TOMORROW YESTERDAY SPRING SUMMER AUTUMN WINTER MONEY PRICE COST TAX JOB WORKER DOCTOR NURSE POLICE LAWYER JUDGE COURT LAW CRIME HOSPITAL MEDICINE DISEASE HEALTH BODY HEAD FACE EYE EAR NOSE MOUTH TOOTH HAIR HAND ARM LEG FOOT HEART BLOOD BONE MIND IDEA REASON SENSE FEELING EMOTION HATE ANGER FEAR JOY SORROW TRUTH LIE FACT FICTION STORY HISTORY NEWS EVENT PROBLEM SOLUTION QUESTION ANSWER RESULT CAUSE EFFECT PURPOSE WAY METHOD SYSTEM FORM SHAPE SIZE COLOR RED GREEN BLUE YELLOW BLACK WHITE BROWN ORANGE PINK PURPLE GRAY TALL SHORT BIG SMALL LARGE HUGE TINY HEAVY LIGHT LONG WIDE NARROW THICK THIN HIGH DEEP FLAT ROUND SQUARE HOT COLD WARM COOL DRY WET CLEAN DIRTY FAST QUICK SLOW LOUD QUIET HARD SOFT SOLID LIQUID GAS SWEET SOUR BITTER SALTY EXCELLENT POOR BEAUTIFUL UGLY HAPPY SAD ANGRY CALM TIRED AWAKE STRONG WEAK BRAVE CLEVER STUPID WISE FOOLISH RICH CHEAP EXPENSIVE FREE BUSY LAZY CAREFUL CARELESS SAFE DANGEROUS EASY DIFFICULT SIMPLE COMPLEX CLEAR DARK BRIGHT DIM FULL EMPTY CLOSED TRUE FALSE RIGHT WRONG REAL FAKE NATURAL ARTIFICIAL EXACT APPROXIMATE SAME DIFFERENT SIMILAR EXACTLY ALMOST VERY QUITE RATHER SOMEWHAT MUCH MANY FEW LITTLE ENOUGH NONE SOME EVERY EACH BOTH NEITHER EITHER ALWAYS NEVER SOMETIMES OFTEN RARELY USUALLY SELDOM SOON LATE EARLY HERE THERE WHERE EVERYWHERE NOWHERE SOMEWHERE ANYWHERE DOWN OUT OVER UNDER ABOVE BELOW FRONT BACK LEFT RIGHT NEAR FAR BEFORE DURING SINCE UNTIL WHILE ALTHOUGH THOUGH UNLESS YET WITHOUT AMONG BETWEEN BEYOND FROM INTO OFF TOWARD UPON WITHIN THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE THIRTY FORTY FIFTY SIXTY SEVENTY EIGHTY NINETY HUNDRED THOUSAND MILLION BILLION FIRST SECOND THIRD FOURTH FIFTH LAST NEXT REACT NODE CODE DEV HTML CSS WEB APP API DATA USER TECH TEST RUN BUG FIX GIT";
+const DICTIONARY = new Set(COMMON_WORDS_STRING.split(' '));
 
 const GRID_SIZE = 4;
 const GAME_DURATION = 60; // 60 seconds
@@ -97,28 +94,7 @@ export default function BoggleGame() {
     setMessage({text: "", type: null});
   };
 
-  const handlePointerEnter = (r: number, c: number) => {
-    if (!isDragging || gameState !== "playing") return;
-    
-    // Check if cell is already selected
-    const isSelected = selectedCells.some(cell => cell.r === r && cell.c === c);
-    
-    if (isSelected) {
-      // If we entered the second-to-last cell, user is backtracking. Remove the last cell.
-      if (selectedCells.length > 1) {
-        const prevCell = selectedCells[selectedCells.length - 2];
-        if (prevCell.r === r && prevCell.c === c) {
-          setSelectedCells(prev => prev.slice(0, -1));
-        }
-      }
-      return;
-    }
-
-    const lastCell = selectedCells[selectedCells.length - 1];
-    if (isAdjacent(lastCell, { r, c })) {
-      setSelectedCells(prev => [...prev, { r, c }]);
-    }
-  };
+  // Pointer enter is no longer needed; handled globally via document.elementFromPoint during onPointerMove on the grid.
 
   const handlePointerUp = () => {
     if (!isDragging || gameState !== "playing") return;
@@ -201,15 +177,46 @@ export default function BoggleGame() {
 
           <div className="relative p-2 bg-foreground rounded-2xl shadow-xl w-full max-w-[350px] aspect-square touch-none">
             {gameState === "playing" ? (
-              <div className="grid grid-cols-4 grid-rows-4 gap-2 w-full h-full">
+              <div 
+                className="grid grid-cols-4 grid-rows-4 gap-2 w-full h-full"
+                onPointerMove={(e) => {
+                  if (!isDragging || gameState !== "playing") return;
+                  const el = document.elementFromPoint(e.clientX, e.clientY);
+                  if (!el) return;
+                  
+                  const rStr = el.getAttribute('data-r');
+                  const cStr = el.getAttribute('data-c');
+                  if (rStr !== null && cStr !== null) {
+                    const r = parseInt(rStr, 10);
+                    const c = parseInt(cStr, 10);
+                    
+                    const isSelected = selectedCells.some(cell => cell.r === r && cell.c === c);
+                    if (isSelected) {
+                      if (selectedCells.length > 1) {
+                        const prevCell = selectedCells[selectedCells.length - 2];
+                        if (prevCell.r === r && prevCell.c === c) {
+                          setSelectedCells(prev => prev.slice(0, -1));
+                        }
+                      }
+                      return;
+                    }
+                    
+                    const lastCell = selectedCells[selectedCells.length - 1];
+                    if (isAdjacent(lastCell, { r, c })) {
+                      setSelectedCells(prev => [...prev, { r, c }]);
+                    }
+                  }
+                }}
+              >
                 {grid.map((row, r) => (
                   row.map((letter, c) => {
                     const isSelected = selectedCells.some(cell => cell.r === r && cell.c === c);
                     return (
                       <div
                         key={`${r}-${c}`}
+                        data-r={r}
+                        data-c={c}
                         onPointerDown={(e) => { e.preventDefault(); handlePointerDown(r, c); }}
-                        onPointerEnter={(e) => { e.preventDefault(); handlePointerEnter(r, c); }}
                         className={`w-full h-full rounded-xl flex items-center justify-center text-3xl font-black uppercase transition-colors select-none cursor-pointer
                           ${isSelected ? 'bg-primary text-white shadow-inner scale-95' : 'bg-surface text-foreground shadow-sm hover:bg-muted'}`}
                       >

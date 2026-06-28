@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import ToolLayout from "@/components/ToolLayout";
 
-type SortMode = "asc" | "desc" | "length" | "reverse" | "random";
+type SortMode = "asc" | "desc" | "length" | "reverse" | "random" | "numeric" | "wordCount" | "ipAddress";
 
 export default function SortLinesPage() {
   const [input, setInput] = useState("");
@@ -18,6 +18,11 @@ export default function SortLinesPage() {
   const [removeDuplicates, setRemoveDuplicates] = useState(false);
   const [autoProcess, setAutoProcess] = useState(false);
   
+  const [useColumn, setUseColumn] = useState(false);
+  const [delimiter, setDelimiter] = useState(",");
+  const [columnIndex, setColumnIndex] = useState(1);
+  const [ignorePrefixes, setIgnorePrefixes] = useState(false);
+
   const [fileName, setFileName] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -41,8 +46,6 @@ export default function SortLinesPage() {
     }
 
     if (removeDuplicates) {
-       // Only unique lines. Uses Set for O(n) filtering. 
-       // Note: This respects case sensitivity of the sort if needed, but normally duplicates are exact.
        if (caseSensitive) {
           lines = [...new Set(lines)];
        } else {
@@ -57,13 +60,77 @@ export default function SortLinesPage() {
           }
           lines = uniqueLines;
        }
-    }
+     }
+
+    const getSortKey = (line: string) => {
+      let key = line;
+      if (useColumn && delimiter) {
+        const d = delimiter === "\\t" ? "\t" : delimiter;
+        const parts = line.split(d);
+        key = parts[columnIndex - 1] ?? "";
+      }
+      
+      if (ignorePrefixes) {
+        key = key.replace(/^(?:\d+[\.\)]\s*|[\-\*•]\s*)/, "");
+        key = key.replace(/^(?:a|an|the)\s+/i, "");
+      }
+      
+      return key;
+    };
+
+    const parseIp = (ipStr: string) => {
+      const clean = ipStr.trim();
+      const ipv4Match = clean.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+      if (ipv4Match) {
+        return ipv4Match.slice(1).map(x => parseInt(x, 10));
+      }
+      return [NaN];
+    };
+
+    const compareIps = (aStr: string, bStr: string) => {
+      const ipA = parseIp(aStr);
+      const ipB = parseIp(bStr);
+      if (isNaN(ipA[0]) && isNaN(ipB[0])) {
+        return aStr.localeCompare(bStr);
+      }
+      if (isNaN(ipA[0])) return 1;
+      if (isNaN(ipB[0])) return -1;
+      for (let i = 0; i < 4; i++) {
+        if (ipA[i] !== ipB[i]) {
+          return ipA[i] - ipB[i];
+        }
+      }
+      return 0;
+    };
+
+    const getWordCount = (str: string) => {
+      const clean = str.trim();
+      if (!clean) return 0;
+      return clean.split(/\s+/).length;
+    };
+
+    const parseNumeric = (str: string) => {
+      const clean = str.replace(/[^0-9\.\-\+eE]/g, "");
+      const num = parseFloat(clean);
+      return isNaN(num) ? -Infinity : num;
+    };
+
+    const compareNumeric = (aStr: string, bStr: string) => {
+      const numA = parseNumeric(aStr);
+      const numB = parseNumeric(bStr);
+      if (numA === -Infinity && numB === -Infinity) {
+        return aStr.localeCompare(bStr);
+      }
+      if (numA === -Infinity) return 1;
+      if (numB === -Infinity) return -1;
+      return numA - numB;
+    };
 
     // Sorting
     if (sortMode === "asc" || sortMode === "desc") {
        lines.sort((a, b) => {
-         let valA = a;
-         let valB = b;
+         let valA = getSortKey(a);
+         let valB = getSortKey(b);
 
          if (!caseSensitive) {
            valA = valA.toLowerCase();
@@ -80,8 +147,14 @@ export default function SortLinesPage() {
 
          return sortMode === "asc" ? comparison : -comparison;
        });
+    } else if (sortMode === "numeric") {
+       lines.sort((a, b) => compareNumeric(getSortKey(a), getSortKey(b)));
+    } else if (sortMode === "wordCount") {
+       lines.sort((a, b) => getWordCount(getSortKey(a)) - getWordCount(getSortKey(b)));
+    } else if (sortMode === "ipAddress") {
+       lines.sort((a, b) => compareIps(getSortKey(a), getSortKey(b)));
     } else if (sortMode === "length") {
-       lines.sort((a, b) => a.length - b.length);
+       lines.sort((a, b) => getSortKey(a).length - getSortKey(b).length);
     } else if (sortMode === "reverse") {
        lines.reverse();
     } else if (sortMode === "random") {
@@ -99,7 +172,7 @@ export default function SortLinesPage() {
         handleProcess();
      }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [input, sortMode, caseSensitive, naturalSort, removeEmpty, trimLines, removeDuplicates, autoProcess]);
+  }, [input, sortMode, caseSensitive, naturalSort, removeEmpty, trimLines, removeDuplicates, autoProcess, useColumn, delimiter, columnIndex, ignorePrefixes]);
 
   const handleCopy = async () => {
     if (!output) return;
@@ -191,21 +264,25 @@ export default function SortLinesPage() {
               <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Sort Configuration</h3>
            </div>
            
-           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+           <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
              {/* Sort Mode Select */}
              <div className="md:col-span-2 space-y-2">
                 <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Sort Mode</label>
                 <div className="flex flex-wrap gap-2">
-                   <button onClick={() => setSortMode("asc")} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "asc" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>A-Z (Ascending)</button>
-                   <button onClick={() => setSortMode("desc")} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "desc" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Z-A (Descending)</button>
-                   <button onClick={() => setSortMode("length")} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "length" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>By Length</button>
-                   <button onClick={() => setSortMode("reverse")} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "reverse" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Reverse Order</button>
-                   <button onClick={() => setSortMode("random")} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "random" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Shuffle 🎲</button>
+                   <button onClick={() => setSortMode("asc")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "asc" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>A-Z</button>
+                   <button onClick={() => setSortMode("desc")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "desc" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Z-A</button>
+                   <button onClick={() => setSortMode("numeric")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "numeric" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Numeric</button>
+                   <button onClick={() => setSortMode("length")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "length" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Length</button>
+                   <button onClick={() => setSortMode("wordCount")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "wordCount" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Words</button>
+                   <button onClick={() => setSortMode("ipAddress")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "ipAddress" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>IP Address</button>
+                   <button onClick={() => setSortMode("reverse")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "reverse" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Reverse</button>
+                   <button onClick={() => setSortMode("random")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "random" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Shuffle 🎲</button>
                 </div>
              </div>
 
              {/* Rules 1 */}
-             <div className="space-y-3 pt-2">
+             <div className="space-y-3">
+               <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block">General Options</label>
                <label className="flex cursor-pointer items-center gap-3 group">
                  <input type="checkbox" checked={naturalSort} onChange={(e) => setNaturalSort(e.target.checked)} disabled={sortMode !== "asc" && sortMode !== "desc"} className="h-5 w-5 accent-primary cursor-pointer transition-transform group-active:scale-90 disabled:opacity-50" />
                  <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors peer-disabled:opacity-50">Natural Sorting</span>
@@ -221,7 +298,8 @@ export default function SortLinesPage() {
              </div>
 
              {/* Rules 2 */}
-             <div className="space-y-3 pt-2">
+             <div className="space-y-3">
+               <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block">Pre-processing</label>
                <label className="flex cursor-pointer items-center gap-3 group">
                  <input type="checkbox" checked={trimLines} onChange={(e) => setTrimLines(e.target.checked)} className="h-5 w-5 accent-primary cursor-pointer transition-transform group-active:scale-90" />
                  <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">Trim Whitespace</span>
@@ -234,6 +312,35 @@ export default function SortLinesPage() {
                  <input type="checkbox" checked={autoProcess} onChange={(e) => setAutoProcess(e.target.checked)} className="h-5 w-5 accent-success cursor-pointer transition-transform group-active:scale-90" />
                  <span className="text-sm font-semibold text-success group-hover:text-success/80 transition-colors">Auto-Process Live</span>
                </label>
+             </div>
+
+             {/* Rules 3: Delimiter and Column / Prefix Options */}
+             <div className="space-y-4 border-t md:border-t-0 md:border-l border-border pt-4 md:pt-0 md:pl-6">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block flex items-center gap-2">
+                  <input type="checkbox" checked={useColumn} onChange={(e) => setUseColumn(e.target.checked)} className="h-4 w-4 accent-primary cursor-pointer" />
+                  Sort by Column
+                </label>
+                <div className="flex gap-2">
+                  <div className="flex-1">
+                    <span className="text-[9px] font-medium text-muted-foreground block mb-1">Delimiter</span>
+                    <select disabled={!useColumn} value={delimiter} onChange={(e) => setDelimiter(e.target.value)} className="w-full text-xs bg-surface border border-border rounded p-1 text-foreground disabled:opacity-50">
+                      <option value=",">Comma (,)</option>
+                      <option value="\t">Tab</option>
+                      <option value="|">Pipe (|)</option>
+                      <option value=";">Semicolon (;)</option>
+                      <option value=" ">Space</option>
+                    </select>
+                  </div>
+                  <div className="w-20">
+                    <span className="text-[9px] font-medium text-muted-foreground block mb-1">Col Index</span>
+                    <input disabled={!useColumn} type="number" min={1} value={columnIndex} onChange={(e) => setColumnIndex(Math.max(1, parseInt(e.target.value) || 1))} className="w-full text-xs bg-surface border border-border rounded p-1 text-foreground disabled:opacity-50 text-center" />
+                  </div>
+                </div>
+                
+                <label className="flex cursor-pointer items-center gap-3 group mt-2 pt-2 border-t border-border/50">
+                  <input type="checkbox" checked={ignorePrefixes} onChange={(e) => setIgnorePrefixes(e.target.checked)} className="h-4 w-4 accent-primary cursor-pointer" />
+                  <span className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">Ignore Prefixes</span>
+                </label>
              </div>
            </div>
         </div>

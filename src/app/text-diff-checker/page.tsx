@@ -21,6 +21,11 @@ export default function TextDiffCheckerPage() {
   const fileRefOriginal = useRef<HTMLInputElement>(null);
   const fileRefModified = useRef<HTMLInputElement>(null);
 
+  const leftScrollRef = useRef<HTMLDivElement>(null);
+  const rightScrollRef = useRef<HTMLDivElement>(null);
+  const activeScrollSide = useRef<'left' | 'right' | null>(null);
+  const [currentDiffIdx, setCurrentDiffIdx] = useState<number>(-1);
+
   const diffResult = useMemo(() => {
     if (!original && !modified) return null;
     
@@ -45,6 +50,160 @@ export default function TextDiffCheckerPage() {
     });
     return { additions, deletions };
   }, [diffResult]);
+
+  const splitRows = useMemo(() => {
+    if (!diffResult || diffMode !== "lines") return [];
+
+    let leftLineNum = 1;
+    let rightLineNum = 1;
+    const rows: {
+      leftNum?: number;
+      rightNum?: number;
+      leftContent: React.ReactNode;
+      rightContent: React.ReactNode;
+      type: "added" | "removed" | "modified" | "unchanged";
+    }[] = [];
+
+    let pendingRemoved: string[] = [];
+    let pendingAdded: string[] = [];
+
+    const flushPending = () => {
+      const maxLen = Math.max(pendingRemoved.length, pendingAdded.length);
+      for (let i = 0; i < maxLen; i++) {
+        const hasLeft = i < pendingRemoved.length;
+        const hasRight = i < pendingAdded.length;
+        
+        if (hasLeft && hasRight) {
+          const oLine = pendingRemoved[i];
+          const mLine = pendingAdded[i];
+          const wordDiff = Diff.diffWordsWithSpace(oLine, mLine, { ignoreCase });
+          
+          const leftContent = (
+            <>
+              <span className="text-danger-foreground/60 mr-1 select-none font-bold font-mono">-</span>
+              {wordDiff.map((word, wIdx) => {
+                if (word.added) return null;
+                const bgClass = word.removed ? "bg-danger/30 dark:bg-danger/50 px-0.5 rounded font-semibold" : "";
+                return <span key={wIdx} className={bgClass}>{word.value}</span>;
+              })}
+            </>
+          );
+          
+          const rightContent = (
+            <>
+              <span className="text-success-foreground/60 mr-1 select-none font-bold font-mono">+</span>
+              {wordDiff.map((word, wIdx) => {
+                if (word.removed) return null;
+                const bgClass = word.added ? "bg-success/30 dark:bg-success/50 px-0.5 rounded font-semibold" : "";
+                return <span key={wIdx} className={bgClass}>{word.value}</span>;
+              })}
+            </>
+          );
+          
+          rows.push({
+            leftNum: leftLineNum++,
+            rightNum: rightLineNum++,
+            leftContent,
+            rightContent,
+            type: "modified"
+          });
+        } else if (hasLeft) {
+          const line = pendingRemoved[i];
+          rows.push({
+            leftNum: leftLineNum++,
+            leftContent: <><span className="text-danger-foreground/60 mr-1 select-none font-bold font-mono">-</span>{line}</>,
+            rightContent: "",
+            type: "removed"
+          });
+        } else if (hasRight) {
+          const line = pendingAdded[i];
+          rows.push({
+            rightNum: rightLineNum++,
+            leftContent: "",
+            rightContent: <><span className="text-success-foreground/60 mr-1 select-none font-bold font-mono">+</span>{line}</>,
+            type: "added"
+          });
+        }
+      }
+      pendingRemoved = [];
+      pendingAdded = [];
+    };
+
+    diffResult.forEach(part => {
+      const lines = part.value.replace(/\n$/, "").split(/\r?\n/);
+      if (part.removed) {
+        pendingRemoved.push(...lines);
+      } else if (part.added) {
+        pendingAdded.push(...lines);
+      } else {
+        flushPending();
+        lines.forEach(line => {
+          rows.push({
+            leftNum: leftLineNum++,
+            rightNum: rightLineNum++,
+            leftContent: <><span className="opacity-0 mr-1 select-none"> </span>{line}</>,
+            rightContent: <><span className="opacity-0 mr-1 select-none"> </span>{line}</>,
+            type: "unchanged"
+          });
+        });
+      }
+    });
+    flushPending();
+    return rows;
+  }, [diffResult, diffMode, ignoreCase]);
+
+  const diffLineIndices = useMemo(() => {
+    const indices: number[] = [];
+    splitRows.forEach((row, idx) => {
+      if (row.type !== "unchanged") {
+        indices.push(idx);
+      }
+    });
+    return indices;
+  }, [splitRows]);
+
+  const handleScroll = (side: 'left' | 'right') => {
+    const active = side === 'left' ? leftScrollRef.current : rightScrollRef.current;
+    const passive = side === 'left' ? rightScrollRef.current : leftScrollRef.current;
+
+    if (active && passive) {
+      if (activeScrollSide.current === null) {
+        activeScrollSide.current = side;
+      }
+      if (activeScrollSide.current === side) {
+        passive.scrollTop = active.scrollTop;
+        passive.scrollLeft = active.scrollLeft;
+      }
+    }
+  };
+
+  const handleScrollEnd = () => {
+    activeScrollSide.current = null;
+  };
+
+  const navigateDiff = (direction: 'next' | 'prev') => {
+    if (diffLineIndices.length === 0) return;
+    let nextIdx = 0;
+    if (direction === 'next') {
+      nextIdx = currentDiffIdx === -1 ? 0 : (currentDiffIdx + 1) % diffLineIndices.length;
+    } else {
+      nextIdx = currentDiffIdx === -1 ? diffLineIndices.length - 1 : (currentDiffIdx - 1 + diffLineIndices.length) % diffLineIndices.length;
+    }
+    setCurrentDiffIdx(nextIdx);
+    const lineIndex = diffLineIndices[nextIdx];
+    
+    const element = document.getElementById(`diff-row-left-${lineIndex}`);
+    if (element && leftScrollRef.current) {
+      const offsetTop = element.offsetTop;
+      const containerHeight = leftScrollRef.current.clientHeight;
+      const targetScroll = offsetTop - containerHeight / 2;
+      
+      leftScrollRef.current.scrollTop = targetScroll;
+      if (rightScrollRef.current) {
+        rightScrollRef.current.scrollTop = targetScroll;
+      }
+    }
+  };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, isOriginal: boolean) => {
     const file = e.target.files?.[0];
@@ -79,84 +238,70 @@ export default function TextDiffCheckerPage() {
     setModifiedName(originalName);
   };
 
-  // Split View rendering logic
   const renderSplitView = () => {
     if (!diffResult) return null;
 
-    let leftLines: React.ReactNode[] = [];
-    let rightLines: React.ReactNode[] = [];
-    let leftLineNum = 1;
-    let rightLineNum = 1;
-
-    // For simplicity in line mode split view:
     if (diffMode === "lines") {
-       diffResult.forEach((part, index) => {
-          const lines = part.value.replace(/\n$/, "").split("\n");
-          lines.forEach(line => {
-             if (part.added) {
-                // right side only
-                rightLines.push(
-                   <div key={`r-${index}-${rightLineNum}`} className="flex bg-success/10 text-success-foreground hover:bg-success/20 transition-colors">
-                      <div className="w-10 flex-shrink-0 text-right pr-2 text-xs text-muted-foreground select-none border-r border-border py-0.5 bg-surface">{rightLineNum++}</div>
-                      <div className="pl-4 py-0.5 break-all whitespace-pre-wrap flex-1">+ {line}</div>
-                   </div>
-                );
-                // left side gets empty filler
-                leftLines.push(
-                   <div key={`l-fill-${index}-${rightLineNum}`} className="flex bg-muted/30">
-                      <div className="w-10 flex-shrink-0 border-r border-border py-0.5 bg-surface"></div>
-                      <div className="pl-4 py-0.5 flex-1"> </div>
-                   </div>
-                );
-             } else if (part.removed) {
-                // left side only
-                leftLines.push(
-                   <div key={`l-${index}-${leftLineNum}`} className="flex bg-danger/10 text-danger-foreground hover:bg-danger/20 transition-colors">
-                      <div className="w-10 flex-shrink-0 text-right pr-2 text-xs text-muted-foreground select-none border-r border-border py-0.5 bg-surface">{leftLineNum++}</div>
-                      <div className="pl-4 py-0.5 break-all whitespace-pre-wrap flex-1">- {line}</div>
-                   </div>
-                );
-                // right side gets empty filler
-                rightLines.push(
-                   <div key={`r-fill-${index}-${leftLineNum}`} className="flex bg-muted/30">
-                      <div className="w-10 flex-shrink-0 border-r border-border py-0.5 bg-surface"></div>
-                      <div className="pl-4 py-0.5 flex-1"> </div>
-                   </div>
-                );
-             } else {
-                // unchanged on both
-                leftLines.push(
-                   <div key={`l-${index}-${leftLineNum}`} className="flex text-foreground hover:bg-muted/50 transition-colors">
-                      <div className="w-10 flex-shrink-0 text-right pr-2 text-xs text-muted-foreground select-none border-r border-border py-0.5 bg-surface">{leftLineNum++}</div>
-                      <div className="pl-4 py-0.5 break-all whitespace-pre-wrap flex-1">  {line}</div>
-                   </div>
-                );
-                rightLines.push(
-                   <div key={`r-${index}-${rightLineNum}`} className="flex text-foreground hover:bg-muted/50 transition-colors">
-                      <div className="w-10 flex-shrink-0 text-right pr-2 text-xs text-muted-foreground select-none border-r border-border py-0.5 bg-surface">{rightLineNum++}</div>
-                      <div className="pl-4 py-0.5 break-all whitespace-pre-wrap flex-1">  {line}</div>
-                   </div>
-                );
-             }
-          });
-       });
+      const leftLines: React.ReactNode[] = [];
+      const rightLines: React.ReactNode[] = [];
 
-       return (
-          <div className="grid grid-cols-2 gap-px bg-border rounded-xl overflow-hidden border border-border shadow-sm text-sm font-mono">
-             <div className="bg-card w-full overflow-x-auto custom-scrollbar flex flex-col">
-                <div className="sticky top-0 bg-surface border-b border-border py-2 px-4 text-xs font-bold text-muted-foreground z-10">{originalName}</div>
-                <div className="min-w-max pb-4">{leftLines}</div>
-             </div>
-             <div className="bg-card w-full overflow-x-auto custom-scrollbar flex flex-col">
-                <div className="sticky top-0 bg-surface border-b border-border py-2 px-4 text-xs font-bold text-muted-foreground z-10">{modifiedName}</div>
-                <div className="min-w-max pb-4">{rightLines}</div>
-             </div>
+      splitRows.forEach((row, index) => {
+        let leftRowClass = "text-foreground";
+        let rightRowClass = "text-foreground";
+        
+        if (row.type === "modified") {
+           leftRowClass = "bg-danger/10 text-danger-foreground hover:bg-danger/20 transition-colors";
+           rightRowClass = "bg-success/10 text-success-foreground hover:bg-success/20 transition-colors";
+        } else if (row.type === "removed") {
+           leftRowClass = "bg-danger/10 text-danger-foreground hover:bg-danger/20 transition-colors";
+           rightRowClass = "bg-muted/10 opacity-30 h-[28px]";
+        } else if (row.type === "added") {
+           leftRowClass = "bg-muted/10 opacity-30 h-[28px]";
+           rightRowClass = "bg-success/10 text-success-foreground hover:bg-success/20 transition-colors";
+        } else {
+           leftRowClass = "hover:bg-muted/30 transition-colors";
+           rightRowClass = "hover:bg-muted/30 transition-colors";
+        }
+
+        leftLines.push(
+          <div key={index} id={`diff-row-left-${index}`} className={`flex min-h-[28px] ${leftRowClass}`}>
+            <div className="w-12 flex-shrink-0 text-right pr-2 text-xs text-muted-foreground select-none border-r border-border py-1 bg-surface font-mono">{row.leftNum ?? ""}</div>
+            <div className="pl-4 py-1 break-all whitespace-pre-wrap flex-1 font-mono">{row.leftContent}</div>
           </div>
-       );
+        );
+
+        rightLines.push(
+          <div key={index} id={`diff-row-right-${index}`} className={`flex min-h-[28px] ${rightRowClass}`}>
+            <div className="w-12 flex-shrink-0 text-right pr-2 text-xs text-muted-foreground select-none border-r border-border py-1 bg-surface font-mono">{row.rightNum ?? ""}</div>
+            <div className="pl-4 py-1 break-all whitespace-pre-wrap flex-1 font-mono">{row.rightContent}</div>
+          </div>
+        );
+      });
+
+      return (
+        <div className="grid grid-cols-2 gap-px bg-border rounded-xl overflow-hidden border border-border shadow-sm text-sm font-mono relative">
+           <div 
+             ref={leftScrollRef} 
+             onScroll={() => handleScroll('left')}
+             onMouseLeave={handleScrollEnd}
+             className="bg-card w-full overflow-y-auto max-h-[500px] custom-scrollbar flex flex-col"
+           >
+              <div className="sticky top-0 bg-surface border-b border-border py-2 px-4 text-xs font-bold text-muted-foreground z-10">{originalName}</div>
+              <div className="min-w-max pb-4">{leftLines}</div>
+           </div>
+           <div 
+             ref={rightScrollRef} 
+             onScroll={() => handleScroll('right')}
+             onMouseLeave={handleScrollEnd}
+             className="bg-card w-full overflow-y-auto max-h-[500px] custom-scrollbar flex flex-col"
+           >
+              <div className="sticky top-0 bg-surface border-b border-border py-2 px-4 text-xs font-bold text-muted-foreground z-10">{modifiedName}</div>
+              <div className="min-w-max pb-4">{rightLines}</div>
+           </div>
+        </div>
+      );
     }
 
-    // Split view for Words/Chars requires a different mapping that is complex to align, 
-    // so we fallback to inline view or just standard split for non-line diffs.
     return (
        <div className="grid grid-cols-2 gap-4">
           <div className="rounded-xl border border-border bg-card shadow-sm p-4 text-sm font-mono whitespace-pre-wrap custom-scrollbar overflow-x-auto">
@@ -310,6 +455,19 @@ export default function TextDiffCheckerPage() {
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                   Comparison Results
                </label>
+               
+               {diffMode === "lines" && viewMode === "split" && diffLineIndices.length > 0 && (
+                 <div className="flex items-center gap-2 bg-card border border-border rounded-lg p-1.5 shadow-sm text-xs font-mono">
+                   <span className="font-semibold text-muted-foreground">Diff: {currentDiffIdx !== -1 ? currentDiffIdx + 1 : 0} of {diffLineIndices.length}</span>
+                   <button onClick={() => navigateDiff('prev')} className="p-1 hover:bg-muted rounded transition-colors cursor-pointer select-none font-bold" title="Previous difference">
+                     ▲
+                   </button>
+                   <button onClick={() => navigateDiff('next')} className="p-1 hover:bg-muted rounded transition-colors cursor-pointer select-none font-bold" title="Next difference">
+                     ▼
+                   </button>
+                 </div>
+               )}
+               
                {stats && (
                  <div className="flex items-center gap-6">
                     <span className="flex flex-col items-end"><span className="text-[10px] uppercase font-bold text-muted-foreground">Additions</span> <span className="text-sm font-black text-success">+{stats.additions.toLocaleString()} {diffMode === 'chars' ? 'chars' : diffMode === 'words' ? 'words' : 'lines'}</span></span>

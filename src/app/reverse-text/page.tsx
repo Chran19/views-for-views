@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import ToolLayout from "@/components/ToolLayout";
 
-type Mode = "text" | "words" | "lines" | "letters" | "upsideDown";
+type Mode = "text" | "words" | "lines" | "letters" | "upsideDown" | "spongebob" | "bubble" | "zalgo" | "mirrorRtl";
 
 // Unicode mapping for upside-down text
 const flipTable: Record<string, string> = {
@@ -18,6 +18,16 @@ const flipTable: Record<string, string> = {
   '&': '\u214B', '_': '\u203E', '?': '\u00BF', '!': '\u00A1', '[': ']', ']': '[', '(': ')', ')': '(', '{': '}', '}': '{'
 };
 
+const bubbleMap: Record<string, string> = {
+  'A': 'Ⓐ', 'B': 'Ⓑ', 'C': 'Ⓒ', 'D': 'Ⓓ', 'E': 'Ⓔ', 'F': 'Ⓕ', 'G': 'Ⓖ', 'H': 'Ⓗ', 'I': 'Ⓘ', 'J': 'Ⓙ', 'K': 'Ⓚ', 'L': 'Ⓛ', 'M': 'Ⓜ', 'N': 'Ⓝ', 'O': 'Ⓞ', 'P': 'Ⓟ', 'Q': 'Ⓠ', 'R': 'Ⓡ', 'S': 'Ⓢ', 'T': 'Ⓣ', 'U': 'Ⓤ', 'V': 'Ⓥ', 'W': 'Ⓦ', 'X': 'Ⓧ', 'Y': 'Ⓨ', 'Z': 'Ⓩ',
+  'a': 'ⓐ', 'b': 'ⓑ', 'c': 'ⓒ', 'd': 'ⓓ', 'e': 'ⓔ', 'f': 'ⓕ', 'g': 'ⓖ', 'h': 'ⓗ', 'i': 'ⓘ', 'j': 'ⓙ', 'k': 'ⓚ', 'l': 'ⓛ', 'm': 'ⓜ', 'n': 'ⓝ', 'o': 'ⓞ', 'p': 'ⓟ', 'q': 'ⓠ', 'r': 'ⓡ', 's': 'ⓢ', 't': 'ⓣ', 'u': 'ⓤ', 'v': 'ⓥ', 'w': 'ⓦ', 'x': 'ⓧ', 'y': 'ⓨ', 'z': 'ⓩ',
+  '0': '⓪', '1': '①', '2': '②', '3': '③', '4': '④', '5': '⑤', '6': '⑥', '7': '⑦', '8': '⑧', '9': '⑨'
+};
+
+const zalgoUp = ['\u030d', '\u030e', '\u0304', '\u0305', '\u033f', '\u0311', '\u0324', '\u0310', '\u0312', '\u0313', '\u0314', '\u0315', '\u031a', '\u031b', '\u0340', '\u0341', '\u0347', '\u0348', '\u0349', '\u034a', '\u034b', '\u034c', '\u034d', '\u034e', '\u0353', '\u0354', '\u0355', '\u0356', '\u0357', '\u035b', '\u035c', '\u035d', '\u035e', '\u0360', '\u0362', '\u0374', '\u037e', '\u0384', '\u0385'];
+const zalgoMid = ['\u0315', '\u031b', '\u0316', '\u0317', '\u0318', '\u0319', '\u031c', '\u031d', '\u031e', '\u031f', '\u0320', '\u0321', '\u0322', '\u032a', '\u0330', '\u0334', '\u0335', '\u0336', '\u0337', '\u0338', '\u032f', '\u0332', '\u0333', '\u034b', '\u034c', '\u034d', '\u034e'];
+const zalgoDown = ['\u0316', '\u0317', '\u0318', '\u0319', '\u031c', '\u031d', '\u031e', '\u031f', '\u0320', '\u0321', '\u0322', '\u0323', '\u0324', '\u0325', '\u0326', '\u0327', '\u0328', '\u0329', '\u032a', '\u032b', '\u032c', '\u032d', '\u032e', '\u032f', '\u0330', '\u0331', '\u0332', '\u0333', '\u0339', '\u033a', '\u033b', '\u033c', '\u0345', '\u0347', '\u0348', '\u0349', '\u034a', '\u034d', '\u034e', '\u0353', '\u0354', '\u0355', '\u0356', '\u0359', '\u035a', '\u0362'];
+
 export default function ReverseTextPage() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
@@ -25,6 +35,7 @@ export default function ReverseTextPage() {
   
   const [mode, setMode] = useState<Mode>("text");
   const [autoProcess, setAutoProcess] = useState(false);
+  const [zalgoIntensity, setZalgoIntensity] = useState(2);
   const [fileName, setFileName] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -48,28 +59,55 @@ export default function ReverseTextPage() {
     let result = "";
 
     if (mode === "text") {
-      // Reverse entire string safely with Emojis
       result = Array.from(targetInput).reverse().join("");
     } else if (mode === "words") {
-      // Reverse words in their sentences, keeping whitespace intact
       const lines = targetInput.split(/\r?\n/);
       const reversedLines = lines.map(line => {
         return line.split(" ").reverse().join(" ");
       });
       result = reversedLines.join("\n");
     } else if (mode === "lines") {
-      // Flip the order of lines bottom to top
       result = targetInput.split(/\r?\n/).reverse().join("\n");
     } else if (mode === "letters") {
-      // Reverse letters inside each word, but keep word order
       const lines = targetInput.split(/\r?\n/);
       const reversedLines = lines.map(line => {
         return line.split(" ").map(word => Array.from(word).reverse().join("")).join(" ");
       });
       result = reversedLines.join("\n");
     } else if (mode === "upsideDown") {
-      // Unicode flip table
       result = flipText(targetInput);
+    } else if (mode === "spongebob") {
+      let upper = true;
+      result = Array.from(targetInput).map(char => {
+        if (/[a-zA-Z]/.test(char)) {
+          const res = upper ? char.toUpperCase() : char.toLowerCase();
+          upper = !upper;
+          return res;
+        }
+        return char;
+      }).join("");
+    } else if (mode === "bubble") {
+      result = Array.from(targetInput).map(char => bubbleMap[char] || char).join("");
+    } else if (mode === "mirrorRtl") {
+      result = "\u202E" + targetInput;
+    } else if (mode === "zalgo") {
+      let temp = "";
+      for (let i = 0; i < targetInput.length; i++) {
+        const char = targetInput[i];
+        if (char === '\n' || char === '\r') {
+          temp += char;
+          continue;
+        }
+        temp += char;
+        const count = Math.floor(Math.random() * zalgoIntensity) + 1;
+        for (let j = 0; j < count; j++) {
+          const randUp = zalgoUp[Math.floor(Math.random() * zalgoUp.length)];
+          const randMid = zalgoMid[Math.floor(Math.random() * zalgoMid.length)];
+          const randDown = zalgoDown[Math.floor(Math.random() * zalgoDown.length)];
+          temp += randUp + randMid + randDown;
+        }
+      }
+      result = temp;
     }
 
     setOutput(result);
@@ -80,7 +118,7 @@ export default function ReverseTextPage() {
         handleProcess();
      }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [input, mode, autoProcess]);
+  }, [input, mode, autoProcess, zalgoIntensity]);
 
   const handleCopy = async () => {
     if (!output) return;
@@ -176,34 +214,53 @@ export default function ReverseTextPage() {
              
              {/* Mode Select */}
              <div className="md:col-span-2 space-y-3">
-                <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Select Mode</label>
-                <div className="flex flex-wrap gap-2">
-                   <button onClick={() => setMode("text")} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "text" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
-                      Reverse Characters <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">edcba</span>
-                   </button>
-                   <button onClick={() => setMode("words")} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "words" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
-                      Reverse Words <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">words these</span>
-                   </button>
-                   <button onClick={() => setMode("letters")} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "letters" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
-                      Letters in Words <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">esrever ni</span>
-                   </button>
-                   <button onClick={() => setMode("lines")} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "lines" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
-                      Reverse Lines <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">Bottom to Top</span>
-                   </button>
-                   <button onClick={() => setMode("upsideDown")} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "upsideDown" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
-                      Upside Down <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">uʍop ǝpısdn</span>
-                   </button>
-                </div>
-             </div>
+                 <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Select Mode</label>
+                 <div className="flex flex-wrap gap-2">
+                    <button onClick={() => setMode("text")} className={`px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "text" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
+                       Reverse Characters <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">edcba</span>
+                    </button>
+                    <button onClick={() => setMode("words")} className={`px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "words" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
+                       Reverse Words <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">words these</span>
+                    </button>
+                    <button onClick={() => setMode("letters")} className={`px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "letters" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
+                       Letters in Words <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">esrever ni</span>
+                    </button>
+                    <button onClick={() => setMode("lines")} className={`px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "lines" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
+                       Reverse Lines <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">Bottom to Top</span>
+                    </button>
+                    <button onClick={() => setMode("upsideDown")} className={`px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "upsideDown" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
+                       Upside Down <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">uʍop ǝpısdn</span>
+                    </button>
+                    <button onClick={() => setMode("spongebob")} className={`px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "spongebob" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
+                       SpongeBob Case <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">SpOnGeBoB</span>
+                    </button>
+                    <button onClick={() => setMode("bubble")} className={`px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "bubble" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
+                       Bubble Text <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">ⓑⓤⓑⓑⓛⓔ</span>
+                    </button>
+                    <button onClick={() => setMode("mirrorRtl")} className={`px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "mirrorRtl" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
+                       Mirror (RTL) <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">rtl override</span>
+                    </button>
+                    <button onClick={() => setMode("zalgo")} className={`px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${mode === "zalgo" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
+                       Zalgo (Glitch) <span className="font-mono font-normal opacity-70 block text-[9px] mt-0.5">g̷l̷i̷t̷c̷h̷</span>
+                    </button>
+                 </div>
+              </div>
 
-             {/* Toggles */}
-             <div className="border-t md:border-t-0 md:border-l border-border pt-4 md:pt-0 md:pl-6 space-y-4">
-               <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2 block">Settings</label>
-               <label className="flex cursor-pointer items-center gap-3 group">
-                 <input type="checkbox" checked={autoProcess} onChange={(e) => setAutoProcess(e.target.checked)} className="h-5 w-5 accent-success cursor-pointer transition-transform group-active:scale-90" />
-                 <span className="text-sm font-bold text-success group-hover:text-success/80 transition-colors">Auto-Process Live</span>
-               </label>
-             </div>
+              {/* Toggles */}
+              <div className="border-t md:border-t-0 md:border-l border-border pt-4 md:pt-0 md:pl-6 space-y-4">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2 block">Settings</label>
+                <label className="flex cursor-pointer items-center gap-3 group">
+                  <input type="checkbox" checked={autoProcess} onChange={(e) => setAutoProcess(e.target.checked)} className="h-5 w-5 accent-success cursor-pointer transition-transform group-active:scale-90" />
+                  <span className="text-sm font-bold text-success group-hover:text-success/80 transition-colors">Auto-Process Live</span>
+                </label>
+                
+                {mode === "zalgo" && (
+                  <div className="pt-2 border-t border-border/50">
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1">Zalgo Intensity: {zalgoIntensity}</span>
+                    <input type="range" min="1" max="5" value={zalgoIntensity} onChange={(e) => setZalgoIntensity(parseInt(e.target.value))} className="w-full accent-primary cursor-pointer" />
+                  </div>
+                )}
+              </div>
            </div>
         </div>
 

@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Hangman - Free Online Tool",
-  description: "Guess the hidden word letter by letter. Don't make too many mistakes or the man gets hung!",
-  keywords: ["hangman","word","guess","puzzle","game"],
+  title: "Hangman Hero - Interactive Anime & Cyber Guessing Game",
+  description: "Play Hangman Hero! Choose between Anime Ninja, Cyber Mecha, and Astro Balloonist themes. Guess the word before time runs out in this rich interactive puzzle game.",
+  keywords: ["hangman","word","guess","puzzle","game","anime","ninja","mecha","astronaut","interactive","hero"],
   alternates: {
     canonical: "https://kaizer.page/hangman",
   },
   openGraph: {
-    title: "Hangman - Free Online Tool",
-    description: "Guess the hidden word letter by letter. Don't make too many mistakes or the man gets hung!",
+    title: "Hangman Hero - Interactive Anime & Cyber Guessing Game",
+    description: "Play Hangman Hero! Choose between Anime Ninja, Cyber Mecha, and Astro Balloonist themes. Guess the word before time runs out in this rich interactive puzzle game.",
     url: "https://kaizer.page/hangman",
     type: "website",
     siteName: "Kaizer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hangman - Free Online Tool",
-    description: "Guess the hidden word letter by letter. Don't make too many mistakes or the man gets hung!",
+    title: "Hangman Hero - Interactive Anime & Cyber Guessing Game",
+    description: "Play Hangman Hero! Choose between Anime Ninja, Cyber Mecha, and Astro Balloonist themes. Guess the word before time runs out in this rich interactive puzzle game.",
   }
 };
 
@@ -29,11 +29,11 @@ export default function Layout({
   const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Hangman",
+  "name": "Hangman Hero",
   "url": "https://kaizer.page/hangman",
   "applicationCategory": "GameApplication",
   "operatingSystem": "All",
-  "description": "Guess the hidden word letter by letter. Don't make too many mistakes or the man gets hung!",
+  "description": "Play Hangman Hero! Choose between Anime Ninja, Cyber Mecha, and Astro Balloonist themes. Guess the word before time runs out in this rich interactive puzzle game.",
   "offers": {
     "@type": "Offer",
     "price": "0",

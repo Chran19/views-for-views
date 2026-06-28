@@ -11,9 +11,14 @@ export default function RemoveDuplicateLinesPage() {
   const [caseSensitive, setCaseSensitive] = useState(true);
   const [trimLines, setTrimLines] = useState(true);
   const [removeEmpty, setRemoveEmpty] = useState(true);
-  const [keepStrategy, setKeepStrategy] = useState<"first" | "last">("first");
+  const [keepStrategy, setKeepStrategy] = useState<"first" | "last" | "unique">("first");
   const [autoProcess, setAutoProcess] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
+  
+  const [useColumn, setUseColumn] = useState(false);
+  const [delimiter, setDelimiter] = useState(",");
+  const [columnIndex, setColumnIndex] = useState(1);
+  const [duplicateFrequencies, setDuplicateFrequencies] = useState<{ line: string; count: number }[]>([]);
 
   const [stats, setStats] = useState<{ original: number; new: number; removed: number } | null>(null);
 
@@ -25,42 +30,69 @@ export default function RemoveDuplicateLinesPage() {
     if (!targetInput) {
       setOutput("");
       setStats(null);
+      setDuplicateFrequencies([]);
       return;
     }
 
     let lines = targetInput.split(/\r?\n/);
     const originalCount = lines.length;
 
-    if (trimLines) {
-      lines = lines.map(line => line.trim());
-    }
+    const processedLines = lines.map(line => trimLines ? line.trim() : line);
+    const activeLines = removeEmpty 
+      ? processedLines.filter(line => line !== "") 
+      : processedLines;
 
-    if (removeEmpty) {
-      lines = lines.filter(line => line !== "");
+    const getCompareKey = (line: string) => {
+      let key = line;
+      if (useColumn && delimiter) {
+        const d = delimiter === "\\t" ? "\t" : delimiter;
+        const parts = line.split(d);
+        key = parts[columnIndex - 1] ?? "";
+      }
+      return caseSensitive ? key : key.toLowerCase();
+    };
+
+    const countsMap = new Map<string, number>();
+    const firstOccurrences = new Map<string, string>();
+    const lastOccurrences = new Map<string, string>();
+
+    for (const line of activeLines) {
+      const key = getCompareKey(line);
+      countsMap.set(key, (countsMap.get(key) || 0) + 1);
+      if (!firstOccurrences.has(key)) {
+        firstOccurrences.set(key, line);
+      }
+      lastOccurrences.set(key, line);
     }
 
     const uniqueLines: string[] = [];
     const seen = new Set<string>();
 
     if (keepStrategy === "first") {
-      for (const line of lines) {
-        const compareLine = caseSensitive ? line : line.toLowerCase();
-        if (!seen.has(compareLine)) {
-          seen.add(compareLine);
+      for (const line of activeLines) {
+        const key = getCompareKey(line);
+        if (!seen.has(key)) {
+          seen.add(key);
           uniqueLines.push(line);
         }
       }
-    } else {
-      // Keep Last: traverse backwards
-      for (let i = lines.length - 1; i >= 0; i--) {
-        const line = lines[i];
-        const compareLine = caseSensitive ? line : line.toLowerCase();
-        if (!seen.has(compareLine)) {
-          seen.add(compareLine);
+    } else if (keepStrategy === "last") {
+      for (let i = activeLines.length - 1; i >= 0; i--) {
+        const line = activeLines[i];
+        const key = getCompareKey(line);
+        if (!seen.has(key)) {
+          seen.add(key);
           uniqueLines.push(line);
         }
       }
-      uniqueLines.reverse(); // put back in original order
+      uniqueLines.reverse();
+    } else if (keepStrategy === "unique") {
+      for (const line of activeLines) {
+        const key = getCompareKey(line);
+        if (countsMap.get(key) === 1) {
+          uniqueLines.push(line);
+        }
+      }
     }
 
     setOutput(uniqueLines.join("\n"));
@@ -69,6 +101,18 @@ export default function RemoveDuplicateLinesPage() {
       new: uniqueLines.length,
       removed: originalCount - uniqueLines.length,
     });
+
+    const freqs: { line: string; count: number }[] = [];
+    countsMap.forEach((count, key) => {
+      if (count > 1) {
+        freqs.push({
+          line: firstOccurrences.get(key) || key,
+          count,
+        });
+      }
+    });
+    freqs.sort((a, b) => b.count - a.count);
+    setDuplicateFrequencies(freqs);
   };
 
   useEffect(() => {
@@ -76,7 +120,7 @@ export default function RemoveDuplicateLinesPage() {
         handleProcess();
      }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [input, caseSensitive, trimLines, removeEmpty, keepStrategy, autoProcess]);
+  }, [input, caseSensitive, trimLines, removeEmpty, keepStrategy, autoProcess, useColumn, delimiter, columnIndex]);
 
   const handleCopy = async () => {
     if (!output) return;
@@ -119,6 +163,7 @@ export default function RemoveDuplicateLinesPage() {
      setOutput("");
      setStats(null);
      setFileName(null);
+     setDuplicateFrequencies([]);
   };
 
   return (
@@ -170,8 +215,9 @@ export default function RemoveDuplicateLinesPage() {
               <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Deduplication Rules</h3>
            </div>
            
-           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+           <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
              <div className="space-y-3">
+               <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block">General Rules</label>
                <label className="flex cursor-pointer items-center gap-3 group">
                  <input type="checkbox" checked={caseSensitive} onChange={(e) => setCaseSensitive(e.target.checked)} className="h-5 w-5 accent-primary cursor-pointer transition-transform group-active:scale-90" />
                  <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">Case Sensitive</span>
@@ -180,24 +226,49 @@ export default function RemoveDuplicateLinesPage() {
                  <input type="checkbox" checked={trimLines} onChange={(e) => setTrimLines(e.target.checked)} className="h-5 w-5 accent-primary cursor-pointer transition-transform group-active:scale-90" />
                  <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">Trim Whitespace</span>
                </label>
-             </div>
-
-             <div className="space-y-3">
                <label className="flex cursor-pointer items-center gap-3 group">
                  <input type="checkbox" checked={removeEmpty} onChange={(e) => setRemoveEmpty(e.target.checked)} className="h-5 w-5 accent-primary cursor-pointer transition-transform group-active:scale-90" />
                  <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">Remove Empty Lines</span>
                </label>
+             </div>
+
+             <div className="space-y-3">
+               <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block">Processing Settings</label>
                <label className="flex cursor-pointer items-center gap-3 group">
                  <input type="checkbox" checked={autoProcess} onChange={(e) => setAutoProcess(e.target.checked)} className="h-5 w-5 accent-success cursor-pointer transition-transform group-active:scale-90" />
                  <span className="text-sm font-semibold text-success group-hover:text-success/80 transition-colors">Auto-Process Live</span>
                </label>
              </div>
 
-             <div className="md:col-span-2 flex flex-col justify-center border-t sm:border-t-0 sm:border-l border-border pt-4 sm:pt-0 sm:pl-6">
+             <div className="flex flex-col justify-center border-t sm:border-t-0 sm:border-l border-border pt-4 sm:pt-0 sm:pl-6">
                 <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">Keep Strategy</label>
-                <div className="flex bg-surface p-1 rounded-lg border border-border shadow-inner">
-                  <button onClick={() => setKeepStrategy("first")} className={`flex-1 rounded-md py-2 text-xs font-bold transition-all ${keepStrategy === "first" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>Keep First Occurrence</button>
-                  <button onClick={() => setKeepStrategy("last")} className={`flex-1 rounded-md py-2 text-xs font-bold transition-all ${keepStrategy === "last" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>Keep Last Occurrence</button>
+                <div className="flex bg-surface p-1 rounded-lg border border-border shadow-inner w-full flex-wrap gap-1">
+                  <button onClick={() => setKeepStrategy("first")} className={`flex-1 rounded-md py-1.5 px-2 text-xs font-bold transition-all ${keepStrategy === "first" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>Keep First</button>
+                  <button onClick={() => setKeepStrategy("last")} className={`flex-1 rounded-md py-1.5 px-2 text-xs font-bold transition-all ${keepStrategy === "last" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>Keep Last</button>
+                  <button onClick={() => setKeepStrategy("unique")} className={`flex-1 rounded-md py-1.5 px-2 text-xs font-bold transition-all ${keepStrategy === "unique" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>Strictly Unique</button>
+                </div>
+             </div>
+
+             <div className="flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-border pt-4 lg:pt-0 lg:pl-6">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2 flex items-center gap-2">
+                  <input type="checkbox" checked={useColumn} onChange={(e) => setUseColumn(e.target.checked)} className="h-4 w-4 accent-primary cursor-pointer" />
+                  Deduplicate by Column
+                </label>
+                <div className="flex gap-2">
+                  <div className="flex-1">
+                    <span className="text-[9px] font-medium text-muted-foreground block mb-1">Delimiter</span>
+                    <select disabled={!useColumn} value={delimiter} onChange={(e) => setDelimiter(e.target.value)} className="w-full text-xs bg-surface border border-border rounded p-1.5 text-foreground disabled:opacity-50">
+                      <option value=",">Comma (,)</option>
+                      <option value="\t">Tab</option>
+                      <option value="|">Pipe (|)</option>
+                      <option value=";">Semicolon (;)</option>
+                      <option value=" ">Space</option>
+                    </select>
+                  </div>
+                  <div className="w-20">
+                    <span className="text-[9px] font-medium text-muted-foreground block mb-1">Col Index</span>
+                    <input disabled={!useColumn} type="number" min={1} value={columnIndex} onChange={(e) => setColumnIndex(Math.max(1, parseInt(e.target.value) || 1))} className="w-full text-xs bg-surface border border-border rounded p-1.5 text-foreground disabled:opacity-50 text-center" />
+                  </div>
                 </div>
              </div>
            </div>
@@ -272,6 +343,36 @@ export default function RemoveDuplicateLinesPage() {
           </div>
 
         </div>
+
+        {/* Duplicate Frequency Breakdown Table */}
+        {duplicateFrequencies.length > 0 && (
+          <div className="rounded-2xl border border-border bg-card shadow-sm p-5 md:p-6 mt-6">
+            <div className="flex items-center justify-between mb-4 pb-2 border-b border-border">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">📊</span>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Duplicate Frequencies ({duplicateFrequencies.length})</h3>
+              </div>
+            </div>
+            <div className="overflow-x-auto max-h-[300px] custom-scrollbar">
+              <table className="w-full text-left text-sm font-mono border-collapse">
+                <thead>
+                  <tr className="border-b border-border text-muted-foreground text-xs uppercase">
+                    <th className="py-2 px-4">Line Content</th>
+                    <th className="py-2 px-4 text-right w-32">Occurrences</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {duplicateFrequencies.map((item, index) => (
+                    <tr key={index} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
+                      <td className="py-2 px-4 truncate max-w-[500px]" title={item.line}>{item.line}</td>
+                      <td className="py-2 px-4 text-right font-black text-danger">{item.count}x</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
 
       </div>
     </ToolLayout>
