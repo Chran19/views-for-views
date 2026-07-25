@@ -5,40 +5,47 @@ import ToolLayout from "@/components/ToolLayout";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import { 
-  Trophy, Gamepad2, Settings, Activity, Clock, Pause, Play, RotateCcw, ArrowDownToLine
+  Settings, Activity, Clock, Pause, Play, RotateCcw, ArrowDownToLine
 } from "lucide-react";
 
 // --- Types & Constants ---
-type Point = { x: number; y: number };
 type GameStatus = "playing" | "paused" | "gameover";
 type TetrominoType = 'I' | 'J' | 'L' | 'O' | 'S' | 'T' | 'Z';
+
+interface Piece {
+  type: TetrominoType;
+  shape: number[][];
+  color: string;
+  pos: { x: number; y: number };
+}
 
 const BOARD_WIDTH = 10;
 const BOARD_HEIGHT = 20;
 
-const TETROMINOES: Record<TetrominoType, { shape: number[][], color: string }> = {
+// Standard SRS spawn orientations
+const TETROMINOES: Record<TetrominoType, { shape: number[][]; color: string }> = {
   'I': {
     shape: [
-      [0, 1, 0, 0],
-      [0, 1, 0, 0],
-      [0, 1, 0, 0],
-      [0, 1, 0, 0]
+      [0, 0, 0, 0],
+      [1, 1, 1, 1],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0]
     ],
     color: 'bg-cyan-400'
   },
   'J': {
     shape: [
-      [0, 1, 0],
-      [0, 1, 0],
-      [1, 1, 0]
+      [1, 0, 0],
+      [1, 1, 1],
+      [0, 0, 0]
     ],
     color: 'bg-blue-500'
   },
   'L': {
     shape: [
-      [0, 1, 0],
-      [0, 1, 0],
-      [0, 1, 1]
+      [0, 0, 1],
+      [1, 1, 1],
+      [0, 0, 0]
     ],
     color: 'bg-orange-500'
   },
@@ -59,9 +66,9 @@ const TETROMINOES: Record<TetrominoType, { shape: number[][], color: string }> =
   },
   'T': {
     shape: [
-      [0, 0, 0],
+      [0, 1, 0],
       [1, 1, 1],
-      [0, 1, 0]
+      [0, 0, 0]
     ],
     color: 'bg-purple-500'
   },
@@ -78,36 +85,58 @@ const TETROMINOES: Record<TetrominoType, { shape: number[][], color: string }> =
 const TETROMINO_KEYS = Object.keys(TETROMINOES) as TetrominoType[];
 
 // --- Helper Functions ---
-const createEmptyBoard = () => Array.from({ length: BOARD_HEIGHT }, () => Array(BOARD_WIDTH).fill(0));
+const createEmptyBoard = (): (string | 0)[][] =>
+  Array.from({ length: BOARD_HEIGHT }, () => Array(BOARD_WIDTH).fill(0));
 
-const randomTetromino = () => {
-  const type = TETROMINO_KEYS[Math.floor(Math.random() * TETROMINO_KEYS.length)];
-  return { type, ...TETROMINOES[type], pos: { x: Math.floor(BOARD_WIDTH / 2) - 1, y: 0 } };
+const copyShape = (shape: number[][]): number[][] =>
+  shape.map(row => [...row]);
+
+// 7-bag randomizer for fair piece distribution
+const shuffleBag = (): TetrominoType[] => {
+  const bag = [...TETROMINO_KEYS];
+  for (let i = bag.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [bag[i], bag[j]] = [bag[j], bag[i]];
+  }
+  return bag;
+};
+
+const createPiece = (type: TetrominoType): Piece => {
+  const def = TETROMINOES[type];
+  const shapeWidth = def.shape[0].length;
+  return {
+    type,
+    shape: copyShape(def.shape),
+    color: def.color,
+    pos: { x: Math.floor((BOARD_WIDTH - shapeWidth) / 2), y: 0 }
+  };
 };
 
 // Rotate matrix clockwise
-const rotateMatrix = (matrix: number[][]) => {
+const rotateMatrix = (matrix: number[][]): number[][] => {
   const N = matrix.length;
-  const rotated = matrix.map((row, i) =>
-    row.map((val, j) => matrix[N - 1 - j][i])
+  return matrix.map((row, i) =>
+    row.map((_val, j) => matrix[N - 1 - j][i])
   );
-  return rotated;
 };
 
-// Check for collision
-const checkCollision = (piece: any, board: any[][], moveX: number, moveY: number, newShape?: number[][]) => {
-  const shape = newShape || piece.shape;
+// Check for collision with given shape at given board position
+const checkCollision = (
+  shape: number[][],
+  board: (string | 0)[][],
+  posX: number,
+  posY: number
+): boolean => {
   for (let y = 0; y < shape.length; y++) {
     for (let x = 0; x < shape[y].length; x++) {
       if (shape[y][x] !== 0) {
-        const boardX = piece.pos.x + x + moveX;
-        const boardY = piece.pos.y + y + moveY;
-        
+        const bx = posX + x;
+        const by = posY + y;
         if (
-          boardY >= BOARD_HEIGHT || // floor
-          boardX < 0 || // left wall
-          boardX >= BOARD_WIDTH || // right wall
-          (boardY >= 0 && board[boardY][boardX] !== 0) // block collision
+          by >= BOARD_HEIGHT ||
+          bx < 0 ||
+          bx >= BOARD_WIDTH ||
+          (by >= 0 && board[by][bx] !== 0)
         ) {
           return true;
         }
@@ -116,6 +145,11 @@ const checkCollision = (piece: any, board: any[][], moveX: number, moveY: number
   }
   return false;
 };
+
+// Wall kick offsets: [dx, dy] pairs to try when a rotation collides
+const WALL_KICK_OFFSETS: [number, number][] = [
+  [0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0], [0, -1], [-1, -1], [1, -1]
+];
 
 // Custom Hook for game loop
 function useInterval(callback: () => void, delay: number | null) {
@@ -129,48 +163,79 @@ function useInterval(callback: () => void, delay: number | null) {
   }, [delay]);
 }
 
-export default function TetrisPage() {
-  const [, setTick] = useState(0);
-  const forceUpdate = () => setTick(t => t + 1);
+// --- Game State ---
+interface GameState {
+  board: (string | 0)[][];
+  currentPiece: Piece | null;
+  nextPiece: Piece | null;
+  holdPiece: Piece | null;
+  bag: TetrominoType[];
+  score: number;
+  bestScore: number;
+  lines: number;
+  level: number;
+  startingLevel: number;
+  status: GameStatus;
+  hasStartedMoving: boolean;
+  hasHeld: boolean;
+  dropTime: number;
+}
 
-  const game = useRef({
+const getDropTime = (level: number) => Math.max(100, 1000 - (level - 1) * 80);
+
+const pullFromBag = (bag: TetrominoType[]): { piece: Piece; newBag: TetrominoType[] } => {
+  let currentBag = bag;
+  if (currentBag.length === 0) {
+    currentBag = shuffleBag();
+  }
+  const type = currentBag[0];
+  return { piece: createPiece(type), newBag: currentBag.slice(1) };
+};
+
+const createInitialState = (startingLevel: number = 1, bestScore: number = 0): GameState => {
+  const bag0 = shuffleBag();
+  const { piece: first, newBag: bag1 } = pullFromBag(bag0);
+  const { piece: second, newBag: bag2 } = pullFromBag(bag1);
+  return {
     board: createEmptyBoard(),
-    currentPiece: null as any,
-    nextPiece: null as any,
-    holdPiece: null as any,
+    currentPiece: first,
+    nextPiece: second,
+    holdPiece: null,
+    bag: bag2,
     score: 0,
-    bestScore: 0,
+    bestScore,
     lines: 0,
-    level: 1,
-    status: "playing" as GameStatus,
+    level: startingLevel,
+    startingLevel,
+    status: "playing",
     hasStartedMoving: false,
     hasHeld: false,
-    dropTime: 1000
-  });
+    dropTime: getDropTime(startingLevel)
+  };
+};
+
+// =============================================================================
+export default function TetrisPage() {
+  const [, setTick] = useState(0);
+  const forceUpdate = useCallback(() => setTick(t => t + 1), []);
+
+  const game = useRef<GameState>(createInitialState());
 
   const [mounted, setMounted] = useState(false);
-
-  // Initialize pieces
-  useEffect(() => {
-    if (!game.current.currentPiece) {
-      game.current.currentPiece = randomTetromino();
-      game.current.nextPiece = randomTetromino();
-      forceUpdate();
-    }
-    setMounted(true);
-  }, []);
-
-  const { board, holdPiece, score, bestScore, lines, level, status, hasStartedMoving, hasHeld, dropTime } = game.current;
-  const currentPiece = mounted ? game.current.currentPiece : null;
-  const nextPiece = mounted ? game.current.nextPiece : null;
-
   const [timeAlive, setTimeAlive] = useState(0);
 
+  // Load best score from localStorage on mount
   useEffect(() => {
     const savedBest = localStorage.getItem("tetris_best");
     if (savedBest) game.current.bestScore = parseInt(savedBest, 10);
-  }, []);
+    setMounted(true);
+    forceUpdate();
+  }, [forceUpdate]);
 
+  // Destructure for useEffect dependency tracking
+  const { status, hasStartedMoving } = game.current;
+
+  // Timer that counts seconds while the game is active
   useEffect(() => {
     let timer: NodeJS.Timeout;
     if (game.current.status === "playing" && game.current.hasStartedMoving) {
@@ -179,21 +244,18 @@ export default function TetrisPage() {
     return () => clearInterval(timer);
   }, [status, hasStartedMoving]);
 
-  const restartGame = () => {
-    game.current = {
-      ...game.current,
-      board: createEmptyBoard(),
-      currentPiece: randomTetromino(),
-      nextPiece: randomTetromino(),
-      holdPiece: null,
-      score: 0,
-      lines: 0,
-      level: game.current.level,
-      status: "playing",
-      hasStartedMoving: false,
-      hasHeld: false,
-      dropTime: 1000 / game.current.level + 200
-    };
+  // --- Game Actions ---
+  const nextFromBag = (): Piece => {
+    const { piece, newBag } = pullFromBag(game.current.bag);
+    game.current.bag = newBag;
+    return piece;
+  };
+
+  const restartGame = (level?: number) => {
+    const startLevel = level ?? game.current.startingLevel;
+    const best = game.current.bestScore;
+    game.current = createInitialState(startLevel, best);
+    setTimeAlive(0);
     forceUpdate();
   };
 
@@ -209,60 +271,77 @@ export default function TetrisPage() {
 
   const lockPiece = () => {
     const state = game.current;
+    const piece = state.currentPiece;
+    if (!piece) return;
+
     let isGameOver = false;
-    
-    state.currentPiece.shape.forEach((row: number[], y: number) => {
-      row.forEach((val: number, x: number) => {
+
+    // Place the piece on the board
+    piece.shape.forEach((row, y) => {
+      row.forEach((val, x) => {
         if (val !== 0) {
-          if (state.currentPiece.pos.y + y < 0) {
-             isGameOver = true;
-          } else {
-             state.board[state.currentPiece.pos.y + y][state.currentPiece.pos.x + x] = state.currentPiece.color;
+          const boardY = piece.pos.y + y;
+          const boardX = piece.pos.x + x;
+          if (boardY < 0) {
+            isGameOver = true;
+          } else if (boardY < BOARD_HEIGHT && boardX >= 0 && boardX < BOARD_WIDTH) {
+            state.board[boardY][boardX] = piece.color;
           }
         }
       });
     });
 
     if (isGameOver) {
-       handleGameOver();
-       return;
+      handleGameOver();
+      return;
     }
 
+    // Clear completed lines
     let linesCleared = 0;
-    const finalBoard = state.board.reduce((acc, row) => {
-      if (row.every(cell => cell !== 0)) {
-        linesCleared += 1;
-        acc.unshift(Array(BOARD_WIDTH).fill(0));
-        return acc;
-      }
-      acc.push(row);
-      return acc;
-    }, [] as any[][]);
+    const newBoard: (string | 0)[][] = [];
 
-    state.board = finalBoard;
+    for (let y = 0; y < BOARD_HEIGHT; y++) {
+      if (state.board[y].every(cell => cell !== 0)) {
+        linesCleared++;
+      } else {
+        newBoard.push(state.board[y]);
+      }
+    }
+
+    // Add empty rows at the top to replace cleared lines
+    while (newBoard.length < BOARD_HEIGHT) {
+      newBoard.unshift(Array(BOARD_WIDTH).fill(0));
+    }
+
+    state.board = newBoard;
 
     if (linesCleared > 0) {
       state.score += [0, 100, 300, 500, 800][linesCleared] * state.level;
       state.lines += linesCleared;
       if (state.lines >= state.level * 10) {
-         state.level += 1;
-         state.dropTime = 1000 / state.level + 200;
+        state.level += 1;
+        state.dropTime = getDropTime(state.level);
       }
     }
 
+    // Spawn next piece
     state.currentPiece = state.nextPiece;
-    state.nextPiece = randomTetromino();
+    state.nextPiece = nextFromBag();
     state.hasHeld = false;
-    
-    if (checkCollision(state.currentPiece, state.board, 0, 0)) {
+
+    // Check if the new piece immediately collides (game over)
+    if (
+      state.currentPiece &&
+      checkCollision(state.currentPiece.shape, state.board, state.currentPiece.pos.x, state.currentPiece.pos.y)
+    ) {
       handleGameOver();
     }
   };
 
   const drop = () => {
     const state = game.current;
-    if (state.status !== "playing" || !state.hasStartedMoving) return;
-    if (!checkCollision(state.currentPiece, state.board, 0, 1)) {
+    if (state.status !== "playing" || !state.hasStartedMoving || !state.currentPiece) return;
+    if (!checkCollision(state.currentPiece.shape, state.board, state.currentPiece.pos.x, state.currentPiece.pos.y + 1)) {
       state.currentPiece.pos.y += 1;
     } else {
       lockPiece();
@@ -272,8 +351,8 @@ export default function TetrisPage() {
 
   const movePlayer = (dir: number) => {
     const state = game.current;
-    if (state.status !== "playing" || !state.hasStartedMoving) return;
-    if (!checkCollision(state.currentPiece, state.board, dir, 0)) {
+    if (state.status !== "playing" || !state.hasStartedMoving || !state.currentPiece) return;
+    if (!checkCollision(state.currentPiece.shape, state.board, state.currentPiece.pos.x + dir, state.currentPiece.pos.y)) {
       state.currentPiece.pos.x += dir;
       forceUpdate();
     }
@@ -281,75 +360,134 @@ export default function TetrisPage() {
 
   const rotatePlayer = () => {
     const state = game.current;
-    if (state.status !== "playing" || !state.hasStartedMoving) return;
+    if (state.status !== "playing" || !state.hasStartedMoving || !state.currentPiece) return;
+    if (state.currentPiece.type === 'O') return; // O piece doesn't rotate
+
     const rotated = rotateMatrix(state.currentPiece.shape);
-    let offset = 1;
-    let testPiece = { ...state.currentPiece, shape: rotated, pos: { ...state.currentPiece.pos } };
-    
-    while (checkCollision(testPiece, state.board, 0, 0, rotated)) {
-      testPiece.pos.x += offset;
-      offset = -(offset + (offset > 0 ? 1 : -1));
-      if (Math.abs(offset) > rotated[0].length + 1) {
-        return; // Wall kick failed, abort
+    const origX = state.currentPiece.pos.x;
+    const origY = state.currentPiece.pos.y;
+
+    // Try each wall kick offset
+    for (const [kickX, kickY] of WALL_KICK_OFFSETS) {
+      if (!checkCollision(rotated, state.board, origX + kickX, origY + kickY)) {
+        state.currentPiece.shape = rotated;
+        state.currentPiece.pos.x = origX + kickX;
+        state.currentPiece.pos.y = origY + kickY;
+        forceUpdate();
+        return;
       }
     }
-    state.currentPiece = testPiece;
-    forceUpdate();
+    // All kicks failed — don't rotate
   };
 
   const hardDrop = () => {
     const state = game.current;
-    if (state.status !== "playing" || !state.hasStartedMoving) return;
-    let yOffset = 0;
-    while (!checkCollision(state.currentPiece, state.board, 0, yOffset + 1)) {
-      yOffset += 1;
+    if (state.status !== "playing" || !state.hasStartedMoving || !state.currentPiece) return;
+    let dropDistance = 0;
+    while (!checkCollision(state.currentPiece.shape, state.board, state.currentPiece.pos.x, state.currentPiece.pos.y + dropDistance + 1)) {
+      dropDistance++;
     }
-    state.currentPiece.pos.y += yOffset;
+    state.currentPiece.pos.y += dropDistance;
+    state.score += dropDistance * 2; // Hard drop bonus
     lockPiece();
     forceUpdate();
   };
 
   const hold = () => {
     const state = game.current;
-    if (state.status !== "playing" || !state.hasStartedMoving || state.hasHeld) return;
+    if (state.status !== "playing" || !state.hasStartedMoving || state.hasHeld || !state.currentPiece) return;
+
+    const currentType = state.currentPiece.type;
+
     if (state.holdPiece) {
-      const temp = { ...state.currentPiece };
-      state.currentPiece = { ...state.holdPiece, pos: { x: Math.floor(BOARD_WIDTH / 2) - 1, y: 0 } };
-      state.holdPiece = temp;
+      // Swap: create fresh pieces in default orientation
+      const holdType = state.holdPiece.type;
+      state.holdPiece = createPiece(currentType);
+      state.currentPiece = createPiece(holdType);
     } else {
-      state.holdPiece = { ...state.currentPiece };
+      // First hold: store current, advance to next
+      state.holdPiece = createPiece(currentType);
       state.currentPiece = state.nextPiece;
-      state.nextPiece = randomTetromino();
+      state.nextPiece = nextFromBag();
     }
     state.hasHeld = true;
     forceUpdate();
   };
 
-  const getGhostYOffset = () => {
-    let yOffset = 0;
-    while (!checkCollision(currentPiece, board, 0, yOffset + 1)) {
-      yOffset += 1;
+  // --- Compute merged display board (avoids CSS Grid overlap bugs) ---
+  const getDisplayBoard = () => {
+    const state = game.current;
+    type CellDisplay = { color: string; isGhost: boolean; isCurrent: boolean };
+    const display: CellDisplay[][] = state.board.map(row =>
+      row.map(cell => ({
+        color: cell ? (cell as string) : '',
+        isGhost: false,
+        isCurrent: false
+      }))
+    );
+
+    const piece = state.currentPiece;
+    if (!piece || state.status === "gameover") return display;
+
+    // Ghost piece (only when the game has started moving)
+    if (state.hasStartedMoving && state.status === "playing") {
+      let ghostDrop = 0;
+      while (!checkCollision(piece.shape, state.board, piece.pos.x, piece.pos.y + ghostDrop + 1)) {
+        ghostDrop++;
+      }
+      const ghostY = piece.pos.y + ghostDrop;
+
+      piece.shape.forEach((row, dy) => {
+        row.forEach((val, dx) => {
+          if (val) {
+            const gy = ghostY + dy;
+            const gx = piece.pos.x + dx;
+            if (gy >= 0 && gy < BOARD_HEIGHT && gx >= 0 && gx < BOARD_WIDTH && !display[gy][gx].color) {
+              display[gy][gx] = { color: '', isGhost: true, isCurrent: false };
+            }
+          }
+        });
+      });
     }
-    return yOffset;
+
+    // Current piece (drawn on top of ghost)
+    if (state.status === "playing") {
+      piece.shape.forEach((row, dy) => {
+        row.forEach((val, dx) => {
+          if (val) {
+            const cy = piece.pos.y + dy;
+            const cx = piece.pos.x + dx;
+            if (cy >= 0 && cy < BOARD_HEIGHT && cx >= 0 && cx < BOARD_WIDTH) {
+              display[cy][cx] = { color: piece.color, isGhost: false, isCurrent: true };
+            }
+          }
+        });
+      });
+    }
+
+    return display;
   };
 
+  // --- Game loop ---
   useInterval(() => {
     if (game.current.status === "playing" && game.current.hasStartedMoving) {
       drop();
     }
   }, game.current.dropTime);
 
+  // --- Keyboard input ---
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const state = game.current;
-      // Prevent default for game keys
+
       if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ", "c", "C"].includes(e.key)) {
         e.preventDefault();
       }
 
       if (state.status !== "playing") return;
 
-      if (!state.hasStartedMoving && ["ArrowLeft", "ArrowRight", "ArrowDown", " "].includes(e.key)) {
+      // Any game key starts the game
+      if (!state.hasStartedMoving && ["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp", " "].includes(e.key)) {
         state.hasStartedMoving = true;
         forceUpdate();
       }
@@ -378,18 +516,20 @@ export default function TetrisPage() {
           break;
       }
     };
-    
+
     window.addEventListener("keydown", handleKeyDown, { passive: false });
     return () => window.removeEventListener("keydown", handleKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // --- Rendering Helpers ---
   const formatTime = (sec: number) => {
     const m = Math.floor(sec / 60).toString().padStart(2, '0');
     const s = (sec % 60).toString().padStart(2, '0');
     return `${m}:${s}`;
   };
 
-  const renderMiniPiece = (piece: any) => {
+  const renderMiniPiece = (piece: Piece | null) => {
     if (!piece) return null;
     return (
        <div className="flex flex-col">
@@ -403,6 +543,13 @@ export default function TetrisPage() {
        </div>
     );
   };
+
+  // --- Read current state for rendering ---
+  const { score, bestScore, lines, level, holdPiece } = game.current;
+  const currentPiece = mounted ? game.current.currentPiece : null;
+  const nextPiece = mounted ? game.current.nextPiece : null;
+  const displayStatus = game.current.status;
+  const displayBoard = getDisplayBoard();
 
   return (
     <ToolLayout
@@ -456,13 +603,13 @@ export default function TetrisPage() {
                <div className="flex gap-2">
                   <button 
                     onClick={() => {
-                       game.current.status = status === "playing" ? "paused" : status === "paused" ? "playing" : status;
+                       game.current.status = displayStatus === "playing" ? "paused" : displayStatus === "paused" ? "playing" : displayStatus;
                        forceUpdate();
                     }}
-                    disabled={status === "gameover"}
+                    disabled={displayStatus === "gameover"}
                     className="w-10 h-10 flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors disabled:opacity-50"
                   >
-                     {status === "paused" ? <Play className="w-5 h-5" /> : <Pause className="w-5 h-5" />}
+                     {displayStatus === "paused" ? <Play className="w-5 h-5" /> : <Pause className="w-5 h-5" />}
                   </button>
                   <button 
                     onClick={() => restartGame()}
@@ -490,75 +637,41 @@ export default function TetrisPage() {
                        gridTemplateRows: `repeat(${BOARD_HEIGHT}, minmax(0, 24px))`
                     }}
                   >
-                     {board.map((row, y) => 
+                     {displayBoard.map((row, y) => 
                         row.map((cell, x) => (
                            <div 
                               key={`${x}-${y}`} 
-                              className={`w-full h-full border ${cell ? `${cell} border-black/20 shadow-[inset_2px_2px_4px_rgba(255,255,255,0.3)]` : 'border-zinc-200/50 dark:border-zinc-800/50'}`}
+                              className={`w-full h-full border ${
+                                cell.isCurrent
+                                  ? `${cell.color} border-black/20 shadow-[inset_2px_2px_4px_rgba(255,255,255,0.3)]`
+                                  : cell.isGhost
+                                    ? 'border-2 border-white/40 dark:border-white/20 bg-white/10 dark:bg-white/5'
+                                    : cell.color
+                                      ? `${cell.color} border-black/20 shadow-[inset_2px_2px_4px_rgba(255,255,255,0.3)]`
+                                      : 'border-zinc-200/50 dark:border-zinc-800/50'
+                              }`}
                            />
                         ))
-                     )}
-
-                     {status === "playing" && hasStartedMoving && currentPiece && (
-                        currentPiece.shape.map((row: any, dy: number) => 
-                           row.map((val: any, dx: number) => {
-                              if (val) {
-                                 const gx = currentPiece.pos.x + dx;
-                                 const gy = currentPiece.pos.y + dy + getGhostYOffset();
-                                 if (gy >= 0) {
-                                    return (
-                                       <div 
-                                          key={`ghost-${dx}-${dy}`}
-                                          style={{ gridColumnStart: gx + 1, gridRowStart: gy + 1 }}
-                                          className={`w-full h-full border-2 border-white/40 dark:border-white/20 bg-white/10 dark:bg-white/5`}
-                                       />
-                                    );
-                                 }
-                              }
-                              return null;
-                           })
-                        )
-                     )}
-
-                     {status === "playing" && currentPiece && (
-                        currentPiece.shape.map((row: any, dy: number) => 
-                           row.map((val: any, dx: number) => {
-                              if (val) {
-                                 const cx = currentPiece.pos.x + dx;
-                                 const cy = currentPiece.pos.y + dy;
-                                 if (cy >= 0) {
-                                    return (
-                                       <div 
-                                          key={`current-${dx}-${dy}`}
-                                          style={{ gridColumnStart: cx + 1, gridRowStart: cy + 1 }}
-                                          className={`w-full h-full ${currentPiece.color} border border-black/20 shadow-[inset_2px_2px_4px_rgba(255,255,255,0.3)]`}
-                                       />
-                                    );
-                                 }
-                              }
-                              return null;
-                           })
-                        )
                      )}
                   </div>
 
                   <AnimatePresence>
-                     {status === "playing" && !hasStartedMoving && (
+                     {displayStatus === "playing" && !game.current.hasStartedMoving && (
                         <motion.div initial={{opacity:0, y:-20}} animate={{opacity:1, y:0}} exit={{opacity:0, y:-20}} className="absolute inset-0 z-40 flex flex-col items-center justify-start pt-[25%] pointer-events-none">
                            <div className="bg-white dark:bg-zinc-900 px-4 py-2 rounded-full shadow-xl flex items-center gap-2 border border-zinc-100 dark:border-zinc-800">
                               <ArrowDownToLine className="w-4 h-4 text-blue-500 animate-bounce" />
-                              <h2 className="text-xs font-bold tracking-wider uppercase text-zinc-900 dark:text-white">Press Down to start</h2>
+                              <h2 className="text-xs font-bold tracking-wider uppercase text-zinc-900 dark:text-white">Press any arrow to start</h2>
                            </div>
                         </motion.div>
                      )}
-                     {status === "paused" && (
+                     {displayStatus === "paused" && (
                         <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="absolute inset-0 bg-white/60 dark:bg-black/60 backdrop-blur-sm z-40 flex flex-col items-center justify-center">
                            <Pause className="w-16 h-16 text-zinc-500 mb-4" />
                            <h2 className="text-3xl font-black text-zinc-900 dark:text-white mb-2">Paused</h2>
                            <button onClick={() => { game.current.status = "playing"; forceUpdate(); }} className="mt-4 py-3 px-8 text-lg font-bold rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xl hover:scale-105 transition-all">Resume</button>
                         </motion.div>
                      )}
-                     {status === "gameover" && (
+                     {displayStatus === "gameover" && (
                         <motion.div initial={{opacity:0, scale: 0.9}} animate={{opacity:1, scale: 1}} exit={{opacity:0}} className="absolute inset-0 bg-white/95 dark:bg-zinc-950/95 z-40 flex flex-col items-center justify-center p-6 text-center">
                            <h2 className="text-4xl font-black text-rose-500 mb-6 uppercase tracking-widest">Game Over</h2>
                            
@@ -640,12 +753,8 @@ export default function TetrisPage() {
                         {[1, 5, 10, 15].map(lvl => (
                            <button 
                              key={lvl}
-                             onClick={() => { 
-                                game.current.level = lvl;
-                                game.current.dropTime = 1000 / lvl + 200;
-                                restartGame();
-                             }}
-                             className={`flex-1 py-1.5 text-[10px] sm:text-xs font-bold transition-all rounded-lg ${level === lvl ? 'bg-white dark:bg-zinc-700 text-blue-600 shadow-sm border border-zinc-200 dark:border-zinc-600' : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'}`}
+                             onClick={() => restartGame(lvl)}
+                             className={`flex-1 py-1.5 text-[10px] sm:text-xs font-bold transition-all rounded-lg ${game.current.startingLevel === lvl ? 'bg-white dark:bg-zinc-700 text-blue-600 shadow-sm border border-zinc-200 dark:border-zinc-600' : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'}`}
                            >
                              Lvl {lvl}
                            </button>
