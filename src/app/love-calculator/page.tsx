@@ -57,11 +57,11 @@ export default function LoveCalculatorPage() {
   };
 
   const getMessage = (score: number) => {
-    if (score >= 90) return "A Match Made in Heaven! 💖";
-    if (score >= 75) return "Very Strong Connection! ❤️";
-    if (score >= 50) return "There's Definitely Potential! 💕";
-    if (score >= 30) return "You Might Need Some Work. 😅";
-    return "Maybe Just Friends? 😬";
+    if (score >= 90) return "A Match Made in Heaven! ";
+    if (score >= 75) return "Very Strong Connection! ️";
+    if (score >= 50) return "There's Definitely Potential! ";
+    if (score >= 30) return "You Might Need Some Work. ";
+    return "Maybe Just Friends? ";
   };
 
   const getColor = (score: number) => {
@@ -80,7 +80,7 @@ export default function LoveCalculatorPage() {
 
   const getShareText = () => {
      if (!result) return "";
-     return `I just tested my compatibility with ${name2} on the Love Calculator! We got a ${result.score}% match! 💖 Try it out!`;
+     return `I just tested my compatibility with ${name2} on the Love Calculator! We got a ${result.score}% match!  Try it out!`;
   };
 
   const generateImage = async (): Promise<string | null> => {
@@ -126,7 +126,7 @@ export default function LoveCalculatorPage() {
        if (navigator.canShare && navigator.canShare({ files: [file] })) {
          await navigator.share({
            title: "Certificate of True Love",
-           text: `I just tested my compatibility with ${name2} on the Kaizer Love Calculator! We got a ${result?.score}% match! 💖`,
+           text: `I just tested my compatibility with ${name2} on the Kaizer Love Calculator! We got a ${result?.score}% match! `,
            files: [file]
          });
          return;

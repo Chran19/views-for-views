@@ -5,26 +5,26 @@ import ToolLayout from "@/components/ToolLayout";
 
 // --- Astrological Data ---
 const ZODIAC_SIGNS = [
-  { sign: "Capricorn", emoji: "♑", start: [1, 1], end: [1, 19], element: "Earth" },
-  { sign: "Aquarius", emoji: "♒", start: [1, 20], end: [2, 18], element: "Air" },
-  { sign: "Pisces", emoji: "♓", start: [2, 19], end: [3, 20], element: "Water" },
-  { sign: "Aries", emoji: "♈", start: [3, 21], end: [4, 19], element: "Fire" },
-  { sign: "Taurus", emoji: "♉", start: [4, 20], end: [5, 20], element: "Earth" },
-  { sign: "Gemini", emoji: "♊", start: [5, 21], end: [6, 20], element: "Air" },
-  { sign: "Cancer", emoji: "♋", start: [6, 21], end: [7, 22], element: "Water" },
-  { sign: "Leo", emoji: "♌", start: [7, 23], end: [8, 22], element: "Fire" },
-  { sign: "Virgo", emoji: "♍", start: [8, 23], end: [9, 22], element: "Earth" },
-  { sign: "Libra", emoji: "♎", start: [9, 23], end: [10, 22], element: "Air" },
-  { sign: "Scorpio", emoji: "♏", start: [10, 23], end: [11, 21], element: "Water" },
-  { sign: "Sagittarius", emoji: "♐", start: [11, 22], end: [12, 21], element: "Fire" },
-  { sign: "Capricorn", emoji: "♑", start: [12, 22], end: [12, 31], element: "Earth" },
+  { sign: "Capricorn", emoji: "", start: [1, 1], end: [1, 19], element: "Earth" },
+  { sign: "Aquarius", emoji: "", start: [1, 20], end: [2, 18], element: "Air" },
+  { sign: "Pisces", emoji: "", start: [2, 19], end: [3, 20], element: "Water" },
+  { sign: "Aries", emoji: "", start: [3, 21], end: [4, 19], element: "Fire" },
+  { sign: "Taurus", emoji: "", start: [4, 20], end: [5, 20], element: "Earth" },
+  { sign: "Gemini", emoji: "", start: [5, 21], end: [6, 20], element: "Air" },
+  { sign: "Cancer", emoji: "", start: [6, 21], end: [7, 22], element: "Water" },
+  { sign: "Leo", emoji: "", start: [7, 23], end: [8, 22], element: "Fire" },
+  { sign: "Virgo", emoji: "", start: [8, 23], end: [9, 22], element: "Earth" },
+  { sign: "Libra", emoji: "", start: [9, 23], end: [10, 22], element: "Air" },
+  { sign: "Scorpio", emoji: "", start: [10, 23], end: [11, 21], element: "Water" },
+  { sign: "Sagittarius", emoji: "", start: [11, 22], end: [12, 21], element: "Fire" },
+  { sign: "Capricorn", emoji: "", start: [12, 22], end: [12, 31], element: "Earth" },
 ];
 
 const CHINESE_ZODIAC = [
-  { sign: "Rat", emoji: "🐀" }, { sign: "Ox", emoji: "🐂" }, { sign: "Tiger", emoji: "🐅" },
-  { sign: "Rabbit", emoji: "🐇" }, { sign: "Dragon", emoji: "🐉" }, { sign: "Snake", emoji: "🐍" },
-  { sign: "Horse", emoji: "🐎" }, { sign: "Goat", emoji: "🐐" }, { sign: "Monkey", emoji: "🐒" },
-  { sign: "Rooster", emoji: "🐓" }, { sign: "Dog", emoji: "🐕" }, { sign: "Pig", emoji: "🐖" }
+  { sign: "Rat", emoji: "" }, { sign: "Ox", emoji: "" }, { sign: "Tiger", emoji: "" },
+  { sign: "Rabbit", emoji: "" }, { sign: "Dragon", emoji: "" }, { sign: "Snake", emoji: "" },
+  { sign: "Horse", emoji: "" }, { sign: "Goat", emoji: "" }, { sign: "Monkey", emoji: "" },
+  { sign: "Rooster", emoji: "" }, { sign: "Dog", emoji: "" }, { sign: "Pig", emoji: "" }
 ];
 
 function getZodiac(month: number, day: number) {
@@ -295,11 +295,11 @@ export default function AgeCalculatorPage() {
                      <h3 className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-4">Milestones</h3>
                      <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                           <span className="text-sm font-semibold flex items-center gap-2"><span className="text-lg">🎂</span> Next Birthday</span>
+                           <span className="text-sm font-semibold flex items-center gap-2"><span className="text-lg"></span> Next Birthday</span>
                            <span className="text-sm font-black text-primary bg-primary/10 px-2 py-1 rounded">{result.nextBirthdayDays} Days</span>
                         </div>
                         <div className="flex items-center justify-between border-t border-border pt-4">
-                           <span className="text-sm font-semibold flex items-center gap-2"><span className="text-lg">📅</span> Born On</span>
+                           <span className="text-sm font-semibold flex items-center gap-2"><span className="text-lg"></span> Born On</span>
                            <span className="text-sm font-bold text-foreground">{result.dayOfBirth}</span>
                         </div>
                      </div>

@@ -197,9 +197,9 @@ Exp: ${identity.ccExp} | CVV: ${identity.ccCvv}
                     onChange={(e) => setRegion(e.target.value as any)}
                     className="w-full bg-input border-2 border-input-border rounded-xl py-3 px-4 font-black text-foreground focus:border-primary focus:outline-none appearance-none"
                  >
-                    <option value="US">🇺🇸 United States</option>
-                    <option value="UK">🇬🇧 United Kingdom</option>
-                    <option value="FR">🇫🇷 France</option>
+                    <option value="US"> United States</option>
+                    <option value="UK"> United Kingdom</option>
+                    <option value="FR"> France</option>
                  </select>
               </div>
               <div className="flex flex-col gap-2 w-1/2 sm:w-40">
@@ -209,9 +209,9 @@ Exp: ${identity.ccExp} | CVV: ${identity.ccCvv}
                     onChange={(e) => setTargetGender(e.target.value as any)}
                     className="w-full bg-input border-2 border-input-border rounded-xl py-3 px-4 font-black text-foreground focus:border-primary focus:outline-none appearance-none"
                  >
-                    <option value="Random">🎲 Random</option>
-                    <option value="Male">👨 Male</option>
-                    <option value="Female">👩 Female</option>
+                    <option value="Random"> Random</option>
+                    <option value="Male"> Male</option>
+                    <option value="Female"> Female</option>
                  </select>
               </div>
            </div>

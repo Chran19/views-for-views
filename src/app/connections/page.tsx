@@ -77,35 +77,35 @@ const PUZZLES: Puzzle[] = [
 ];
 
 const WORD_EMOJIS: Record<string, string> = {
-  "APPLE": "🍎", "BANANA": "🍌", "ORANGE": "🍊", "GRAPE": "🍇",
-  "CHROME": "🌍", "EDGE": "🌊", "SAFARI": "🧭", "FIREFOX": "🦊",
-  "BITCOIN": "🪙", "ETHEREUM": "🔷", "DOGE": "🐕", "SOLANA": "☀️",
-  "CARROT": "🥕", "CARPET": "🧶", "CARTON": "📦", "CARNIVAL": "🎪",
+  "APPLE": "", "BANANA": "", "ORANGE": "", "GRAPE": "",
+  "CHROME": "", "EDGE": "", "SAFARI": "", "FIREFOX": "",
+  "BITCOIN": "", "ETHEREUM": "", "DOGE": "", "SOLANA": "️",
+  "CARROT": "", "CARPET": "", "CARTON": "", "CARNIVAL": "",
   
-  "RED": "🔴", "BLUE": "🔵", "GREEN": "🟢", "YELLOW": "🟡",
-  "X": "✖️", "FACEBOOK": "📘", "INSTAGRAM": "📸", "TIKTOK": "🎵",
-  "PYTHON": "🐍", "JAVA": "☕", "RUST": "🦀", "TYPESCRIPT": "📘",
-  "PIANO": "🎹", "KEYBOARD": "⌨️", "MAP": "🗺️", "FLORIDA": "🐊",
+  "RED": "", "BLUE": "", "GREEN": "", "YELLOW": "",
+  "X": "️", "FACEBOOK": "", "INSTAGRAM": "", "TIKTOK": "",
+  "PYTHON": "", "JAVA": "", "RUST": "", "TYPESCRIPT": "",
+  "PIANO": "", "KEYBOARD": "⌨️", "MAP": "️", "FLORIDA": "",
   
-  "CHAIR": "🪑", "TABLE": "🪵", "COUCH": "🛋️", "DESK": "🗄️",
-  "AWS": "☁️", "AZURE": "💧", "GCP": "🔍", "ORACLE": "🔮",
-  "MINECRAFT": "⛏️", "FORTNITE": "🪂", "ROBLOX": "🧱", "TETRIS": "🧩",
-  "POLAR": "🐻‍❄️", "GRIZZLY": "🐻", "PANDA": "🐼", "GUMMY": "🍬",
+  "CHAIR": "", "TABLE": "", "COUCH": "️", "DESK": "️",
+  "AWS": "️", "AZURE": "", "GCP": "", "ORACLE": "",
+  "MINECRAFT": "️", "FORTNITE": "", "ROBLOX": "", "TETRIS": "",
+  "POLAR": "‍️", "GRIZZLY": "", "PANDA": "", "GUMMY": "",
   
-  "MAC": "💻", "PAD": "📱", "WATCH": "⌚", "VISION": "🥽",
-  "LIMA": "🫘", "PINTO": "🫘", "BLACK": "🕳️", "COFFEE": "☕",
-  "CIRCLE": "⭕", "SQUARE": "🟩", "TRIANGLE": "🔺", "HEXAGON": "⬡",
-  "MIND": "🧠", "KEYS": "🔑", "WALLET": "💳", "PATIENCE": "⏳",
+  "MAC": "", "PAD": "", "WATCH": "⌚", "VISION": "",
+  "LIMA": "", "PINTO": "", "BLACK": "️", "COFFEE": "",
+  "CIRCLE": "⭕", "SQUARE": "", "TRIANGLE": "", "HEXAGON": "⬡",
+  "MIND": "", "KEYS": "", "WALLET": "", "PATIENCE": "⏳",
   
-  "RAIN": "🌧️", "SNOW": "❄️", "WIND": "💨", "HAIL": "🧊",
-  "MARS": "🔴", "VENUS": "⭐", "JUPITER": "🪐", "SATURN": "🪐",
-  "ROCK": "🎸", "POP": "🎤", "JAZZ": "🎷", "HIPHOP": "🎧",
-  "BOOK": "📖", "LOOK": "👀", "MOON": "🌕", "NOON": "🕛",
+  "RAIN": "️", "SNOW": "️", "WIND": "", "HAIL": "",
+  "MARS": "", "VENUS": "⭐", "JUPITER": "", "SATURN": "",
+  "ROCK": "", "POP": "", "JAZZ": "", "HIPHOP": "",
+  "BOOK": "", "LOOK": "", "MOON": "", "NOON": "",
   
-  "DOG": "🐶", "CAT": "🐱", "BIRD": "🐦", "FISH": "🐟",
-  "BURGER": "🍔", "FRIES": "🍟", "PIZZA": "🍕", "TACO": "🌮",
-  "BATMAN": "🦇", "SUPERMAN": "🦸‍♂️", "FLASH": "⚡", "THOR": "🔨",
-  "SUN": "☀️", "STAR": "⭐", "BULB": "💡", "SMILE": "😊"
+  "DOG": "", "CAT": "", "BIRD": "", "FISH": "",
+  "BURGER": "", "FRIES": "", "PIZZA": "", "TACO": "",
+  "BATMAN": "", "SUPERMAN": "‍️", "FLASH": "", "THOR": "",
+  "SUN": "️", "STAR": "⭐", "BULB": "", "SMILE": ""
 };
 
 const COLORS = {
@@ -213,7 +213,7 @@ export default function ConnectionsPage() {
 
   const handleShare = () => {
     const EMOJIS: Record<Difficulty, string> = {
-      yellow: "🟨", green: "🟩", blue: "🟦", purple: "🟪"
+      yellow: "", green: "", blue: "", purple: ""
     };
     const grid = guessHistory.map(row => row.map(color => EMOJIS[color]).join("")).join("\n");
     const text = `Connect Game\nPuzzle #${puzzleIndex + 1}\n\n${grid}`;
@@ -267,7 +267,7 @@ export default function ConnectionsPage() {
               onClick={() => setIsEasyMode(true)}
               className={`px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${isEasyMode ? 'bg-white dark:bg-zinc-700 shadow-sm text-yellow-600 dark:text-yellow-400' : 'text-zinc-500'}`}
             >
-              Kids Mode 🧸
+              Kids Mode 
             </button>
           </div>
         </div>
@@ -352,7 +352,7 @@ export default function ConnectionsPage() {
                     `}
                   >
                     <div className="flex flex-col items-center gap-1">
-                      {isEasyMode && <span className="text-2xl">{WORD_EMOJIS[word] || "❓"}</span>}
+                      {isEasyMode && <span className="text-2xl">{WORD_EMOJIS[word] || ""}</span>}
                       <span>{word}</span>
                     </div>
                   </motion.button>

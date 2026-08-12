@@ -1035,8 +1035,8 @@ export default function AsteroidsGame() {
         let label = "S";
         if (p.type === "triple") { color = "#a855f7"; label = "3X"; }
         if (p.type === "rapid") { color = "#eab308"; label = "R"; }
-        if (p.type === "life") { color = "#f43f5e"; label = "♥"; }
-        if (p.type === "nuke") { color = "#22c55e"; label = "💣"; }
+        if (p.type === "life") { color = "#f43f5e"; label = ""; }
+        if (p.type === "nuke") { color = "#22c55e"; label = ""; }
 
         ctx.strokeStyle = color;
         ctx.fillStyle = color;
@@ -1392,7 +1392,7 @@ export default function AsteroidsGame() {
                     : "bg-rose-600 hover:bg-rose-500 border border-rose-400 shadow-[0_0_12px_rgba(225,29,72,0.4)]"
                 }`}
               >
-                FIRE 🚀
+                FIRE 
               </button>
               <span className="text-[10px] font-mono font-bold text-zinc-400 bg-zinc-800/90 border border-zinc-700/80 px-2 py-0.5 rounded shadow-sm">
                 Spacebar

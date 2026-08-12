@@ -594,7 +594,7 @@ export default function MemoryMatchDashboard() {
                   
                   {isNewHighScore && (
                     <div className="inline-block bg-yellow-500/15 border border-yellow-500/30 rounded-full px-3.5 py-1 text-[10px] font-black text-yellow-400 uppercase tracking-wider mb-4 animate-pulse">
-                      ★ NEW BEST RECORD ★
+                       NEW BEST RECORD 
                     </div>
                   )}
 

@@ -244,7 +244,7 @@ export default function BmiCalculatorPage() {
                   <div className="grid sm:grid-cols-2 gap-4">
                      <div className={`rounded-xl border p-5 shadow-sm ${result.isHealthy ? 'border-success/30 bg-success/5' : 'border-warning/30 bg-warning/5'}`}>
                         <div className="flex items-center gap-2 mb-3">
-                           <span className="text-xl">{result.isHealthy ? '✅' : '⚖️'}</span>
+                           <span className="text-xl">{result.isHealthy ? '' : '️'}</span>
                            <h3 className="text-sm font-bold text-foreground">Target Weight</h3>
                         </div>
                         <div className="text-xs text-muted-foreground mb-2">Healthy Range:</div>
@@ -254,7 +254,7 @@ export default function BmiCalculatorPage() {
 
                      <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
                         <div className="flex items-center gap-2 mb-3">
-                           <span className="text-xl">📏</span>
+                           <span className="text-xl"></span>
                            <h3 className="text-sm font-bold text-foreground">Ponderal Index</h3>
                         </div>
                         <div className="text-xs text-muted-foreground mb-2">Corpulence Index (kg/m³):</div>

@@ -317,22 +317,22 @@ export default function CountdownTimerPage() {
              <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-4 text-center">Quick Presets</h3>
              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                <button onClick={() => applyPreset(0, 3, 0)} className="rounded-xl border border-border bg-surface p-4 text-center hover:border-primary hover:bg-primary/5 transition-all shadow-sm">
-                  <div className="text-2xl mb-1">☕</div>
+                  <div className="text-2xl mb-1"></div>
                   <div className="font-bold text-foreground">Tea</div>
                   <div className="text-xs text-muted-foreground font-mono mt-1">03:00</div>
                </button>
                <button onClick={() => applyPreset(0, 5, 0)} className="rounded-xl border border-border bg-surface p-4 text-center hover:border-primary hover:bg-primary/5 transition-all shadow-sm">
-                  <div className="text-2xl mb-1">🧘</div>
+                  <div className="text-2xl mb-1"></div>
                   <div className="font-bold text-foreground">Short Break</div>
                   <div className="text-xs text-muted-foreground font-mono mt-1">05:00</div>
                </button>
                <button onClick={() => applyPreset(0, 10, 0)} className="rounded-xl border border-border bg-surface p-4 text-center hover:border-primary hover:bg-primary/5 transition-all shadow-sm">
-                  <div className="text-2xl mb-1">🥚</div>
+                  <div className="text-2xl mb-1"></div>
                   <div className="font-bold text-foreground">Boil Egg</div>
                   <div className="text-xs text-muted-foreground font-mono mt-1">10:00</div>
                </button>
                <button onClick={() => applyPreset(0, 25, 0)} className="rounded-xl border border-border bg-surface p-4 text-center hover:border-primary hover:bg-primary/5 transition-all shadow-sm">
-                  <div className="text-2xl mb-1">🍅</div>
+                  <div className="text-2xl mb-1"></div>
                   <div className="font-bold text-foreground">Pomodoro</div>
                   <div className="text-xs text-muted-foreground font-mono mt-1">25:00</div>
                </button>

@@ -70,10 +70,15 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script id="theme-script" dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          id="theme-script"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: themeScript }}
+        />
         <script
           id="json-ld"
           type="application/ld+json"
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>

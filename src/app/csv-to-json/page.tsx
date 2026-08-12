@@ -599,7 +599,7 @@ export default function CsvToJsonPage() {
                       }}
                       className="text-cyan-600 dark:text-cyan-400 hover:text-danger ml-1 font-bold bg-transparent border-0 cursor-pointer p-0 focus:outline-none"
                     >
-                      ✕
+                      
                     </button>
                   </div>
                 )}

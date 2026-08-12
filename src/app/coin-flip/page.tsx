@@ -287,10 +287,10 @@ export default function CoinFlipPage() {
                   result === "Girl" ? "text-rose-500" :
                   result === "Heads" ? "text-yellow-600" : "text-slate-500"
                 }`}>
-                  {result === "Boy" && "👦"}
-                  {result === "Girl" && "👧"}
-                  {result === "Heads" && "🪙"}
-                  {result === "Tails" && "🪙"}
+                  {result === "Boy" && ""}
+                  {result === "Girl" && ""}
+                  {result === "Heads" && ""}
+                  {result === "Tails" && ""}
                   {result}!
                 </p>
               </div>
@@ -336,7 +336,7 @@ export default function CoinFlipPage() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                👦&👧 Boy & Girl
+                & Boy & Girl
               </button>
               <button
                 disabled={isFlipping}
@@ -350,7 +350,7 @@ export default function CoinFlipPage() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                🪙 Classic Coin
+                 Classic Coin
               </button>
             </div>
           </div>
@@ -377,14 +377,14 @@ export default function CoinFlipPage() {
                   {/* Boy Score */}
                   <div className="flex flex-col items-center justify-center p-4 bg-sky-500/10 border border-sky-500/20 rounded-2xl relative overflow-hidden group">
                     <span className="text-[10px] font-black text-sky-600 uppercase tracking-widest mb-1 z-10 flex items-center gap-1">
-                      👦 Boy
+                       Boy
                     </span>
                     <span className="text-4xl font-extrabold text-foreground z-10">{tally.boy}</span>
                   </div>
                   {/* Girl Score */}
                   <div className="flex flex-col items-center justify-center p-4 bg-rose-500/10 border border-rose-500/20 rounded-2xl relative overflow-hidden group">
                     <span className="text-[10px] font-black text-rose-600 uppercase tracking-widest mb-1 z-10 flex items-center gap-1">
-                      👧 Girl
+                       Girl
                     </span>
                     <span className="text-4xl font-extrabold text-foreground z-10">{tally.girl}</span>
                   </div>
@@ -394,14 +394,14 @@ export default function CoinFlipPage() {
                   {/* Heads Score */}
                   <div className="flex flex-col items-center justify-center p-4 bg-amber-500/10 border border-amber-500/20 rounded-2xl relative overflow-hidden group">
                     <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest mb-1 z-10 flex items-center gap-1">
-                      🪙 Heads
+                       Heads
                     </span>
                     <span className="text-4xl font-extrabold text-foreground z-10">{tally.heads}</span>
                   </div>
                   {/* Tails Score */}
                   <div className="flex flex-col items-center justify-center p-4 bg-slate-500/10 border border-slate-500/20 rounded-2xl relative overflow-hidden group">
                     <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1 z-10 flex items-center gap-1">
-                      🪙 Tails
+                       Tails
                     </span>
                     <span className="text-4xl font-extrabold text-foreground z-10">{tally.tails}</span>
                   </div>
@@ -443,9 +443,9 @@ export default function CoinFlipPage() {
                           isHeads ? "bg-amber-500/10 border-amber-500/20 text-amber-600" :
                           "bg-slate-500/10 border-slate-500/20 text-slate-600"
                         }`}>
-                          {isBoy && "👦"}
-                          {isGirl && "👧"}
-                          {(isHeads || item.result === "Tails") && "🪙"}
+                          {isBoy && ""}
+                          {isGirl && ""}
+                          {(isHeads || item.result === "Tails") && ""}
                         </span>
                         <div>
                           <p className="font-bold text-foreground">

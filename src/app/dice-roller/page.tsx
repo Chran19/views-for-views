@@ -389,7 +389,7 @@ export default function DiceRollerPage() {
                   {/* Theme Customizer Card */}
                   <div className="bg-card border border-border rounded-3xl p-6 shadow-sm flex flex-col gap-4">
                      <h3 className="font-black text-foreground text-xs uppercase tracking-wider flex items-center gap-2">
-                        🎨 Table & Dice Theme
+                         Table & Dice Theme
                      </h3>
                      <p className="text-[10px] text-muted-foreground leading-relaxed">Customize the felt board style, accent highlights, and 3D dice colors:</p>
 

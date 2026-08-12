@@ -4,7 +4,7 @@ import { tools } from "@/lib/tools";
 export default function NotFound() {
   return (
     <main className="mx-auto flex min-h-[60vh] max-w-[1200px] flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
-      <div className="mb-6 text-7xl">🔍</div>
+      <div className="mb-6 text-7xl"></div>
       <h1 className="mb-3 text-3xl font-bold text-foreground">
         Page Not Found
       </h1>

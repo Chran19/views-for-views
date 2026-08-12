@@ -235,7 +235,7 @@ export default function HashGeneratorPage() {
                </div>
                {fileName && (
                   <div className="mt-2 px-4 py-2 bg-card border border-border rounded-lg flex items-center gap-2 max-w-xs w-full overflow-hidden">
-                     <span className="text-success text-lg">✓</span>
+                     <span className="text-success text-lg"></span>
                      <span className="text-sm font-mono truncate text-foreground">{fileName}</span>
                   </div>
                )}
