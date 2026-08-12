@@ -13,11 +13,11 @@ export interface ScoringConfig {
 export const DEFAULT_SCORING_CONFIG: ScoringConfig = {
   guessAttemptPoints: [1000, 800, 600, 400, 200, 100],
   distanceThresholds: [
-    { maxKm: 25, points: 1000, label: "🎯 Bullseye!" },
-    { maxKm: 100, points: 850, label: "✨ Very Close!" },
-    { maxKm: 500, points: 650, label: "👍 Good Guess" },
-    { maxKm: 1000, points: 400, label: "🧭 In the Vicinity" },
-    { maxKm: Infinity, points: 150, label: "🗺️ Keep Exploring" },
+    { maxKm: 25, points: 1000, label: " Bullseye!" },
+    { maxKm: 100, points: 850, label: " Very Close!" },
+    { maxKm: 500, points: 650, label: " Good Guess" },
+    { maxKm: 1000, points: 400, label: " In the Vicinity" },
+    { maxKm: Infinity, points: 150, label: "️ Keep Exploring" },
   ],
   speedBonusMaxSeconds: 15,
   maxSpeedBonusPoints: 250,

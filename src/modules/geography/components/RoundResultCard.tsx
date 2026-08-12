@@ -79,17 +79,17 @@ export default function RoundResultCard({
       {/* Header Banner */}
       <div className="flex items-center gap-3 mb-4">
         <div
-          className={`flex h-12 w-12 items-center justify-center rounded-2xl border text-2xl shadow-md shrink-0 ${
+          className={`flex h-12 w-12 items-center justify-center rounded-2xl border shadow-md shrink-0 ${
             isWon
               ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-              : "border-amber-500/30 bg-amber-500/10 text-amber-400"
+              : "border-indigo-500/30 bg-indigo-500/10 text-indigo-400"
           }`}
         >
-          {isWon ? "🏆" : "🧭"}
+          {isWon ? <Trophy className="h-6 w-6 text-emerald-400" /> : <Compass className="h-6 w-6 text-indigo-400" />}
         </div>
         <div>
           <h3 className="text-xl font-black tracking-tight text-foreground">
-            {isWon ? "Fantastic Job!" : "Round Concluded!"}
+            {isWon ? "Correct!" : "Round Concluded"}
           </h3>
           <p className="text-xs text-muted-foreground">
             {isWon
@@ -103,7 +103,9 @@ export default function RoundResultCard({
       <div className="rounded-2xl border border-border bg-muted/40 p-4 transition-all">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="text-3xl drop-shadow-sm">{targetEntity.flagEmoji}</span>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
+              <MapPin className="h-5 w-5" />
+            </div>
             <div>
               <h4 className="text-lg font-black text-foreground">{targetEntity.name}</h4>
               <p className="text-xs text-muted-foreground">

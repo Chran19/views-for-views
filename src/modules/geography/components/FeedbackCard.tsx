@@ -67,7 +67,7 @@ export default function FeedbackCard({
 
           {/* Direction Bearing Arrow */}
           <div className="flex items-center gap-1.5 rounded-lg border border-border bg-muted/50 px-2.5 py-1 text-xs font-bold text-foreground">
-            <span className="text-base leading-none">{feedback.directionArrow}</span>
+            <Compass className="h-3.5 w-3.5 text-indigo-400" />
             <span>{feedback.directionText}</span>
           </div>
 

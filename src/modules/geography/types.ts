@@ -17,7 +17,8 @@ export type Continent =
   | "North America"
   | "South America"
   | "Oceania"
-  | "Antarctica";
+  | "Antarctica"
+  | "Global";
 
 export interface GeoJsonGeometry {
   type: "Polygon" | "MultiPolygon";

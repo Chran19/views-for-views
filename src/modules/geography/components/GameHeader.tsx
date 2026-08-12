@@ -32,19 +32,17 @@ export default function GameHeader({
   const getModeLabel = () => {
     switch (mode) {
       case "guess-map":
-        return "Guess From Map";
+        return "Guess Region";
       case "find-map":
         return "Find On Map";
+      case "name-all":
+        return "Name All (Fill Map)";
       case "shape-quiz":
         return "Shape Silhouette";
       case "daily":
         return "Daily Challenge";
       case "speed-run":
         return "Speed Run 60s";
-      case "continent":
-        return "Continent Mode";
-      case "regional":
-        return "Regional Mode";
       default:
         return "Geography Game";
     }

@@ -18,7 +18,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Arunachal Pradesh is an Indian state or union territory."
     ],
@@ -3049,7 +3049,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Assam is an Indian state or union territory."
     ],
@@ -6296,7 +6296,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Chandigarh is an Indian state or union territory."
     ],
@@ -6419,7 +6419,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Karnataka is an Indian state or union territory."
     ],
@@ -11846,7 +11846,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Manipur is an Indian state or union territory."
     ],
@@ -12973,7 +12973,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Meghalaya is an Indian state or union territory."
     ],
@@ -14296,7 +14296,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Mizoram is an Indian state or union territory."
     ],
@@ -15551,7 +15551,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Nagaland is an Indian state or union territory."
     ],
@@ -16738,7 +16738,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Punjab is an Indian state or union territory."
     ],
@@ -18897,7 +18897,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Rajasthan is an Indian state or union territory."
     ],
@@ -24740,7 +24740,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Sikkim is an Indian state or union territory."
     ],
@@ -25363,7 +25363,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Tripura is an Indian state or union territory."
     ],
@@ -26386,7 +26386,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Uttarakhand is an Indian state or union territory."
     ],
@@ -28381,7 +28381,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Telangana is an Indian state or union territory."
     ],
@@ -31520,7 +31520,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Bihar is an Indian state or union territory."
     ],
@@ -34819,7 +34819,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Kerala is an Indian state or union territory."
     ],
@@ -36708,7 +36708,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Madhya Pradesh is an Indian state or union territory."
     ],
@@ -45325,7 +45325,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Andaman & Nicobar is an Indian state or union territory."
     ],
@@ -48646,7 +48646,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Gujarat is an Indian state or union territory."
     ],
@@ -53841,7 +53841,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Lakshadweep is an Indian state or union territory."
     ],
@@ -53908,7 +53908,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Odisha is an Indian state or union territory."
     ],
@@ -57883,7 +57883,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Dadra and Nagar Haveli and Daman and Diu is an Indian state or union territory."
     ],
@@ -58300,7 +58300,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Ladakh is an Indian state or union territory."
     ],
@@ -61907,7 +61907,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Jammu & Kashmir is an Indian state or union territory."
     ],
@@ -63630,7 +63630,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Chhattisgarh is an Indian state or union territory."
     ],
@@ -67793,7 +67793,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Delhi is an Indian state or union territory."
     ],
@@ -68148,7 +68148,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Goa is an Indian state or union territory."
     ],
@@ -68679,7 +68679,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Haryana is an Indian state or union territory."
     ],
@@ -71850,7 +71850,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Himachal Pradesh is an Indian state or union territory."
     ],
@@ -73905,7 +73905,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Jharkhand is an Indian state or union territory."
     ],
@@ -77304,7 +77304,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Tamil Nadu is an Indian state or union territory."
     ],
@@ -80931,7 +80931,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Uttar Pradesh is an Indian state or union territory."
     ],
@@ -87776,7 +87776,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "West Bengal is an Indian state or union territory."
     ],
@@ -95109,7 +95109,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Andhra Pradesh is an Indian state or union territory."
     ],
@@ -100850,7 +100850,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Puducherry is an Indian state or union territory."
     ],
@@ -101489,7 +101489,7 @@ export const INDIA_STATES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇮🇳",
+    "flagEmoji": "",
     "facts": [
       "Maharashtra is an Indian state or union territory."
     ],

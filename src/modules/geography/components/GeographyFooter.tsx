@@ -87,10 +87,10 @@ export default function GeographyFooter() {
             </h4>
             <ul className="space-y-1.5 text-xs">
               <li>
-                <span className="text-emerald-400">✓ 100% Client-Side Privacy</span>
+                <span className="text-emerald-400"> 100% Client-Side Privacy</span>
               </li>
               <li>
-                <span className="text-slate-400">✓ Zero Account Required</span>
+                <span className="text-slate-400"> Zero Account Required</span>
               </li>
               <li>
                 <Link href="/privacy-policy" className="hover:text-white transition-colors">

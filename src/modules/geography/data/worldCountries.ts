@@ -17,7 +17,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Fiji is a geographic country/territory."
     ],
@@ -141,7 +141,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Tanzania is a geographic country/territory."
     ],
@@ -375,7 +375,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "W. Sahara is a geographic country/territory."
     ],
@@ -525,7 +525,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Canada is a geographic country/territory."
     ],
@@ -3845,7 +3845,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "United States of America is a geographic country/territory."
     ],
@@ -5693,7 +5693,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Kazakhstan is a geographic country/territory."
     ],
@@ -6179,7 +6179,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Uzbekistan is a geographic country/territory."
     ],
@@ -6433,7 +6433,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Papua New Guinea is a geographic country/territory."
     ],
@@ -6809,7 +6809,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Indonesia is a geographic country/territory."
     ],
@@ -7897,7 +7897,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Argentina is a geographic country/territory."
     ],
@@ -8425,7 +8425,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Chile is a geographic country/territory."
     ],
@@ -8921,7 +8921,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Dem. Rep. Congo is a geographic country/territory."
     ],
@@ -9447,7 +9447,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Somalia is a geographic country/territory."
     ],
@@ -9629,7 +9629,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Kenya is a geographic country/territory."
     ],
@@ -9815,7 +9815,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Sudan is a geographic country/territory."
     ],
@@ -10177,7 +10177,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Chad is a geographic country/territory."
     ],
@@ -10447,7 +10447,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Haiti is a geographic country/territory."
     ],
@@ -10569,7 +10569,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Dominican Rep. is a geographic country/territory."
     ],
@@ -10711,7 +10711,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Russia is a geographic country/territory."
     ],
@@ -13235,7 +13235,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Bahamas is a geographic country/territory."
     ],
@@ -13367,7 +13367,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Falkland Is. is a geographic country/territory."
     ],
@@ -13445,7 +13445,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Norway is a geographic country/territory."
     ],
@@ -13849,7 +13849,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Greenland is a geographic country/territory."
     ],
@@ -14415,7 +14415,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Fr. S. Antarctic Lands is a geographic country/territory."
     ],
@@ -14489,7 +14489,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Timor-Leste is a geographic country/territory."
     ],
@@ -14571,7 +14571,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "South Africa is a geographic country/territory."
     ],
@@ -14987,7 +14987,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Lesotho is a geographic country/territory."
     ],
@@ -15073,7 +15073,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Mexico is a geographic country/territory."
     ],
@@ -15791,7 +15791,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Uruguay is a geographic country/territory."
     ],
@@ -15913,7 +15913,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Brazil is a geographic country/territory."
     ],
@@ -16763,7 +16763,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Bolivia is a geographic country/territory."
     ],
@@ -17041,7 +17041,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Peru is a geographic country/territory."
     ],
@@ -17383,7 +17383,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Colombia is a geographic country/territory."
     ],
@@ -17821,7 +17821,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Panama is a geographic country/territory."
     ],
@@ -18067,7 +18067,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Costa Rica is a geographic country/territory."
     ],
@@ -18249,7 +18249,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Nicaragua is a geographic country/territory."
     ],
@@ -18495,7 +18495,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Honduras is a geographic country/territory."
     ],
@@ -18761,7 +18761,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "El Salvador is a geographic country/territory."
     ],
@@ -18879,7 +18879,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Guatemala is a geographic country/territory."
     ],
@@ -19057,7 +19057,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Belize is a geographic country/territory."
     ],
@@ -19175,7 +19175,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Venezuela is a geographic country/territory."
     ],
@@ -19581,7 +19581,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Guyana is a geographic country/territory."
     ],
@@ -19779,7 +19779,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Suriname is a geographic country/territory."
     ],
@@ -19921,7 +19921,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "France is a geographic country/territory."
     ],
@@ -20265,7 +20265,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Ecuador is a geographic country/territory."
     ],
@@ -20435,7 +20435,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Puerto Rico is a geographic country/territory."
     ],
@@ -20509,7 +20509,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Jamaica is a geographic country/territory."
     ],
@@ -20591,7 +20591,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Cuba is a geographic country/territory."
     ],
@@ -20797,7 +20797,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Zimbabwe is a geographic country/territory."
     ],
@@ -20983,7 +20983,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Botswana is a geographic country/territory."
     ],
@@ -21181,7 +21181,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Namibia is a geographic country/territory."
     ],
@@ -21395,7 +21395,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Senegal is a geographic country/territory."
     ],
@@ -21609,7 +21609,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Mali is a geographic country/territory."
     ],
@@ -21951,7 +21951,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Mauritania is a geographic country/territory."
     ],
@@ -22145,7 +22145,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Benin is a geographic country/territory."
     ],
@@ -22283,7 +22283,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Niger is a geographic country/territory."
     ],
@@ -22553,7 +22553,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Nigeria is a geographic country/territory."
     ],
@@ -22823,7 +22823,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Cameroon is a geographic country/territory."
     ],
@@ -23105,7 +23105,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Togo is a geographic country/territory."
     ],
@@ -23219,7 +23219,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Ghana is a geographic country/territory."
     ],
@@ -23357,7 +23357,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Côte d'Ivoire is a geographic country/territory."
     ],
@@ -23579,7 +23579,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Guinea is a geographic country/territory."
     ],
@@ -23897,7 +23897,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Guinea-Bissau is a geographic country/territory."
     ],
@@ -24011,7 +24011,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Liberia is a geographic country/territory."
     ],
@@ -24157,7 +24157,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Sierra Leone is a geographic country/territory."
     ],
@@ -24283,7 +24283,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Burkina Faso is a geographic country/territory."
     ],
@@ -24477,7 +24477,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Central African Rep. is a geographic country/territory."
     ],
@@ -24763,7 +24763,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Congo is a geographic country/territory."
     ],
@@ -24997,7 +24997,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Gabon is a geographic country/territory."
     ],
@@ -25159,7 +25159,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Eq. Guinea is a geographic country/territory."
     ],
@@ -25225,7 +25225,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Zambia is a geographic country/territory."
     ],
@@ -25507,7 +25507,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Malawi is a geographic country/territory."
     ],
@@ -25657,7 +25657,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Mozambique is a geographic country/territory."
     ],
@@ -26003,7 +26003,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "eSwatini is a geographic country/territory."
     ],
@@ -26085,7 +26085,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Angola is a geographic country/territory."
     ],
@@ -26429,7 +26429,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Burundi is a geographic country/territory."
     ],
@@ -26519,7 +26519,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Israel is a geographic country/territory."
     ],
@@ -26653,7 +26653,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Lebanon is a geographic country/territory."
     ],
@@ -26735,7 +26735,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Madagascar is a geographic country/territory."
     ],
@@ -26969,7 +26969,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Palestine is a geographic country/territory."
     ],
@@ -27043,7 +27043,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Gambia is a geographic country/territory."
     ],
@@ -27145,7 +27145,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Tunisia is a geographic country/territory."
     ],
@@ -27307,7 +27307,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Algeria is a geographic country/territory."
     ],
@@ -27593,7 +27593,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Jordan is a geographic country/territory."
     ],
@@ -27707,7 +27707,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "United Arab Emirates is a geographic country/territory."
     ],
@@ -27833,7 +27833,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Qatar is a geographic country/territory."
     ],
@@ -27907,7 +27907,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Kuwait is a geographic country/territory."
     ],
@@ -27981,7 +27981,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Iraq is a geographic country/territory."
     ],
@@ -28139,7 +28139,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Oman is a geographic country/territory."
     ],
@@ -28371,7 +28371,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Vanuatu is a geographic country/territory."
     ],
@@ -28463,7 +28463,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Cambodia is a geographic country/territory."
     ],
@@ -28569,7 +28569,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Thailand is a geographic country/territory."
     ],
@@ -28863,7 +28863,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Laos is a geographic country/territory."
     ],
@@ -29049,7 +29049,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Myanmar is a geographic country/territory."
     ],
@@ -29367,7 +29367,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Vietnam is a geographic country/territory."
     ],
@@ -29581,7 +29581,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "North Korea is a geographic country/territory."
     ],
@@ -29813,7 +29813,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "South Korea is a geographic country/territory."
     ],
@@ -29927,7 +29927,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Mongolia is a geographic country/territory."
     ],
@@ -30265,7 +30265,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "India is a geographic country/territory."
     ],
@@ -30847,7 +30847,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Bangladesh is a geographic country/territory."
     ],
@@ -31029,7 +31029,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Bhutan is a geographic country/territory."
     ],
@@ -31119,7 +31119,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Nepal is a geographic country/territory."
     ],
@@ -31249,7 +31249,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Pakistan is a geographic country/territory."
     ],
@@ -31551,7 +31551,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Afghanistan is a geographic country/territory."
     ],
@@ -31865,7 +31865,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Tajikistan is a geographic country/territory."
     ],
@@ -32067,7 +32067,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Kyrgyzstan is a geographic country/territory."
     ],
@@ -32245,7 +32245,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Turkmenistan is a geographic country/territory."
     ],
@@ -32499,7 +32499,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Iran is a geographic country/territory."
     ],
@@ -32837,7 +32837,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Syria is a geographic country/territory."
     ],
@@ -32983,7 +32983,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Armenia is a geographic country/territory."
     ],
@@ -33101,7 +33101,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Sweden is a geographic country/territory."
     ],
@@ -33299,7 +33299,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Belarus is a geographic country/territory."
     ],
@@ -33513,7 +33513,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Ukraine is a geographic country/territory."
     ],
@@ -33923,7 +33923,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Poland is a geographic country/territory."
     ],
@@ -34141,7 +34141,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Austria is a geographic country/territory."
     ],
@@ -34327,7 +34327,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Hungary is a geographic country/territory."
     ],
@@ -34489,7 +34489,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Moldova is a geographic country/territory."
     ],
@@ -34635,7 +34635,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Romania is a geographic country/territory."
     ],
@@ -34849,7 +34849,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Lithuania is a geographic country/territory."
     ],
@@ -34963,7 +34963,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Latvia is a geographic country/territory."
     ],
@@ -35089,7 +35089,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Estonia is a geographic country/territory."
     ],
@@ -35195,7 +35195,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Germany is a geographic country/territory."
     ],
@@ -35465,7 +35465,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Bulgaria is a geographic country/territory."
     ],
@@ -35615,7 +35615,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Greece is a geographic country/territory."
     ],
@@ -35875,7 +35875,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Turkey is a geographic country/territory."
     ],
@@ -36187,7 +36187,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Albania is a geographic country/territory."
     ],
@@ -36313,7 +36313,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Croatia is a geographic country/territory."
     ],
@@ -36519,7 +36519,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Switzerland is a geographic country/territory."
     ],
@@ -36653,7 +36653,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Luxembourg is a geographic country/territory."
     ],
@@ -36719,7 +36719,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Belgium is a geographic country/territory."
     ],
@@ -36817,7 +36817,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Netherlands is a geographic country/territory."
     ],
@@ -36911,7 +36911,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Portugal is a geographic country/territory."
     ],
@@ -37081,7 +37081,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Spain is a geographic country/territory."
     ],
@@ -37323,7 +37323,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Ireland is a geographic country/territory."
     ],
@@ -37413,7 +37413,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "New Caledonia is a geographic country/territory."
     ],
@@ -37503,7 +37503,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Solomon Is. is a geographic country/territory."
     ],
@@ -37707,7 +37707,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "New Zealand is a geographic country/territory."
     ],
@@ -38015,7 +38015,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Australia is a geographic country/territory."
     ],
@@ -39023,7 +39023,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Sri Lanka is a geographic country/territory."
     ],
@@ -39101,7 +39101,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "China is a geographic country/territory."
     ],
@@ -40105,7 +40105,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Taiwan is a geographic country/territory."
     ],
@@ -40179,7 +40179,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Italy is a geographic country/territory."
     ],
@@ -40575,7 +40575,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Denmark is a geographic country/territory."
     ],
@@ -40715,7 +40715,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "United Kingdom is a geographic country/territory."
     ],
@@ -40983,7 +40983,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Iceland is a geographic country/territory."
     ],
@@ -41101,7 +41101,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Azerbaijan is a geographic country/territory."
     ],
@@ -41321,7 +41321,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Georgia is a geographic country/territory."
     ],
@@ -41455,7 +41455,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Philippines is a geographic country/territory."
     ],
@@ -41959,7 +41959,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Malaysia is a geographic country/territory."
     ],
@@ -42251,7 +42251,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Brunei is a geographic country/territory."
     ],
@@ -42321,7 +42321,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Slovenia is a geographic country/territory."
     ],
@@ -42431,7 +42431,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Finland is a geographic country/territory."
     ],
@@ -42621,7 +42621,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Slovakia is a geographic country/territory."
     ],
@@ -42791,7 +42791,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Czechia is a geographic country/territory."
     ],
@@ -42969,7 +42969,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Eritrea is a geographic country/territory."
     ],
@@ -43119,7 +43119,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Japan is a geographic country/territory."
     ],
@@ -43427,7 +43427,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Paraguay is a geographic country/territory."
     ],
@@ -43597,7 +43597,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Yemen is a geographic country/territory."
     ],
@@ -43811,7 +43811,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Saudi Arabia is a geographic country/territory."
     ],
@@ -44153,7 +44153,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Antarctica is a geographic country/territory."
     ],
@@ -46833,7 +46833,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "N. Cyprus is a geographic country/territory."
     ],
@@ -46935,7 +46935,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Cyprus is a geographic country/territory."
     ],
@@ -47033,7 +47033,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Morocco is a geographic country/territory."
     ],
@@ -47323,7 +47323,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Egypt is a geographic country/territory."
     ],
@@ -47533,7 +47533,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Libya is a geographic country/territory."
     ],
@@ -47795,7 +47795,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Ethiopia is a geographic country/territory."
     ],
@@ -48069,7 +48069,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Djibouti is a geographic country/territory."
     ],
@@ -48167,7 +48167,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Somaliland is a geographic country/territory."
     ],
@@ -48301,7 +48301,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Uganda is a geographic country/territory."
     ],
@@ -48447,7 +48447,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Rwanda is a geographic country/territory."
     ],
@@ -48537,7 +48537,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Bosnia and Herz. is a geographic country/territory."
     ],
@@ -48663,7 +48663,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Macedonia is a geographic country/territory."
     ],
@@ -48769,7 +48769,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Serbia is a geographic country/territory."
     ],
@@ -48991,7 +48991,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Montenegro is a geographic country/territory."
     ],
@@ -49101,7 +49101,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Kosovo is a geographic country/territory."
     ],
@@ -49223,7 +49223,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "Trinidad and Tobago is a geographic country/territory."
     ],
@@ -49293,7 +49293,7 @@ export const WORLD_COUNTRIES: GeographicEntity[] = [
     "areaSqKm": 100000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🌍",
+    "flagEmoji": "",
     "facts": [
       "S. Sudan is a geographic country/territory."
     ],

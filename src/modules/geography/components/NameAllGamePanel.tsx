@@ -96,7 +96,7 @@ export default function NameAllGamePanel({
   };
 
   const handleShare = async () => {
-    const shareText = `🗺️ I named ${namedCount}/${totalCount} ${entityNounPlural} (${percentage}%) in ${formatTime(
+    const shareText = `️ I named ${namedCount}/${totalCount} ${entityNounPlural} (${percentage}%) in ${formatTime(
       elapsedSeconds
     )} on Kaizer Geography!\nhttps://kaizer.page/geography`;
 
@@ -195,7 +195,9 @@ export default function NameAllGamePanel({
         /* Completed or Given Up Summary */
         <div className="rounded-2xl border border-border bg-muted/40 p-4 space-y-3 animate-in fade-in zoom-in-95 duration-200">
           <div className="flex items-center gap-2.5">
-            <div className="text-2xl">{isCompleted ? "🏆" : "📋"}</div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
+              {isCompleted ? <Trophy className="h-5 w-5 text-emerald-400" /> : <RotateCcw className="h-5 w-5" />}
+            </div>
             <div>
               <h4 className="text-base font-black text-foreground">
                 {isCompleted ? "Mastery Achieved!" : "Quiz Ended"}
@@ -252,7 +254,7 @@ export default function NameAllGamePanel({
                     : "bg-muted/40 text-muted-foreground/60"
                 }`}
               >
-                <span>{isNamed ? "✓" : isMissed ? "✗" : "•"}</span>
+                <span>{isNamed ? "" : isMissed ? "" : "•"}</span>
                 <span className="truncate">
                   {isNamed || isMissed ? entity.name : "--------"}
                 </span>

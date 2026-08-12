@@ -298,7 +298,7 @@ export default function GeographyGameContainer({
                   : "border border-border bg-muted/30 text-foreground hover:bg-muted"
               }`}
             >
-              <span>🌍</span>
+              <Globe className="h-3.5 w-3.5" />
               <span>World Countries</span>
             </button>
 
@@ -310,7 +310,7 @@ export default function GeographyGameContainer({
                   : "border border-border bg-muted/30 text-foreground hover:bg-muted"
               }`}
             >
-              <span>🇺🇸</span>
+              <Map className="h-3.5 w-3.5" />
               <span>US States (50)</span>
             </button>
 
@@ -322,7 +322,7 @@ export default function GeographyGameContainer({
                   : "border border-border bg-muted/30 text-foreground hover:bg-muted"
               }`}
             >
-              <span>🇮🇳</span>
+              <MapPin className="h-3.5 w-3.5" />
               <span>India States (36)</span>
             </button>
           </div>
@@ -357,7 +357,7 @@ export default function GeographyGameContainer({
             }`}
           >
             <Globe className="h-3.5 w-3.5" />
-            <span>🗺️ Guess Region</span>
+            <span>Guess Region</span>
           </button>
 
           <button
@@ -369,7 +369,7 @@ export default function GeographyGameContainer({
             }`}
           >
             <Map className="h-3.5 w-3.5" />
-            <span>📍 Find on Map</span>
+            <span>Find on Map</span>
           </button>
 
           <button
@@ -381,7 +381,7 @@ export default function GeographyGameContainer({
             }`}
           >
             <Edit3 className="h-3.5 w-3.5" />
-            <span>📝 Name All (Fill Map)</span>
+            <span>Name All (Fill Map)</span>
           </button>
 
           <button
@@ -393,7 +393,7 @@ export default function GeographyGameContainer({
             }`}
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span>🔷 Shape Quiz</span>
+            <span>Shape Quiz</span>
           </button>
         </div>
       </div>
@@ -514,7 +514,7 @@ export default function GeographyGameContainer({
                 <div className="flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs font-semibold text-amber-300 animate-in fade-in zoom-in-95 duration-200">
                   <Sparkles className="h-4 w-4 shrink-0" />
                   <span>
-                    💡 Capital: <strong>{targetEntity.capital}</strong> • Starts with: <strong>{targetEntity.name[0]}</strong>
+                     Capital: <strong>{targetEntity.capital}</strong> • Starts with: <strong>{targetEntity.name[0]}</strong>
                   </span>
                 </div>
               )}
@@ -533,7 +533,7 @@ export default function GeographyGameContainer({
                       onClick={handleRevealHint}
                       className="self-start text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1"
                     >
-                      <span>💡 Need a hint? (-50 pts)</span>
+                      <span> Need a hint? (-50 pts)</span>
                     </button>
                   )}
                 </div>

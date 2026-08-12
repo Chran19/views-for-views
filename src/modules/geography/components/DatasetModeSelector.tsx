@@ -3,7 +3,7 @@
 import React from "react";
 import { DatasetId, GameMode, Continent, DifficultyLevel } from "../types";
 import { DATASETS, getAllDatasets } from "../data/registry";
-import { Globe, Map, Sparkles, Flame, Zap, Compass, Filter } from "lucide-react";
+import { Globe, Map, Sparkles, Flame, Zap, Compass, Filter, Layers } from "lucide-react";
 
 interface DatasetModeSelectorProps {
   selectedDatasetId: DatasetId;
@@ -42,17 +42,17 @@ export default function DatasetModeSelector({
       desc: "Given a name, pinpoint it accurately on the interactive map canvas.",
     },
     {
+      id: "name-all",
+      name: "Name All (Fill Map)",
+      icon: <Layers className="h-4 w-4" />,
+      desc: "Type all states or countries from memory to color the whole map green.",
+      badge: "Popular",
+    },
+    {
       id: "shape-quiz",
       name: "Shape Silhouette",
       icon: <Sparkles className="h-4 w-4" />,
       desc: "Identify the region purely from its isolated perimeter outline.",
-    },
-    {
-      id: "daily",
-      name: "Daily Challenge",
-      icon: <Flame className="h-4 w-4" />,
-      desc: "One global mystery puzzle each day with streaks & shareable emoji grids.",
-      badge: "Popular",
     },
     {
       id: "speed-run",
@@ -60,12 +60,6 @@ export default function DatasetModeSelector({
       icon: <Zap className="h-4 w-4" />,
       desc: "Race against a 60-second timer to score maximum points.",
       badge: "Fast",
-    },
-    {
-      id: "continent",
-      name: "Continent Mode",
-      icon: <Compass className="h-4 w-4" />,
-      desc: "Filter gameplay exclusively to a specific continent of your choice.",
     },
   ];
 
@@ -104,7 +98,7 @@ export default function DatasetModeSelector({
               >
                 <div className="flex items-center gap-2">
                   <span className="text-xl">
-                    {d.id === "world-countries" ? "🌍" : d.id === "us-states" ? "🇺🇸" : "🇮🇳"}
+                    {d.id === "world-countries" ? "" : d.id === "us-states" ? "" : ""}
                   </span>
                   <span className="text-sm font-bold text-foreground">{d.title}</span>
                 </div>

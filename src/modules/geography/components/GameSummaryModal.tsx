@@ -97,7 +97,7 @@ export default function GameSummaryModal({
                 : "border-rose-500/30 bg-rose-500/10 text-rose-400"
             }`}
           >
-            {isWon ? "🏆" : "🧭"}
+            {isWon ? "" : ""}
           </div>
 
           <h3 className="text-2xl font-black tracking-tight text-foreground sm:text-3xl">

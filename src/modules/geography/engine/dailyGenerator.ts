@@ -85,16 +85,16 @@ export function formatDailyShareText(
   const attemptCount = isWon ? guesses.length : "X";
 
   const rows = guesses.map((g) => {
-    if (g.isCorrect) return "🟩 🎯 Found!";
-    if (g.proximityPercentage >= 80) return `🟨 ${g.directionArrow} ${g.distanceKm}km`;
-    if (g.proximityPercentage >= 50) return `🟧 ${g.directionArrow} ${g.distanceKm}km`;
-    return `🟥 ${g.directionArrow} ${g.distanceKm}km`;
+    if (g.isCorrect) return "  Found!";
+    if (g.proximityPercentage >= 80) return ` ${g.directionArrow} ${g.distanceKm}km`;
+    if (g.proximityPercentage >= 50) return ` ${g.directionArrow} ${g.distanceKm}km`;
+    return ` ${g.directionArrow} ${g.distanceKm}km`;
   });
 
   return [
-    `🌍 GeoGame Daily #${puzzleNumber} (${dateKey})`,
-    `Score: ${attemptCount}/${maxAttempts} ${isWon ? "🏆" : "❌"}`,
-    ...(streak > 0 ? [`🔥 Streak: ${streak} day${streak > 1 ? "s" : ""}`] : []),
+    ` GeoGame Daily #${puzzleNumber} (${dateKey})`,
+    `Score: ${attemptCount}/${maxAttempts} ${isWon ? "" : ""}`,
+    ...(streak > 0 ? [` Streak: ${streak} day${streak > 1 ? "s" : ""}`] : []),
     "",
     ...rows,
     "",

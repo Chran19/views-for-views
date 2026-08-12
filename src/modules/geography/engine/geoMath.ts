@@ -6,7 +6,7 @@
 export interface BearingResult {
   degrees: number;
   cardinal: "N" | "NE" | "E" | "SE" | "S" | "SW" | "W" | "NW";
-  arrow: "⬆" | "↗" | "➡" | "↘" | "⬇" | "↙" | "⬅" | "↖";
+  arrow: string;
 }
 
 const EARTH_RADIUS_KM = 6371;
@@ -70,16 +70,16 @@ export function calculateBearing(
   // Map degrees to 8-point compass
   const cardinals: Array<{
     name: BearingResult["cardinal"];
-    arrow: BearingResult["arrow"];
+    arrow: string;
   }> = [
-    { name: "N", arrow: "⬆" },
-    { name: "NE", arrow: "↗" },
-    { name: "E", arrow: "➡" },
-    { name: "SE", arrow: "↘" },
-    { name: "S", arrow: "⬇" },
-    { name: "SW", arrow: "↙" },
-    { name: "W", arrow: "⬅" },
-    { name: "NW", arrow: "↖" },
+    { name: "N", arrow: "N" },
+    { name: "NE", arrow: "NE" },
+    { name: "E", arrow: "E" },
+    { name: "SE", arrow: "SE" },
+    { name: "S", arrow: "S" },
+    { name: "SW", arrow: "SW" },
+    { name: "W", arrow: "W" },
+    { name: "NW", arrow: "NW" },
   ];
 
   const index = Math.round(degrees / 45) % 8;

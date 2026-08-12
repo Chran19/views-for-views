@@ -18,7 +18,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Alabama is a state/territory of the United States."
     ],
@@ -547,7 +547,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Alaska is a state/territory of the United States."
     ],
@@ -17700,7 +17700,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Arizona is a state/territory of the United States."
     ],
@@ -18203,7 +18203,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Colorado is a state/territory of the United States."
     ],
@@ -18406,7 +18406,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Florida is a state/territory of the United States."
     ],
@@ -20171,7 +20171,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Georgia is a state/territory of the United States."
     ],
@@ -20994,7 +20994,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Indiana is a state/territory of the United States."
     ],
@@ -21685,7 +21685,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Kansas is a state/territory of the United States."
     ],
@@ -22024,7 +22024,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Maine is a state/territory of the United States."
     ],
@@ -23305,7 +23305,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Massachusetts is a state/territory of the United States."
     ],
@@ -23974,7 +23974,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Minnesota is a state/territory of the United States."
     ],
@@ -25025,7 +25025,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "New Jersey is a state/territory of the United States."
     ],
@@ -25468,7 +25468,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "North Carolina is a state/territory of the United States."
     ],
@@ -26849,7 +26849,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "North Dakota is a state/territory of the United States."
     ],
@@ -27168,7 +27168,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Oklahoma is a state/territory of the United States."
     ],
@@ -27867,7 +27867,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Pennsylvania is a state/territory of the United States."
     ],
@@ -28270,7 +28270,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "South Dakota is a state/territory of the United States."
     ],
@@ -28729,7 +28729,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Texas is a state/territory of the United States."
     ],
@@ -31488,7 +31488,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Wyoming is a state/territory of the United States."
     ],
@@ -31727,7 +31727,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Connecticut is a state/territory of the United States."
     ],
@@ -31990,7 +31990,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Missouri is a state/territory of the United States."
     ],
@@ -32925,7 +32925,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "West Virginia is a state/territory of the United States."
     ],
@@ -33896,7 +33896,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Illinois is a state/territory of the United States."
     ],
@@ -34875,7 +34875,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "New Mexico is a state/territory of the United States."
     ],
@@ -35098,7 +35098,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Arkansas is a state/territory of the United States."
     ],
@@ -35933,7 +35933,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "California is a state/territory of the United States."
     ],
@@ -37554,7 +37554,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Delaware is a state/territory of the United States."
     ],
@@ -37763,7 +37763,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "District of Columbia is a state/territory of the United States."
     ],
@@ -37826,7 +37826,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Hawaii is a state/territory of the United States."
     ],
@@ -38719,7 +38719,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Iowa is a state/territory of the United States."
     ],
@@ -39470,7 +39470,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Kentucky is a state/territory of the United States."
     ],
@@ -40559,7 +40559,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Maryland is a state/territory of the United States."
     ],
@@ -41728,7 +41728,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Michigan is a state/territory of the United States."
     ],
@@ -44125,7 +44125,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Mississippi is a state/territory of the United States."
     ],
@@ -45330,7 +45330,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Montana is a state/territory of the United States."
     ],
@@ -46185,7 +46185,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "New Hampshire is a state/territory of the United States."
     ],
@@ -46572,7 +46572,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "New York is a state/territory of the United States."
     ],
@@ -47681,7 +47681,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Ohio is a state/territory of the United States."
     ],
@@ -48402,7 +48402,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Oregon is a state/territory of the United States."
     ],
@@ -49217,7 +49217,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Tennessee is a state/territory of the United States."
     ],
@@ -49924,7 +49924,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Utah is a state/territory of the United States."
     ],
@@ -50135,7 +50135,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Virginia is a state/territory of the United States."
     ],
@@ -51488,7 +51488,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Washington is a state/territory of the United States."
     ],
@@ -53317,7 +53317,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Wisconsin is a state/territory of the United States."
     ],
@@ -54626,7 +54626,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "American Samoa is a state/territory of the United States."
     ],
@@ -54767,7 +54767,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Guam is a state/territory of the United States."
     ],
@@ -54876,7 +54876,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Commonwealth of the Northern Mariana Islands is a state/territory of the United States."
     ],
@@ -55185,7 +55185,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Nebraska is a state/territory of the United States."
     ],
@@ -55744,7 +55744,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "South Carolina is a state/territory of the United States."
     ],
@@ -56423,7 +56423,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Puerto Rico is a state/territory of the United States."
     ],
@@ -56900,7 +56900,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "United States Virgin Islands is a state/territory of the United States."
     ],
@@ -57093,7 +57093,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Idaho is a state/territory of the United States."
     ],
@@ -58128,7 +58128,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Nevada is a state/territory of the United States."
     ],
@@ -58499,7 +58499,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Vermont is a state/territory of the United States."
     ],
@@ -58898,7 +58898,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Louisiana is a state/territory of the United States."
     ],
@@ -60747,7 +60747,7 @@ export const US_STATES: GeographicEntity[] = [
     "areaSqKm": 150000,
     "neighbors": [],
     "difficulty": "medium",
-    "flagEmoji": "🇺🇸",
+    "flagEmoji": "",
     "facts": [
       "Rhode Island is a state/territory of the United States."
     ],
