@@ -178,14 +178,14 @@ export default function ReverseTextPage() {
         "Reverse Words: Swaps 'Hello World' to 'World Hello' without altering the letters.",
         "Reverse Lines: Turns a list upside down so the bottom item becomes the first.",
         "Reverse Letters in Words: Swaps letters inside each word independently.",
-        "Upside Down Text: Uses complex Unicode mapping to physically flip your letters (🙃).",
+        "Upside Down Text: Uses complex Unicode mapping to physically flip your letters ().",
         "Live Preview: Toggle Auto-Process to watch your text flip in real-time.",
         "File Support: Upload huge .txt files and download the reversed result securely."
       ]}
       faqs={[
         {
           question: "Will reversing text break my emojis?",
-          answer: "In poorly coded tools, yes. Emojis are complex 'surrogate pairs' made of multiple hidden characters. Our tool uses advanced array mapping to safely reverse text while keeping emojis (🔥) perfectly intact."
+          answer: "In poorly coded tools, yes. Emojis are complex 'surrogate pairs' made of multiple hidden characters. Our tool uses advanced array mapping to safely reverse text while keeping emojis () perfectly intact."
         },
         {
           question: "How does Upside Down text work?",
@@ -206,7 +206,7 @@ export default function ReverseTextPage() {
         {/* Settings Panel */}
         <div className="rounded-2xl border border-border bg-card shadow-sm p-5 md:p-6">
            <div className="flex items-center gap-2 mb-4 pb-4 border-b border-border">
-              <span className="text-xl">🔄</span>
+              <span className="text-xl"></span>
               <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Reverse Configuration</h3>
            </div>
            

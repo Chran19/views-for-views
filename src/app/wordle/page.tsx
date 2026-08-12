@@ -230,7 +230,7 @@ export default function WordleClonePage() {
         <div className="w-full max-w-[500px] flex justify-between items-center mb-6 px-4">
           <div className="flex gap-2">
              <button onClick={() => alert("Currently only English (EN) is supported.")} className="bg-zinc-100 dark:bg-zinc-800 px-3 py-1.5 rounded-lg flex items-center gap-2 font-bold text-sm border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-700">
-                🇺🇸 EN
+                 EN
              </button>
              <button onClick={() => alert("Kaizer Premium features coming soon!")} className="bg-zinc-100 dark:bg-zinc-800 p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-700">
                 <Plus className="w-5 h-5 text-zinc-600 dark:text-zinc-300" />

@@ -170,7 +170,7 @@ export default function JsonValidatorPage() {
         <div className="rounded-2xl border border-border bg-card shadow-sm p-4 md:p-6 flex flex-wrap items-center justify-between gap-4">
            <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
-                 <span className="text-xl">🛠️</span>
+                 <span className="text-xl">️</span>
                  <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">JSON Toolset</h3>
               </div>
               <div className="h-6 w-px bg-border mx-2 hidden sm:block"></div>

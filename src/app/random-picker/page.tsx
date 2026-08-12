@@ -184,7 +184,7 @@ export default function RandomPickerPage() {
              {/* Status Text */}
              <div className="mb-4 relative z-10 h-10 flex items-center justify-center">
                <span className={`text-2xl sm:text-3xl font-black uppercase tracking-widest ${winner ? 'text-success animate-bounce' : 'text-foreground'}`}>
-                 {winner ? `🎉 ${winner} 🎉` : spinning ? "Spinning..." : "Ready to Spin!"}
+                 {winner ? ` ${winner} ` : spinning ? "Spinning..." : "Ready to Spin!"}
                </span>
              </div>
 

@@ -94,7 +94,7 @@ export default function Header() {
                     : "text-indigo-400/90 hover:bg-indigo-500/10 hover:text-indigo-400"
                 }`}
               >
-                <span>🌍 Geography</span>
+                <span> Geography</span>
               </Link>
               <Link
                 href="/about"
@@ -327,7 +327,7 @@ export default function Header() {
                 }`}
                 onClick={() => setMobileMenuOpen(false)}
               >
-                🌍 Geography Map Games
+                 Geography Map Games
               </Link>
               <Link
                 href="/about"

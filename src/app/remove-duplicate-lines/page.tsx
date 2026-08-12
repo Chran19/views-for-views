@@ -211,7 +211,7 @@ export default function RemoveDuplicateLinesPage() {
         {/* Settings Panel */}
         <div className="rounded-2xl border border-border bg-card shadow-sm p-5 md:p-6">
            <div className="flex items-center gap-2 mb-4 pb-4 border-b border-border">
-              <span className="text-xl">⚙️</span>
+              <span className="text-xl">️</span>
               <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Deduplication Rules</h3>
            </div>
            
@@ -349,7 +349,7 @@ export default function RemoveDuplicateLinesPage() {
           <div className="rounded-2xl border border-border bg-card shadow-sm p-5 md:p-6 mt-6">
             <div className="flex items-center justify-between mb-4 pb-2 border-b border-border">
               <div className="flex items-center gap-2">
-                <span className="text-xl">📊</span>
+                <span className="text-xl"></span>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Duplicate Frequencies ({duplicateFrequencies.length})</h3>
               </div>
             </div>

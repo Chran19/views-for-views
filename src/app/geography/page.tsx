@@ -103,128 +103,100 @@ export default function GeographyPage() {
         {/* Quick Nav Links */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/games/daily-geography"
+            href="/games/guess-country"
             className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition-all hover:scale-105 active:scale-95"
           >
-            <Flame className="h-4 w-4" />
-            <span>Play Daily Challenge</span>
+            <Globe className="h-4 w-4" />
+            <span>Play Guess Region</span>
           </Link>
           <Link
-            href="/countries"
-            className="flex items-center gap-2 rounded-2xl border border-border bg-surface px-5 py-2.5 text-sm font-bold text-foreground transition-all hover:bg-muted"
+            href="/games/name-all"
+            className="flex items-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-2.5 text-sm font-bold text-emerald-400 transition-all hover:bg-emerald-500/20"
           >
-            <Globe className="h-4 w-4 text-indigo-400" />
-            <span>World Countries</span>
+            <CheckCircle2 className="h-4 w-4" />
+            <span>Name All (Fill Map)</span>
           </Link>
           <Link
             href="/us-states"
             className="flex items-center gap-2 rounded-2xl border border-border bg-surface px-5 py-2.5 text-sm font-bold text-foreground transition-all hover:bg-muted"
           >
-            <Map className="h-4 w-4 text-indigo-400" />
-            <span>US States</span>
+            <span> US States (50)</span>
           </Link>
           <Link
             href="/india-states"
             className="flex items-center gap-2 rounded-2xl border border-border bg-surface px-5 py-2.5 text-sm font-bold text-foreground transition-all hover:bg-muted"
           >
-            <Compass className="h-4 w-4 text-indigo-400" />
-            <span>Indian States</span>
+            <span> India States (36)</span>
           </Link>
         </div>
       </section>
 
       {/* Main Interactive Game Component */}
       <section id="game-app">
-        <GeographyGameContainer showModeSelectorInitially={false} />
+        <GeographyGameContainer />
       </section>
 
       {/* Featured Game Modes Showcase */}
       <section className="space-y-6">
         <div className="text-center">
           <h2 className="text-2xl font-black text-foreground sm:text-3xl">
-            Explore Dedicated Geography Modes
+            Choose Your Favorite Way to Play
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Choose your favorite way to challenge your spatial knowledge
+            Simple, fast, and educational geography games designed for all skill levels
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Link
             href="/games/guess-country"
-            className="group rounded-3xl border border-border bg-surface/80 p-6 transition-all hover:border-indigo-500/50 hover:bg-surface hover:shadow-xl"
+            className="group rounded-3xl border border-border bg-surface/80 p-5 transition-all hover:border-indigo-500/50 hover:bg-surface hover:shadow-xl"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-              <Globe className="h-6 w-6" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+              <Globe className="h-5 w-5" />
             </div>
-            <h3 className="mt-4 text-lg font-bold text-foreground">Guess the Country</h3>
-            <p className="mt-2 text-xs text-muted-foreground">
-              A country is highlighted on the world map. Enter your guess and use distance, bearing, and continent clues to find it.
+            <h3 className="mt-4 text-base font-bold text-foreground">1. Guess Region</h3>
+            <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+              A mystery country or state is highlighted on the map. Enter your guess and follow distance & direction arrows.
             </p>
           </Link>
 
           <Link
             href="/games/find-country"
-            className="group rounded-3xl border border-border bg-surface/80 p-6 transition-all hover:border-indigo-500/50 hover:bg-surface hover:shadow-xl"
+            className="group rounded-3xl border border-border bg-surface/80 p-5 transition-all hover:border-violet-500/50 hover:bg-surface hover:shadow-xl"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400 group-hover:bg-violet-600 group-hover:text-white transition-colors">
-              <Map className="h-6 w-6" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400 group-hover:bg-violet-600 group-hover:text-white transition-colors">
+              <Map className="h-5 w-5" />
             </div>
-            <h3 className="mt-4 text-lg font-bold text-foreground">Find It on the Map</h3>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Given a territory name, pinpoint its location on the interactive map. Distance points are awarded for precision.
+            <h3 className="mt-4 text-base font-bold text-foreground">2. Find on Map</h3>
+            <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+              Given a territory name, pinpoint and click its exact boundary on the interactive vector map.
+            </p>
+          </Link>
+
+          <Link
+            href="/games/name-all"
+            className="group rounded-3xl border border-border bg-surface/80 p-5 transition-all hover:border-emerald-500/50 hover:bg-surface hover:shadow-xl"
+          >
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+              <CheckCircle2 className="h-5 w-5" />
+            </div>
+            <h3 className="mt-4 text-base font-bold text-foreground">3. Name All (Fill Map)</h3>
+            <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+              Name all 50 US States, 36 Indian States, or World Countries from memory. Watch the map fill in with green!
             </p>
           </Link>
 
           <Link
             href="/games/country-shape-quiz"
-            className="group rounded-3xl border border-border bg-surface/80 p-6 transition-all hover:border-indigo-500/50 hover:bg-surface hover:shadow-xl"
+            className="group rounded-3xl border border-border bg-surface/80 p-5 transition-all hover:border-sky-500/50 hover:bg-surface hover:shadow-xl"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-400 group-hover:bg-sky-600 group-hover:text-white transition-colors">
-              <Sparkles className="h-6 w-6" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-400 group-hover:bg-sky-600 group-hover:text-white transition-colors">
+              <Sparkles className="h-5 w-5" />
             </div>
-            <h3 className="mt-4 text-lg font-bold text-foreground">Country Shape Quiz</h3>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Can you recognize a country purely from its isolated border silhouette with no surrounding labels?
-            </p>
-          </Link>
-
-          <Link
-            href="/games/us-state-quiz"
-            className="group rounded-3xl border border-border bg-surface/80 p-6 transition-all hover:border-indigo-500/50 hover:bg-surface hover:shadow-xl"
-          >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-400 group-hover:bg-amber-600 group-hover:text-white transition-colors">
-              <Compass className="h-6 w-6" />
-            </div>
-            <h3 className="mt-4 text-lg font-bold text-foreground">US States Map Quiz</h3>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Master all 50 US state borders, state capitals, regional locations, and geographic abbreviations.
-            </p>
-          </Link>
-
-          <Link
-            href="/games/india-state-quiz"
-            className="group rounded-3xl border border-border bg-surface/80 p-6 transition-all hover:border-indigo-500/50 hover:bg-surface hover:shadow-xl"
-          >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-              <Award className="h-6 w-6" />
-            </div>
-            <h3 className="mt-4 text-lg font-bold text-foreground">India States & UTs Quiz</h3>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Test your knowledge of India’s 28 states and 8 union territories, their capitals, and cultural zones.
-            </p>
-          </Link>
-
-          <Link
-            href="/games/speed-geography"
-            className="group rounded-3xl border border-border bg-surface/80 p-6 transition-all hover:border-indigo-500/50 hover:bg-surface hover:shadow-xl"
-          >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/10 text-rose-400 group-hover:bg-rose-600 group-hover:text-white transition-colors">
-              <Zap className="h-6 w-6" />
-            </div>
-            <h3 className="mt-4 text-lg font-bold text-foreground">60-Second Speed Run</h3>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Fast-paced rapid-fire geography challenge. Identify as many locations as possible before the clock expires.
+            <h3 className="mt-4 text-base font-bold text-foreground">4. Shape Quiz</h3>
+            <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+              Recognize sovereign territories and states purely from their isolated boundary silhouette outlines.
             </p>
           </Link>
         </div>

@@ -448,7 +448,7 @@ export default function WouldYouRatherPage() {
                   {/* Why Play */}
                   <div className="bg-white rounded-[2rem] border border-slate-100 shadow-sm p-8 bg-gradient-to-br from-white to-indigo-50/20">
                      <h2 className="text-xl font-bold text-[#1e1b4b] mb-4 flex items-center gap-3">
-                       <span className="text-2xl">💡</span>
+                       <span className="text-2xl"></span>
                        Why Choose Our Game?
                      </h2>
                      <p className="text-sm text-slate-500 leading-relaxed">

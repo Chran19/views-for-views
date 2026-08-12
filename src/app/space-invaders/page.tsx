@@ -680,7 +680,7 @@ export default function SpaceInvadersGame() {
         if (drop.type === "multi") { dColor = "#a855f7"; dLetter = "M"; }
         if (drop.type === "rapid") { dColor = "#f59e0b"; dLetter = "R"; }
         if (drop.type === "shield") { dColor = "#3b82f6"; dLetter = "S"; }
-        if (drop.type === "life") { dColor = "#ef4444"; dLetter = "♥"; }
+        if (drop.type === "life") { dColor = "#ef4444"; dLetter = ""; }
 
         // Draw drop capsule
         ctx.fillStyle = dColor;
@@ -794,7 +794,7 @@ export default function SpaceInvadersGame() {
         if (drop.type === "multi") { dColor = "#a855f7"; dLetter = "M"; }
         if (drop.type === "rapid") { dColor = "#f59e0b"; dLetter = "R"; }
         if (drop.type === "shield") { dColor = "#3b82f6"; dLetter = "S"; }
-        if (drop.type === "life") { dColor = "#ef4444"; dLetter = "♥"; }
+        if (drop.type === "life") { dColor = "#ef4444"; dLetter = ""; }
         ctx.fillStyle = dColor;
         ctx.fillRect(drop.x, drop.y, 20, 20);
         ctx.fillStyle = "#000";
@@ -841,7 +841,7 @@ export default function SpaceInvadersGame() {
         "Destructible Bunkers (toggleable)"
       ]}
       faqs={[
-        { question: "What do the different colored capsules do?", answer: "When you destroy an alien, there's a 15% chance it will drop a capsule. Catch them for upgrades: [M] Purple = Multi-Shot, [R] Orange = Rapid Fire, [S] Blue = Invincibility Shield, and [♥] Red = Extra Life. The timer refreshes if you catch multiples!" },
+        { question: "What do the different colored capsules do?", answer: "When you destroy an alien, there's a 15% chance it will drop a capsule. Catch them for upgrades: [M] Purple = Multi-Shot, [R] Orange = Rapid Fire, [S] Blue = Invincibility Shield, and [] Red = Extra Life. The timer refreshes if you catch multiples!" },
         { question: "How does the level progression work?", answer: "Instead of simply winning the game, completely clearing the alien formation advances you to the next Wave. Each new wave causes the aliens to spawn lower and move progressively faster!" },
         { question: "How do I pause the game?", answer: "You can click the Pause icon in the top right of the score board, or simply press the 'P' key on your keyboard to safely halt the game at any time." },
         { question: "Can I disable the bunkers?", answer: "Yes! If you prefer an open-space challenge without the green cover blocks, you can toggle the 'Bunker Mode' switch before starting a new game." },

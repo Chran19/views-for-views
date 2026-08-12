@@ -14,18 +14,18 @@ interface ZodiacSign {
 }
 
 const ZODIAC_DATA: Record<string, ZodiacSign> = {
-  "Aries": { name: "Aries", emoji: "♈", element: "Fire", start: {m: 3, d: 21}, end: {m: 4, d: 19} },
-  "Taurus": { name: "Taurus", emoji: "♉", element: "Earth", start: {m: 4, d: 20}, end: {m: 5, d: 20} },
-  "Gemini": { name: "Gemini", emoji: "♊", element: "Air", start: {m: 5, d: 21}, end: {m: 6, d: 20} },
-  "Cancer": { name: "Cancer", emoji: "♋", element: "Water", start: {m: 6, d: 21}, end: {m: 7, d: 22} },
-  "Leo": { name: "Leo", emoji: "♌", element: "Fire", start: {m: 7, d: 23}, end: {m: 8, d: 22} },
-  "Virgo": { name: "Virgo", emoji: "♍", element: "Earth", start: {m: 8, d: 23}, end: {m: 9, d: 22} },
-  "Libra": { name: "Libra", emoji: "♎", element: "Air", start: {m: 9, d: 23}, end: {m: 10, d: 22} },
-  "Scorpio": { name: "Scorpio", emoji: "♏", element: "Water", start: {m: 10, d: 23}, end: {m: 11, d: 21} },
-  "Sagittarius": { name: "Sagittarius", emoji: "♐", element: "Fire", start: {m: 11, d: 22}, end: {m: 12, d: 21} },
-  "Capricorn": { name: "Capricorn", emoji: "♑", element: "Earth", start: {m: 12, d: 22}, end: {m: 1, d: 19} },
-  "Aquarius": { name: "Aquarius", emoji: "♒", element: "Air", start: {m: 1, d: 20}, end: {m: 2, d: 18} },
-  "Pisces": { name: "Pisces", emoji: "♓", element: "Water", start: {m: 2, d: 19}, end: {m: 3, d: 20} }
+  "Aries": { name: "Aries", emoji: "", element: "Fire", start: {m: 3, d: 21}, end: {m: 4, d: 19} },
+  "Taurus": { name: "Taurus", emoji: "", element: "Earth", start: {m: 4, d: 20}, end: {m: 5, d: 20} },
+  "Gemini": { name: "Gemini", emoji: "", element: "Air", start: {m: 5, d: 21}, end: {m: 6, d: 20} },
+  "Cancer": { name: "Cancer", emoji: "", element: "Water", start: {m: 6, d: 21}, end: {m: 7, d: 22} },
+  "Leo": { name: "Leo", emoji: "", element: "Fire", start: {m: 7, d: 23}, end: {m: 8, d: 22} },
+  "Virgo": { name: "Virgo", emoji: "", element: "Earth", start: {m: 8, d: 23}, end: {m: 9, d: 22} },
+  "Libra": { name: "Libra", emoji: "", element: "Air", start: {m: 9, d: 23}, end: {m: 10, d: 22} },
+  "Scorpio": { name: "Scorpio", emoji: "", element: "Water", start: {m: 10, d: 23}, end: {m: 11, d: 21} },
+  "Sagittarius": { name: "Sagittarius", emoji: "", element: "Fire", start: {m: 11, d: 22}, end: {m: 12, d: 21} },
+  "Capricorn": { name: "Capricorn", emoji: "", element: "Earth", start: {m: 12, d: 22}, end: {m: 1, d: 19} },
+  "Aquarius": { name: "Aquarius", emoji: "", element: "Air", start: {m: 1, d: 20}, end: {m: 2, d: 18} },
+  "Pisces": { name: "Pisces", emoji: "", element: "Water", start: {m: 2, d: 19}, end: {m: 3, d: 20} }
 };
 
 const ELEMENT_COLORS: Record<Element, string> = {

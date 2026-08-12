@@ -260,7 +260,7 @@ export default function SortLinesPage() {
         {/* Settings Panel */}
         <div className="rounded-2xl border border-border bg-card shadow-sm p-5 md:p-6">
            <div className="flex items-center gap-2 mb-4 pb-4 border-b border-border">
-              <span className="text-xl">🔀</span>
+              <span className="text-xl"></span>
               <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Sort Configuration</h3>
            </div>
            
@@ -276,7 +276,7 @@ export default function SortLinesPage() {
                    <button onClick={() => setSortMode("wordCount")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "wordCount" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Words</button>
                    <button onClick={() => setSortMode("ipAddress")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "ipAddress" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>IP Address</button>
                    <button onClick={() => setSortMode("reverse")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "reverse" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Reverse</button>
-                   <button onClick={() => setSortMode("random")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "random" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Shuffle 🎲</button>
+                   <button onClick={() => setSortMode("random")} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${sortMode === "random" ? "bg-primary text-primary-foreground" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>Shuffle </button>
                 </div>
              </div>
 

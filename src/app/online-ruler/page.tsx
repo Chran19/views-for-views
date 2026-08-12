@@ -361,16 +361,16 @@ export default function OnlineRulerPage() {
            {/* Calibration Card */}
            <div className="lg:col-span-5 rounded-xl border border-border bg-card shadow-sm overflow-hidden flex flex-col">
               <div className="p-4 bg-surface border-b border-border flex items-center gap-2">
-                 <span className="text-xl">🎯</span>
+                 <span className="text-xl"></span>
                  <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Calibration</h3>
               </div>
               <div className="p-6 flex-1 flex flex-col gap-4">
                  <div className="flex flex-col gap-2">
                     <button onClick={() => setCalibratingMode(calibratingMode === "card" ? "none" : "card")} className={`w-full rounded-xl py-3 text-sm font-bold transition-all shadow-sm ${calibratingMode === "card" ? "bg-primary text-primary-foreground border-2 border-primary" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
-                       Calibrate via Credit Card 💳
+                       Calibrate via Credit Card 
                     </button>
                     <button onClick={() => setCalibratingMode(calibratingMode === "diagonal" ? "none" : "diagonal")} className={`w-full rounded-xl py-3 text-sm font-bold transition-all shadow-sm ${calibratingMode === "diagonal" ? "bg-primary text-primary-foreground border-2 border-primary" : "bg-surface border border-border text-foreground hover:bg-muted"}`}>
-                       Calibrate via Screen Size 📺
+                       Calibrate via Screen Size 
                     </button>
                  </div>
                  
@@ -384,7 +384,7 @@ export default function OnlineRulerPage() {
            {/* Preferences Card */}
            <div className="lg:col-span-7 rounded-xl border border-border bg-card shadow-sm overflow-hidden flex flex-col">
               <div className="p-4 bg-surface border-b border-border flex items-center gap-2">
-                 <span className="text-xl">⚙️</span>
+                 <span className="text-xl">️</span>
                  <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Settings & Layout</h3>
               </div>
               <div className="p-6 flex-1 grid sm:grid-cols-2 gap-6">
@@ -418,7 +418,7 @@ export default function OnlineRulerPage() {
                     </div>
                     <div className="pt-2 flex gap-2">
                        <button onClick={toggleFullscreen} className="flex-1 rounded-lg bg-surface border border-border py-2 text-xs font-bold hover:bg-muted transition-colors">Full Screen ⤢</button>
-                       <button onClick={() => { setIsDraggable(!isDraggable); setMeasureStart(null); setMeasureEnd(null); }} className={`flex-1 rounded-lg py-2 text-xs font-bold transition-colors ${isDraggable ? 'bg-orange-500 text-white' : 'bg-primary text-primary-foreground hover:bg-primary-hover'}`}>{isDraggable ? "Lock Ruler 🔒" : "Drag It ✋"}</button>
+                       <button onClick={() => { setIsDraggable(!isDraggable); setMeasureStart(null); setMeasureEnd(null); }} className={`flex-1 rounded-lg py-2 text-xs font-bold transition-colors ${isDraggable ? 'bg-orange-500 text-white' : 'bg-primary text-primary-foreground hover:bg-primary-hover'}`}>{isDraggable ? "Lock Ruler " : "Drag It "}</button>
                     </div>
                  </div>
 

@@ -122,11 +122,11 @@ export default function ReactionDartsPage() {
     let isBullseye = false;
     
     if (mode === 'easy') {
-      accuracyStr = "Perfect! ⚡";
+      accuracyStr = "Perfect! ";
       isBullseye = true;
     } else if (mode === 'medium') {
       if (distance <= maxRadius) {
-        accuracyStr = "Perfect! ⚡";
+        accuracyStr = "Perfect! ";
         isBullseye = true;
       } else {
         accuracyStr = "Miss!";

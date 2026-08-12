@@ -184,7 +184,7 @@ export default function SpellBeePage() {
     saveState(newWords, newScore);
 
     if (isPangram) {
-      showMessage("PANGRAM! 🐝");
+      showMessage("PANGRAM! ");
     } else {
       showMessage(`Awesome! +${pts}`);
     }
@@ -272,7 +272,7 @@ export default function SpellBeePage() {
           <div className="flex items-center justify-between w-full max-w-[400px] mb-4 bg-zinc-100 dark:bg-zinc-800 p-4 rounded-3xl border border-zinc-200 dark:border-zinc-700 shadow-sm">
              <div className="flex items-center gap-3">
                <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center text-2xl shadow-inner">
-                 🐝
+                 
                </div>
                <div>
                  <h2 className="font-black text-xl leading-tight">{currentRank.name}</h2>

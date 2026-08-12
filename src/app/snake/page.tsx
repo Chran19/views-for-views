@@ -305,10 +305,10 @@ export default function SnakePage() {
   };
 
   const getFoodRender = () => {
-    if (food.type === "normal") return <div className="w-full h-full flex items-center justify-center text-xl sm:text-2xl animate-pulse drop-shadow-md">🍎</div>;
+    if (food.type === "normal") return <div className="w-full h-full flex items-center justify-center text-xl sm:text-2xl animate-pulse drop-shadow-md"></div>;
     if (food.type === "golden") return <div className="w-full h-full flex items-center justify-center text-xl sm:text-2xl animate-pulse drop-shadow-md">⭐</div>;
-    if (food.type === "rainbow") return <div className="w-full h-full flex items-center justify-center text-xl sm:text-2xl animate-spin-slow drop-shadow-lg">🌈</div>;
-    if (food.type === "mystery") return <div className="w-full h-full flex items-center justify-center text-xl sm:text-2xl animate-pulse drop-shadow-md">🎁</div>;
+    if (food.type === "rainbow") return <div className="w-full h-full flex items-center justify-center text-xl sm:text-2xl animate-spin-slow drop-shadow-lg"></div>;
+    if (food.type === "mystery") return <div className="w-full h-full flex items-center justify-center text-xl sm:text-2xl animate-pulse drop-shadow-md"></div>;
   };
 
   const currentSpeedText = (() => {
@@ -470,7 +470,7 @@ export default function SnakePage() {
                   )}
                   {status === "gameover" && (
                      <motion.div initial={{opacity:0, scale: 0.9}} animate={{opacity:1, scale: 1}} exit={{opacity:0}} className="absolute inset-0 bg-white/95 dark:bg-zinc-950/95 z-40 flex flex-col items-center justify-center p-6 text-center">
-                        <div className="text-5xl mb-2">💀</div>
+                        <div className="text-5xl mb-2"></div>
                         <h2 className="text-4xl font-black text-zinc-900 dark:text-white mb-6 uppercase tracking-widest">Game Over</h2>
                         
                         <div className="grid grid-cols-2 gap-4 w-full max-w-[300px] mb-8">
@@ -650,16 +650,16 @@ export default function SnakePage() {
                 <h2 className="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500 mb-3">Fruit Types</h2>
                 <div className="grid grid-cols-2 gap-3">
                    <div className="flex items-center gap-2 text-xs font-medium">
-                     <span className="text-lg">🍎</span> Normal (+1)
+                     <span className="text-lg"></span> Normal (+1)
                    </div>
                    <div className="flex items-center gap-2 text-xs font-medium">
                      <span className="text-lg">⭐</span> Golden (+5)
                    </div>
                    <div className="flex items-center gap-2 text-xs font-medium">
-                     <span className="text-lg">🌈</span> Rainbow (?)
+                     <span className="text-lg"></span> Rainbow (?)
                    </div>
                    <div className="flex items-center gap-2 text-xs font-medium">
-                     <span className="text-lg">🎁</span> Mystery
+                     <span className="text-lg"></span> Mystery
                    </div>
                 </div>
              </div>
