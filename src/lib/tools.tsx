@@ -47,6 +47,22 @@ export const CATEGORY_ICONS: Record<ToolCategory, React.ReactNode> = {
   "Financial Tools": <IconWrapper><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></IconWrapper>,
 };
 
+// Per-category icon colors: [textColorClass, bgColorClass]
+export const CATEGORY_COLORS: Record<ToolCategory, { text: string; bg: string }> = {
+  "Text Tools":       { text: "text-sky-500",     bg: "bg-sky-500/10" },
+  "Generator Tools":  { text: "text-violet-500",  bg: "bg-violet-500/10" },
+  "Calculator Tools": { text: "text-emerald-500", bg: "bg-emerald-500/10" },
+  "Developer Tools":  { text: "text-cyan-500",    bg: "bg-cyan-500/10" },
+  "Converter Tools":  { text: "text-amber-500",   bg: "bg-amber-500/10" },
+  "Utility Tools":    { text: "text-teal-500",    bg: "bg-teal-500/10" },
+  "Time Tools":       { text: "text-fuchsia-500", bg: "bg-fuchsia-500/10" },
+  "Image Tools":      { text: "text-rose-500",    bg: "bg-rose-500/10" },
+  "Games":            { text: "text-orange-500",  bg: "bg-orange-500/10" },
+  "Fun Tools":        { text: "text-pink-500",    bg: "bg-pink-500/10" },
+  "Design Tools":     { text: "text-indigo-500",  bg: "bg-indigo-500/10" },
+  "Financial Tools":  { text: "text-lime-500",    bg: "bg-lime-500/10" },
+};
+
 export const tools: Tool[] = [
   {
     slug: "geography",

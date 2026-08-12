@@ -87,16 +87,6 @@ export default function Header() {
                 Home
               </Link>
               <Link
-                href="/geography"
-                className={`rounded-lg px-3 py-2 text-sm font-bold no-underline transition-colors flex items-center gap-1.5 ${
-                  isActive("/geography") || pathname.startsWith("/countries") || pathname.startsWith("/us-states") || pathname.startsWith("/india-states")
-                    ? "bg-indigo-500/15 text-indigo-400" 
-                    : "text-indigo-400/90 hover:bg-indigo-500/10 hover:text-indigo-400"
-                }`}
-              >
-                <span> Geography</span>
-              </Link>
-              <Link
                 href="/about"
                 className={`rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors ${
                   isActive("/about") 

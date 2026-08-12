@@ -1,16 +1,125 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   tools,
   categories,
   CATEGORY_ICONS,
+  CATEGORY_COLORS,
   type ToolCategory,
   type Tool,
 } from "@/lib/tools";
+import {
+  Wrench,
+  Gamepad2,
+  Layers,
+  Sparkles,
+  Search,
+  Check,
+  Star,
+  ArrowRight,
+  Compass,
+  Zap,
+  Puzzle,
+  BookOpen,
+  PartyPopper,
+} from "lucide-react";
 
-function ToolCard({ tool, isFavorite, onToggleFavorite }: { tool: Tool, isFavorite: boolean, onToggleFavorite: (slug: string, e: React.MouseEvent) => void }) {
+type MainTab = "All" | "Tools" | "Games";
+
+type GameSubtype =
+  | "All Games"
+  | "Geography & Maps"
+  | "Arcade & Action"
+  | "Puzzle & Logic"
+  | "Word & Trivia"
+  | "Party & Casual";
+
+const GAME_SUBTYPES_MAP: Record<string, GameSubtype> = {
+  // Geography & Maps
+  geography: "Geography & Maps",
+  countries: "Geography & Maps",
+  "us-states": "Geography & Maps",
+  "india-states": "Geography & Maps",
+
+  // Arcade & Action
+  snake: "Arcade & Action",
+  tetris: "Arcade & Action",
+  breakout: "Arcade & Action",
+  pong: "Arcade & Action",
+  "flappy-bird": "Arcade & Action",
+  "space-invaders": "Arcade & Action",
+  asteroids: "Arcade & Action",
+  "whack-a-mole": "Arcade & Action",
+  "dinosaur-run": "Arcade & Action",
+
+  // Word & Trivia
+  wordle: "Word & Trivia",
+  hangman: "Word & Trivia",
+  crossword: "Word & Trivia",
+  "trivia-quiz": "Word & Trivia",
+  anagram: "Word & Trivia",
+  boggle: "Word & Trivia",
+  spellbee: "Word & Trivia",
+
+  // Puzzle & Logic
+  "2048-game": "Puzzle & Logic",
+  "tic-tac-toe": "Puzzle & Logic",
+  "tower-of-hanoi": "Puzzle & Logic",
+  "color-sort": "Puzzle & Logic",
+  connections: "Puzzle & Logic",
+  "memory-match": "Puzzle & Logic",
+
+  // Party & Casual
+  "truth-or-dare": "Party & Casual",
+  "would-you-rather": "Party & Casual",
+  "reaction-darts": "Party & Casual",
+  "idle-clicker": "Party & Casual",
+  "typing-speed-test": "Party & Casual",
+};
+
+const GAME_SUBTYPE_ICONS: Record<GameSubtype, React.ReactNode> = {
+  "All Games": <Gamepad2 className="h-4 w-4" />,
+  "Geography & Maps": <Compass className="h-4 w-4" />,
+  "Arcade & Action": <Zap className="h-4 w-4" />,
+  "Puzzle & Logic": <Puzzle className="h-4 w-4" />,
+  "Word & Trivia": <BookOpen className="h-4 w-4" />,
+  "Party & Casual": <Sparkles className="h-4 w-4" />,
+};
+
+const TOOL_CATEGORIES: ToolCategory[] = [
+  "Developer Tools",
+  "Text Tools",
+  "Calculator Tools",
+  "Generator Tools",
+  "Converter Tools",
+  "Utility Tools",
+  "Image Tools",
+  "Time Tools",
+  "Financial Tools",
+  "Design Tools",
+  "Fun Tools",
+];
+
+const GAME_SUBTYPES_LIST: GameSubtype[] = [
+  "All Games",
+  "Geography & Maps",
+  "Arcade & Action",
+  "Puzzle & Logic",
+  "Word & Trivia",
+  "Party & Casual",
+];
+
+function ToolCard({
+  tool,
+  isFavorite,
+  onToggleFavorite,
+}: {
+  tool: Tool;
+  isFavorite: boolean;
+  onToggleFavorite: (slug: string, e: React.MouseEvent) => void;
+}) {
   return (
     <Link
       href={`/${tool.slug}`}
@@ -21,53 +130,36 @@ function ToolCard({ tool, isFavorite, onToggleFavorite }: { tool: Tool, isFavori
         className="absolute right-4 top-4 z-10 rounded-full p-2 text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50"
         title={isFavorite ? "Remove from favorites" : "Add to favorites"}
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill={isFavorite ? "currentColor" : "none"}
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={isFavorite ? "text-primary scale-110" : "scale-100 hover:scale-110 transition-transform"}
-        >
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-        </svg>
+        <Star
+          className={`h-5 w-5 transition-transform ${
+            isFavorite
+              ? "fill-primary text-primary scale-110"
+              : "scale-100 hover:scale-110"
+          }`}
+        />
       </button>
 
       <div className="mb-3 flex items-center gap-3 pr-8">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-xl text-primary">
+        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl ${CATEGORY_COLORS[tool.category]?.bg ?? 'bg-primary/10'} ${CATEGORY_COLORS[tool.category]?.text ?? 'text-primary'}`}>
           {tool.icon}
         </span>
         <div>
           <h2 className="text-base font-semibold text-foreground line-clamp-1">
             {tool.name}
           </h2>
-          <span className="text-xs text-primary/80 font-medium">
-            {tool.category}
+          <span className={`text-xs font-medium ${CATEGORY_COLORS[tool.category]?.text ?? 'text-primary'} opacity-80`}>
+            {tool.category === "Games" && GAME_SUBTYPES_MAP[tool.slug]
+              ? GAME_SUBTYPES_MAP[tool.slug]
+              : tool.category}
           </span>
         </div>
       </div>
       <p className="text-sm leading-relaxed text-muted-foreground flex-grow mb-4">
         {tool.shortDescription}
       </p>
-      <div className="mt-auto flex items-center text-sm font-semibold text-primary group-hover:gap-2 transition-all">
-        <span>Use Tool</span>
-        <svg
-          className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={2}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M9 5l7 7-7 7"
-          />
-        </svg>
+      <div className={`mt-auto flex items-center text-sm font-semibold ${CATEGORY_COLORS[tool.category]?.text ?? 'text-primary'} group-hover:gap-2 transition-all`}>
+        <span>{tool.category === "Games" ? "Play Game" : "Use Tool"}</span>
+        <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
       </div>
     </Link>
   );
@@ -75,7 +167,9 @@ function ToolCard({ tool, isFavorite, onToggleFavorite }: { tool: Tool, isFavori
 
 export default function HomePage() {
   const [search, setSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState<ToolCategory | "All">("All");
+  const [mainTab, setMainTab] = useState<MainTab>("All");
+  const [activeToolCategory, setActiveToolCategory] = useState<ToolCategory | "All">("All");
+  const [activeGameSubtype, setActiveGameSubtype] = useState<GameSubtype>("All Games");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [isClient, setIsClient] = useState(false);
 
@@ -102,55 +196,86 @@ export default function HomePage() {
     localStorage.setItem("kaizer_favorites", JSON.stringify(newFavs));
   };
 
-  const filtered = tools.filter((tool) => {
-    const matchesSearch =
-      search === "" ||
-      tool.name.toLowerCase().includes(search.toLowerCase()) ||
-      tool.description.toLowerCase().includes(search.toLowerCase()) ||
-      tool.keywords.some((k) =>
-        k.toLowerCase().includes(search.toLowerCase())
-      );
-    const matchesCategory =
-      activeCategory === "All" || tool.category === activeCategory;
-    return matchesSearch && matchesCategory;
-  });
+  // Pre-calculate counts
+  const totalToolsCount = useMemo(
+    () => tools.filter((t) => t.category !== "Games").length,
+    []
+  );
+  const totalGamesCount = useMemo(
+    () => tools.filter((t) => t.category === "Games").length,
+    []
+  );
 
-  const favoriteTools = tools.filter(t => favorites.includes(t.slug));
+  // Filter tools based on mainTab, activeToolCategory, activeGameSubtype, and search
+  const filtered = useMemo(() => {
+    return tools.filter((tool) => {
+      const isGame = tool.category === "Games";
+
+      // 1. Search Query Filter
+      const matchesSearch =
+        search === "" ||
+        tool.name.toLowerCase().includes(search.toLowerCase()) ||
+        tool.description.toLowerCase().includes(search.toLowerCase()) ||
+        tool.keywords.some((k) => k.toLowerCase().includes(search.toLowerCase()));
+
+      if (!matchesSearch) return false;
+
+      // 2. Main Tab Filter
+      if (mainTab === "Tools" && isGame) return false;
+      if (mainTab === "Games" && !isGame) return false;
+
+      // 3. Subcategory Filter
+      if (mainTab === "Tools") {
+        if (activeToolCategory !== "All" && tool.category !== activeToolCategory) {
+          return false;
+        }
+      } else if (mainTab === "Games") {
+        if (activeGameSubtype !== "All Games") {
+          const subtype = GAME_SUBTYPES_MAP[tool.slug] || "Arcade & Action";
+          if (subtype !== activeGameSubtype) return false;
+        }
+      } else if (mainTab === "All") {
+        if (activeToolCategory !== "All" && tool.category !== activeToolCategory) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }, [search, mainTab, activeToolCategory, activeGameSubtype]);
+
+  const favoriteTools = useMemo(
+    () => tools.filter((t) => favorites.includes(t.slug)),
+    [favorites]
+  );
 
   return (
     <main className="mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6">
-      {/* Hero */}
-      <section className="mb-12 text-center">
+      {/* Hero Header */}
+      <section className="mb-10 text-center">
         <div className="mx-auto max-w-3xl">
           <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Free Online Tools for{" "}
+            Free Online Tools &{" "}
             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Everyday Tasks
+              Browser Games
             </span>
           </h1>
           <p className="mb-8 text-lg text-muted-foreground sm:text-xl">
-            No signup. No downloads. Just open and use — all tools run instantly
-            in your browser.
+            No signup. No downloads. 100+ utilities and interactive games running instantly on your device.
           </p>
 
-          {/* Search */}
+          {/* Search Box */}
           <div className="relative mx-auto max-w-xl">
-            <svg
-              className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
+            <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
             <input
               type="text"
-              placeholder="Search tools..."
+              placeholder={
+                mainTab === "Games"
+                  ? "Search games (e.g. Geography, Snake, Wordle, 2048)..."
+                  : mainTab === "Tools"
+                  ? "Search tools (e.g. JSON, Password, Calculator, Base64)..."
+                  : "Search 100+ tools and games..."
+              }
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full rounded-xl border border-input-border bg-input py-3.5 pl-12 pr-4 text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-shadow"
@@ -160,81 +285,231 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Category Tabs */}
-      <div className="mb-8 flex flex-wrap items-center gap-2">
+      {/* 1. Primary Top-Level Type Filter (All / Tools / Games) */}
+      <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
         <button
-          onClick={() => setActiveCategory("All")}
-          className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-            activeCategory === "All"
-              ? "bg-primary text-primary-foreground shadow-md"
-              : "bg-muted text-muted-foreground hover:bg-muted hover:text-foreground"
+          onClick={() => {
+            setMainTab("All");
+            setActiveToolCategory("All");
+            setActiveGameSubtype("All Games");
+          }}
+          className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all ${
+            mainTab === "All"
+              ? "bg-primary text-primary-foreground shadow-md scale-105"
+              : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
           }`}
         >
-          All Tools
+          <Layers className="h-4 w-4" />
+          <span>All Items</span>
+          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+            mainTab === "All" ? "bg-white/20" : "bg-primary/10 text-primary"
+          }`}>
+            {tools.length}
+          </span>
         </button>
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setActiveCategory(cat)}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2 ${
-              activeCategory === cat
-                ? "bg-primary text-primary-foreground shadow-md"
-                : "bg-muted text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <span className="text-lg">{CATEGORY_ICONS[cat]}</span>
-            <span>{cat}</span>
-          </button>
-        ))}
+
+        <button
+          onClick={() => {
+            setMainTab("Tools");
+            setActiveToolCategory("All");
+          }}
+          className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all ${
+            mainTab === "Tools"
+              ? "bg-primary text-primary-foreground shadow-md scale-105"
+              : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
+          }`}
+        >
+          <Wrench className="h-4 w-4" />
+          <span>Tools</span>
+          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+            mainTab === "Tools" ? "bg-white/20" : "bg-primary/10 text-primary"
+          }`}>
+            {totalToolsCount}
+          </span>
+        </button>
+
+        <button
+          onClick={() => {
+            setMainTab("Games");
+            setActiveGameSubtype("All Games");
+          }}
+          className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all ${
+            mainTab === "Games"
+              ? "bg-primary text-primary-foreground shadow-md scale-105"
+              : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
+          }`}
+        >
+          <Gamepad2 className="h-4 w-4" />
+          <span>Games</span>
+          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+            mainTab === "Games" ? "bg-white/20" : "bg-primary/10 text-primary"
+          }`}>
+            {totalGamesCount}
+          </span>
+        </button>
+      </div>
+
+      {/* 2. Dynamic Subcategory Filter Pills */}
+      <div className="mb-8 flex flex-wrap items-center justify-center gap-2">
+        {mainTab === "Games" ? (
+          // Games Subtype Filter Pills
+          GAME_SUBTYPES_LIST.map((subtype) => {
+            const count =
+              subtype === "All Games"
+                ? totalGamesCount
+                : tools.filter(
+                    (t) =>
+                      t.category === "Games" &&
+                      GAME_SUBTYPES_MAP[t.slug] === subtype
+                  ).length;
+
+            return (
+              <button
+                key={subtype}
+                onClick={() => setActiveGameSubtype(subtype)}
+                className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                  activeGameSubtype === subtype
+                    ? "bg-primary text-primary-foreground shadow-sm scale-105"
+                    : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                {GAME_SUBTYPE_ICONS[subtype]}
+                <span>{subtype}</span>
+                <span className="opacity-70 text-[10px]">({count})</span>
+              </button>
+            );
+          })
+        ) : mainTab === "Tools" ? (
+          // Tools Categories Filter Pills
+          <>
+            <button
+              onClick={() => setActiveToolCategory("All")}
+              className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                activeToolCategory === "All"
+                  ? "bg-primary text-primary-foreground shadow-sm scale-105"
+                  : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              <span>All Tools ({totalToolsCount})</span>
+            </button>
+            {TOOL_CATEGORIES.map((cat) => {
+              const count = tools.filter((t) => t.category === cat).length;
+              if (count === 0) return null;
+
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setActiveToolCategory(cat)}
+                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                    activeToolCategory === cat
+                      ? "bg-primary text-primary-foreground shadow-sm scale-105"
+                      : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
+                  }`}
+                >
+                  <span className="text-sm">{CATEGORY_ICONS[cat]}</span>
+                  <span>{cat}</span>
+                  <span className="opacity-70 text-[10px]">({count})</span>
+                </button>
+              );
+            })}
+          </>
+        ) : (
+          // "All" Tab Category Quick Filter Pills
+          <>
+            <button
+              onClick={() => setActiveToolCategory("All")}
+              className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                activeToolCategory === "All"
+                  ? "bg-primary text-primary-foreground shadow-sm scale-105"
+                  : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              <span>All Categories ({tools.length})</span>
+            </button>
+            {categories.map((cat) => {
+              const count = tools.filter((t) => t.category === cat).length;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setActiveToolCategory(cat)}
+                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                    activeToolCategory === cat
+                      ? "bg-primary text-primary-foreground shadow-sm scale-105"
+                      : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
+                  }`}
+                >
+                  <span className="text-sm">{CATEGORY_ICONS[cat]}</span>
+                  <span>{cat}</span>
+                  <span className="opacity-70 text-[10px]">({count})</span>
+                </button>
+              );
+            })}
+          </>
+        )}
       </div>
 
       {/* Favorites Section */}
-      {isClient && favoriteTools.length > 0 && activeCategory === "All" && search === "" && (
-        <div className="mb-12">
-          <div className="mb-4 flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className="text-primary">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-            <h2 className="text-xl font-bold text-foreground">Your Favorites</h2>
+      {isClient &&
+        favoriteTools.length > 0 &&
+        mainTab === "All" &&
+        activeToolCategory === "All" &&
+        search === "" && (
+          <div className="mb-12">
+            <div className="mb-4 flex items-center gap-2">
+              <Star className="h-5 w-5 fill-primary text-primary" />
+              <h2 className="text-xl font-bold text-foreground">Your Favorites</h2>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {favoriteTools.map((tool) => (
+                <ToolCard
+                  key={`fav-${tool.slug}`}
+                  tool={tool}
+                  isFavorite={true}
+                  onToggleFavorite={toggleFavorite}
+                />
+              ))}
+            </div>
+            <div className="my-8 border-b border-border/50" />
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {favoriteTools.map((tool) => (
-              <ToolCard 
-                key={`fav-${tool.slug}`} 
-                tool={tool} 
-                isFavorite={true} 
-                onToggleFavorite={toggleFavorite} 
-              />
-            ))}
-          </div>
-          <div className="my-8 border-b border-border/50"></div>
-        </div>
-      )}
+        )}
 
-      {/* Tool Grid */}
-      <div className="mb-4 flex items-center gap-2">
-        <h2 className="text-xl font-bold text-foreground">
-          {search !== "" ? "Search Results" : activeCategory === "All" ? "All Tools" : activeCategory}
-        </h2>
-        <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">
-          {filtered.length}
-        </span>
+      {/* Header with Active Filter Title & Results Count */}
+      <div className="mb-4 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <h2 className="text-xl font-bold text-foreground">
+            {search !== ""
+              ? "Search Results"
+              : mainTab === "Games"
+              ? activeGameSubtype
+              : mainTab === "Tools"
+              ? activeToolCategory === "All"
+                ? "All Tools"
+                : activeToolCategory
+              : activeToolCategory === "All"
+              ? "All Tools & Games"
+              : activeToolCategory}
+          </h2>
+          <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
+            {filtered.length}
+          </span>
+        </div>
       </div>
 
+      {/* Grid of Tools and Games */}
       {filtered.length > 0 ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((tool) => (
-            <ToolCard 
-              key={tool.slug} 
-              tool={tool} 
-              isFavorite={favorites.includes(tool.slug)} 
-              onToggleFavorite={toggleFavorite} 
+            <ToolCard
+              key={tool.slug}
+              tool={tool}
+              isFavorite={favorites.includes(tool.slug)}
+              onToggleFavorite={toggleFavorite}
             />
           ))}
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-border py-20 text-center">
-          <p className="text-lg font-medium text-foreground">No tools found</p>
+          <p className="text-lg font-medium text-foreground">No items found</p>
           <p className="text-sm text-muted-foreground mt-1">
             Try adjusting your search query or category filter.
           </p>
@@ -246,10 +521,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-4xl space-y-8">
           <div>
             <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground">
-              Your Ultimate Suite of Free Online Tools
+              Your Ultimate Suite of Free Online Tools & Browser Games
             </h2>
             <p className="text-lg leading-relaxed text-muted-foreground">
-              Welcome to Kaizer, the internet&apos;s most comprehensive and privacy-focused collection of free online utilities. Whether you are a software developer looking to format JSON, a student needing a quick scientific calculator, or a writer looking to count words and characters, Kaizer provides an elegant, blazing-fast solution directly in your browser. With over 100+ specialized tools, we aim to be the only bookmark you need for everyday digital tasks.
+              Welcome to Kaizer, the internet&apos;s most comprehensive and privacy-focused collection of free online utilities and interactive browser games. Whether you are a software developer looking to format JSON, a student needing a scientific calculator, or looking to test your geography skills on an interactive world map, Kaizer provides an elegant, blazing-fast solution directly in your browser.
             </p>
           </div>
 
@@ -259,7 +534,7 @@ export default function HomePage() {
                 Privacy-First, Client-Side Processing
               </h3>
               <p className="text-muted-foreground leading-relaxed">
-                Unlike traditional tool websites that upload your sensitive data to remote servers, Kaizer is built on a modern architecture that processes everything <strong>locally on your device</strong>. When you use our Password Generator, Image Compressor, or Code Formatters, your data never leaves your browser. This client-side approach ensures zero latency and military-grade privacy. What happens on your device, stays on your device.
+                Unlike traditional websites that upload your sensitive data to remote servers, Kaizer is built on a modern architecture that processes everything <strong>locally on your device</strong>. When you use our Password Generator, Image Compressor, or Code Formatters, your data never leaves your browser.
               </p>
             </div>
             <div>
@@ -267,17 +542,17 @@ export default function HomePage() {
                 Tools for Every Profession
               </h3>
               <p className="text-muted-foreground leading-relaxed">
-                We have meticulously categorized our utilities to help you find exactly what you need instantly. Our <strong>Developer Tools</strong> include encoders, formatters, and minifiers. Our <strong>Text Tools</strong> offer advanced string manipulation and analysis. We also feature comprehensive <strong>Financial Calculators</strong> for loan and investment planning, alongside high-quality <strong>Image Tools</strong> for quick conversions.
+                We have meticulously categorized our utilities to help you find exactly what you need instantly. Our <strong>Developer Tools</strong> include encoders, formatters, and minifiers. Our <strong>Text Tools</strong> offer advanced string manipulation and analysis.
               </p>
             </div>
           </div>
 
           <div>
             <h3 className="mb-3 text-xl font-bold text-foreground">
-              Take a Break with Classic Browser Games
+              Take a Break with Interactive Browser Games
             </h3>
             <p className="text-muted-foreground leading-relaxed">
-              Productivity is important, but so is taking a well-deserved break. That&apos;s why Kaizer includes a curated selection of classic arcade and puzzle games. From Tetris and Snake to Wordle and 2048, our games run seamlessly in your browser with no downloads or installations required. Perfect for a quick five-minute mental reset before jumping back into work.
+              Productivity is important, but so is taking a well-deserved break. Kaizer includes a curated selection of arcade, puzzle, geography, and word games. From the Geography Map Quiz and Wordle to Tetris, 2048, and Snake, our games run seamlessly in your browser with no downloads required.
             </p>
           </div>
 
@@ -286,7 +561,7 @@ export default function HomePage() {
               100% Free, Forever
             </h3>
             <p className="text-muted-foreground leading-relaxed">
-              Kaizer is entirely free to use. There are no hidden subscription fees, no premium tiers, and no mandatory account registrations. We believe that basic digital utilities should be accessible to everyone, everywhere, without friction. Bookmark Kaizer today and join thousands of users who have streamlined their daily workflow.
+              Kaizer is entirely free to use. There are no hidden subscription fees, no premium tiers, and no mandatory account registrations.
             </p>
           </div>
         </div>

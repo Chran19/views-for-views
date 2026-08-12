@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Documentation & local assets
+PROJECT_DESCRIPTION.md
+docs/
+Flappy sound/
+*.mp3
+public/characters/
+public/truth_or_dare_dice.png
+public/viewer.html
+
