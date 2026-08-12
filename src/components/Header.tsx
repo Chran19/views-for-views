@@ -7,9 +7,22 @@ import { useTheme } from "./ThemeProvider";
 import { tools, categories, getToolsByCategory } from "@/lib/tools";
 import KaizerLogo from "@/components/KaizerLogo";
 
+import GeographyHeader from "@/modules/geography/components/GeographyHeader";
+
 export default function Header() {
   const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
+  
+  const isGeographyRoute =
+    pathname === "/geography" ||
+    pathname.startsWith("/countries") ||
+    pathname.startsWith("/us-states") ||
+    pathname.startsWith("/india-states") ||
+    pathname.startsWith("/games/");
+
+  if (isGeographyRoute) {
+    return <GeographyHeader />;
+  }
   
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toolsDropdownOpen, setToolsDropdownOpen] = useState(false);
@@ -72,6 +85,16 @@ export default function Header() {
                 }`}
               >
                 Home
+              </Link>
+              <Link
+                href="/geography"
+                className={`rounded-lg px-3 py-2 text-sm font-bold no-underline transition-colors flex items-center gap-1.5 ${
+                  isActive("/geography") || pathname.startsWith("/countries") || pathname.startsWith("/us-states") || pathname.startsWith("/india-states")
+                    ? "bg-indigo-500/15 text-indigo-400" 
+                    : "text-indigo-400/90 hover:bg-indigo-500/10 hover:text-indigo-400"
+                }`}
+              >
+                <span>🌍 Geography</span>
               </Link>
               <Link
                 href="/about"
@@ -294,6 +317,17 @@ export default function Header() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Home
+              </Link>
+              <Link
+                href="/geography"
+                className={`block rounded-lg px-3 py-2.5 text-sm font-bold no-underline transition-colors ${
+                  isActive("/geography") || pathname.startsWith("/countries") || pathname.startsWith("/us-states") || pathname.startsWith("/india-states")
+                    ? "bg-indigo-500/15 text-indigo-400" 
+                    : "text-indigo-400 hover:bg-indigo-500/10"
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                🌍 Geography Map Games
               </Link>
               <Link
                 href="/about"

@@ -53,65 +53,53 @@ export default function GeographyHeader() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-1.5 lg:flex">
             <Link
-              href="/games/daily-geography"
+              href="/geography"
               className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-all ${
-                isActive("/games/daily-geography")
-                  ? "bg-amber-500/20 text-amber-500 shadow-sm"
+                isActive("/geography")
+                  ? "bg-indigo-500/20 text-indigo-400 shadow-sm"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >
-              <Flame className="h-4 w-4 text-amber-500" />
-              <span>Daily Challenge</span>
-            </Link>
-
-            <Link
-              href="/games/guess-country"
-              className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-all ${
-                isActive("/games/guess-country")
-                  ? "bg-indigo-500/20 text-indigo-500 shadow-sm"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
-            >
-              <Globe className="h-4 w-4 text-indigo-500" />
-              <span>Guess Country</span>
+              <Globe className="h-4 w-4 text-indigo-400" />
+              <span>🗺️ Guess Region</span>
             </Link>
 
             <Link
               href="/games/find-country"
               className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-all ${
                 isActive("/games/find-country")
-                  ? "bg-violet-500/20 text-violet-500 shadow-sm"
+                  ? "bg-violet-500/20 text-violet-400 shadow-sm"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >
-              <Map className="h-4 w-4 text-violet-500" />
-              <span>Find on Map</span>
+              <Map className="h-4 w-4 text-violet-400" />
+              <span>📍 Find on Map</span>
+            </Link>
+
+            <Link
+              href="/us-states"
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+                isActive("/us-states")
+                  ? "bg-emerald-500/20 text-emerald-400 shadow-sm"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              <Layers className="h-4 w-4 text-emerald-400" />
+              <span>📝 Name 50 States</span>
             </Link>
 
             <Link
               href="/games/country-shape-quiz"
               className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-all ${
                 isActive("/games/country-shape-quiz")
-                  ? "bg-sky-500/20 text-sky-500 shadow-sm"
+                  ? "bg-sky-500/20 text-sky-400 shadow-sm"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >
-              <Sparkles className="h-4 w-4 text-sky-500" />
-              <span>Shape Quiz</span>
-            </Link>
-
-            <Link
-              href="/games/speed-geography"
-              className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-all ${
-                isActive("/games/speed-geography")
-                  ? "bg-rose-500/20 text-rose-500 shadow-sm"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
-            >
-              <Zap className="h-4 w-4 text-rose-500" />
-              <span>Speed Run</span>
+              <Sparkles className="h-4 w-4 text-sky-400" />
+              <span>🔷 Shape Quiz</span>
             </Link>
 
             {/* Regional Maps Dropdown */}
@@ -120,8 +108,7 @@ export default function GeographyHeader() {
                 onClick={() => setMapsDropdown((prev) => !prev)}
                 className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-muted-foreground transition-all hover:bg-muted hover:text-foreground"
               >
-                <Layers className="h-4 w-4 text-emerald-500" />
-                <span>Regional Maps</span>
+                <span>🌍 Maps</span>
                 <ChevronDown className="h-3 w-3 opacity-60" />
               </button>
 

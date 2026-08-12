@@ -1,8 +1,25 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { tools, categories, getToolsByCategory } from "@/lib/tools";
 import KaizerLogo from "@/components/KaizerLogo";
+import GeographyFooter from "@/modules/geography/components/GeographyFooter";
 
 export default function Footer() {
+  const pathname = usePathname();
+
+  const isGeographyRoute =
+    pathname === "/geography" ||
+    pathname.startsWith("/countries") ||
+    pathname.startsWith("/us-states") ||
+    pathname.startsWith("/india-states") ||
+    pathname.startsWith("/games/");
+
+  if (isGeographyRoute) {
+    return <GeographyFooter />;
+  }
+
   return (
     <footer className="mt-auto border-t border-border bg-surface">
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
