@@ -34,7 +34,13 @@ export default function DailyGeographyPage() {
       </section>
 
       <section>
-        <GeographyGameContainer initialDatasetId="world-countries" initialMode="daily" />
+        <GeographyGameContainer
+          initialDatasetId="world-countries"
+          initialMode="daily"
+          allowedDatasets={["world-countries"]}
+          allowedModes={["guess-map", "find-map", "name-all", "shape-quiz", "speed-run", "daily"]}
+          showContinentFilter={true}
+        />
       </section>
     </main>
   );

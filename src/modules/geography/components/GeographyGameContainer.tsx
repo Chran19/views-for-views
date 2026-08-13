@@ -36,7 +36,11 @@ import {
   ShieldCheck,
   MapPin,
   CheckCircle2,
+  Zap,
+  CalendarDays,
 } from "lucide-react";
+
+const ALL_CONTINENTS: (Continent | "all")[] = ["all", "Africa", "Asia", "Europe", "North America", "South America", "Oceania"];
 
 interface GeographyGameContainerProps {
   initialDatasetId?: DatasetId;
@@ -44,6 +48,9 @@ interface GeographyGameContainerProps {
   initialContinent?: Continent | "all";
   initialDifficulty?: DifficultyLevel;
   forcedTargetSlug?: string;
+  allowedDatasets?: DatasetId[];
+  allowedModes?: GameMode[];
+  showContinentFilter?: boolean;
 }
 
 export default function GeographyGameContainer({
@@ -52,6 +59,9 @@ export default function GeographyGameContainer({
   initialContinent = "all",
   initialDifficulty = "all",
   forcedTargetSlug,
+  allowedDatasets,
+  allowedModes,
+  showContinentFilter = false,
 }: GeographyGameContainerProps) {
   // Game Configuration State
   const [datasetId, setDatasetId] = useState<DatasetId>(initialDatasetId);
@@ -280,55 +290,61 @@ export default function GeographyGameContainer({
     setScore((prev) => Math.max(0, prev - 50));
   };
 
+  // Derive which datasets & modes to show
+  const visibleDatasets: DatasetId[] = allowedDatasets || ["world-countries", "us-states", "india-states"];
+  const showDatasetSwitcher = visibleDatasets.length > 1;
+
+  const ALL_MODES: Array<{ id: GameMode; icon: React.ReactNode; getLabel: (noun: string) => string; activeColor: string }> = [
+    { id: "guess-map", icon: <Globe className="h-3.5 w-3.5" />, getLabel: (n) => `Guess the ${n.charAt(0).toUpperCase() + n.slice(1)}`, activeColor: "bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 shadow-sm" },
+    { id: "find-map", icon: <Map className="h-3.5 w-3.5" />, getLabel: (n) => `Find the ${n.charAt(0).toUpperCase() + n.slice(1)}`, activeColor: "bg-violet-500/20 text-violet-400 border border-violet-500/40 shadow-sm" },
+    { id: "name-all", icon: <Edit3 className="h-3.5 w-3.5" />, getLabel: () => "Name All (Fill Map)", activeColor: "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-sm" },
+    { id: "shape-quiz", icon: <Sparkles className="h-3.5 w-3.5" />, getLabel: () => "Shape Quiz", activeColor: "bg-sky-500/20 text-sky-400 border border-sky-500/40 shadow-sm" },
+    { id: "speed-run", icon: <Zap className="h-3.5 w-3.5" />, getLabel: () => "Speed Run 60s", activeColor: "bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-sm" },
+    { id: "daily", icon: <CalendarDays className="h-3.5 w-3.5" />, getLabel: () => "Daily Challenge", activeColor: "bg-rose-500/20 text-rose-400 border border-rose-500/40 shadow-sm" },
+  ];
+  const visibleModes = allowedModes ? ALL_MODES.filter((m) => allowedModes.includes(m.id)) : ALL_MODES.filter((m) => m.id !== "speed-run" && m.id !== "daily");
+
+  const datasetIcons: Record<DatasetId, React.ReactNode> = {
+    "world-countries": <Globe className="h-3.5 w-3.5" />,
+    "us-states": <Map className="h-3.5 w-3.5" />,
+    "india-states": <MapPin className="h-3.5 w-3.5" />,
+  };
+  const datasetLabels: Record<DatasetId, string> = {
+    "world-countries": "World Countries",
+    "us-states": `US States (50)`,
+    "india-states": `India States (36)`,
+  };
+
   return (
     <div className="mx-auto flex w-full max-w-[1300px] flex-col gap-6">
-      {/* 1. Ultra-Clean Dataset & Game Mode Selector Bar */}
+      {/* 1. Configuration Bar: Datasets, Modes, Continent Filter */}
       <div className="flex flex-col gap-4 rounded-3xl border border-border/80 bg-surface/90 p-4 shadow-xl backdrop-blur-2xl sm:p-5">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          {/* Dataset Switcher Tabs */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mr-1">
-              Map:
-            </span>
-            <button
-              onClick={() => setDatasetId("world-countries")}
-              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
-                datasetId === "world-countries"
-                  ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/25 scale-105"
-                  : "border border-border bg-muted/30 text-foreground hover:bg-muted"
-              }`}
-            >
-              <Globe className="h-3.5 w-3.5" />
-              <span>World Countries</span>
-            </button>
-
-            <button
-              onClick={() => setDatasetId("us-states")}
-              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
-                datasetId === "us-states"
-                  ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/25 scale-105"
-                  : "border border-border bg-muted/30 text-foreground hover:bg-muted"
-              }`}
-            >
-              <Map className="h-3.5 w-3.5" />
-              <span>US States (50)</span>
-            </button>
-
-            <button
-              onClick={() => setDatasetId("india-states")}
-              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
-                datasetId === "india-states"
-                  ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/25 scale-105"
-                  : "border border-border bg-muted/30 text-foreground hover:bg-muted"
-              }`}
-            >
-              <MapPin className="h-3.5 w-3.5" />
-              <span>India States (36)</span>
-            </button>
-          </div>
+          {/* Dataset Switcher Tabs (hidden when only one dataset) */}
+          {showDatasetSwitcher && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mr-1">
+                Map:
+              </span>
+              {visibleDatasets.map((dsId) => (
+                <button
+                  key={dsId}
+                  onClick={() => setDatasetId(dsId)}
+                  className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
+                    datasetId === dsId
+                      ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/25 scale-105"
+                      : "border border-border bg-muted/30 text-foreground hover:bg-muted"
+                  }`}
+                >
+                  {datasetIcons[dsId]}
+                  <span>{datasetLabels[dsId]}</span>
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* User Streak & Score Badge */}
-          <div className="flex items-center gap-3 ml-auto">
+          <div className={`flex items-center gap-3 ${showDatasetSwitcher ? "ml-auto" : ""}`}>
             <div className="flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-500">
               <Flame className="h-4 w-4 fill-amber-500" />
               <span>{streak} Streak</span>
@@ -342,60 +358,48 @@ export default function GeographyGameContainer({
           </div>
         </div>
 
-        {/* Game Mode Switcher Tabs */}
+        {/* Game Mode Switcher Tabs (dynamic labels based on entityNoun) */}
         <div className="flex items-center gap-2 overflow-x-auto pt-2 border-t border-border/60 pb-1">
           <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mr-1 shrink-0">
             Mode:
           </span>
-
-          <button
-            onClick={() => setMode("guess-map")}
-            className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold shrink-0 transition-all ${
-              mode === "guess-map"
-                ? "bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 shadow-sm"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
-            }`}
-          >
-            <Globe className="h-3.5 w-3.5" />
-            <span>Guess Region</span>
-          </button>
-
-          <button
-            onClick={() => setMode("find-map")}
-            className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold shrink-0 transition-all ${
-              mode === "find-map"
-                ? "bg-violet-500/20 text-violet-400 border border-violet-500/40 shadow-sm"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
-            }`}
-          >
-            <Map className="h-3.5 w-3.5" />
-            <span>Find on Map</span>
-          </button>
-
-          <button
-            onClick={() => setMode("name-all")}
-            className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold shrink-0 transition-all ${
-              mode === "name-all"
-                ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-sm"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
-            }`}
-          >
-            <Edit3 className="h-3.5 w-3.5" />
-            <span>Name All (Fill Map)</span>
-          </button>
-
-          <button
-            onClick={() => setMode("shape-quiz")}
-            className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold shrink-0 transition-all ${
-              mode === "shape-quiz"
-                ? "bg-sky-500/20 text-sky-400 border border-sky-500/40 shadow-sm"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
-            }`}
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Shape Quiz</span>
-          </button>
+          {visibleModes.map((m) => (
+            <button
+              key={m.id}
+              onClick={() => setMode(m.id)}
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold shrink-0 transition-all ${
+                mode === m.id
+                  ? m.activeColor
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              {m.icon}
+              <span>{m.getLabel(dataset.entityNoun)}</span>
+            </button>
+          ))}
         </div>
+
+        {/* Continent Filter (only when showContinentFilter is true) */}
+        {showContinentFilter && datasetId === "world-countries" && (
+          <div className="flex items-center gap-2 overflow-x-auto pt-2 border-t border-border/60 pb-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mr-1 shrink-0">
+              Region:
+            </span>
+            {ALL_CONTINENTS.map((c) => (
+              <button
+                key={c}
+                onClick={() => setContinent(c)}
+                className={`rounded-xl px-3 py-1.5 text-xs font-bold shrink-0 transition-all ${
+                  continent === c
+                    ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-sm"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                {c === "all" ? "All Continents" : c}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* 2. Main Two-Column Game Section: Left = Map, Right = Controls & Feedback */}

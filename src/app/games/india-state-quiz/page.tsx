@@ -29,7 +29,12 @@ export default function IndiaStateQuizPage() {
       </section>
 
       <section>
-        <GeographyGameContainer initialDatasetId="india-states" initialMode="guess-map" />
+        <GeographyGameContainer
+          initialDatasetId="india-states"
+          initialMode="guess-map"
+          allowedDatasets={["india-states"]}
+          allowedModes={["guess-map", "find-map", "name-all"]}
+        />
       </section>
     </main>
   );

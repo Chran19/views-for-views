@@ -78,7 +78,12 @@ export default function IndiaStatesHubPage() {
 
       {/* Game App */}
       <section>
-        <GeographyGameContainer initialDatasetId="india-states" initialMode="name-all" />
+        <GeographyGameContainer
+          initialDatasetId="india-states"
+          initialMode="name-all"
+          allowedDatasets={["india-states"]}
+          allowedModes={["guess-map", "find-map", "name-all"]}
+        />
       </section>
 
       {/* States Directory */}

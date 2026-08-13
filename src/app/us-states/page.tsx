@@ -77,7 +77,12 @@ export default function USStatesHubPage() {
 
       {/* Game App */}
       <section>
-        <GeographyGameContainer initialDatasetId="us-states" initialMode="name-all" />
+        <GeographyGameContainer
+          initialDatasetId="us-states"
+          initialMode="name-all"
+          allowedDatasets={["us-states"]}
+          allowedModes={["guess-map", "find-map", "name-all"]}
+        />
       </section>
 
       {/* US States Directory */}

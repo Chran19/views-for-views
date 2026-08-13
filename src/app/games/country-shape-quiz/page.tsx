@@ -29,7 +29,13 @@ export default function CountryShapeQuizPage() {
       </section>
 
       <section>
-        <GeographyGameContainer initialDatasetId="world-countries" initialMode="shape-quiz" />
+        <GeographyGameContainer
+          initialDatasetId="world-countries"
+          initialMode="shape-quiz"
+          allowedDatasets={["world-countries"]}
+          allowedModes={["guess-map", "find-map", "name-all", "shape-quiz", "speed-run", "daily"]}
+          showContinentFilter={true}
+        />
       </section>
     </main>
   );

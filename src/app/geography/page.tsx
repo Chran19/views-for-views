@@ -1,27 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeographyGameContainer from "@/modules/geography/components/GeographyGameContainer";
-import { DATASETS } from "@/modules/geography/data/registry";
-import { Globe, Map, Sparkles, Flame, Zap, Compass, CheckCircle2, Award, Shield, BookOpen } from "lucide-react";
+import { Map, MapPin, ArrowRight, CheckCircle2, Shield, BookOpen } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "World Geography Map Guessing Game — Play Free Interactive Quizzes",
+  title: "Name the States Map Quiz -- Guess US States & Indian States on a Map",
   description:
-    "Test your world geography knowledge with interactive map games. Identify countries, US states, and Indian states by border polygons, shape silhouettes, and distance clues.",
+    "Interactive map quiz to name all states for USA and India. Choose a country, then guess, find, or fill the map with all its states and territories.",
   keywords: [
-    "geography game",
-    "map guessing game",
-    "guess the country",
-    "world map quiz",
-    "us states quiz",
-    "india state map game",
-    "country shape quiz",
-    "daily geography challenge",
+    "name the states quiz",
+    "us states map quiz",
+    "india states quiz",
+    "guess the state game",
+    "fill the map quiz",
+    "state map game",
+    "name all 50 states",
   ],
   openGraph: {
-    title: "World Geography Map Guessing Game Platform",
+    title: "Name the States Map Quiz -- US States & Indian States",
     description:
-      "Interactive map quiz platform to guess countries, states, and geographic regions. Play Daily Challenge, Speed Run, and Silhouette Quizzes.",
+      "Choose a country and test your knowledge of its states. Guess states by map, find them, or name all from memory.",
     url: "https://kaizer.page/geography",
     siteName: "Kaizer",
     type: "website",
@@ -32,7 +30,7 @@ export default function GeographyPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "GeoGame — Interactive Geography Map Platform",
+    "name": "Name the States Map Quiz",
     "url": "https://kaizer.page/geography",
     "applicationCategory": "GameApplication",
     "operatingSystem": "All",
@@ -42,7 +40,7 @@ export default function GeographyPage() {
       "price": "0",
       "priceCurrency": "USD",
     },
-    "description": "Free interactive geography map quiz game to guess world countries, US states, and Indian states with distance and direction clues.",
+    "description": "Free interactive map quiz to name all states for USA and India with instant feedback.",
   };
 
   const faqJsonLd = {
@@ -51,26 +49,26 @@ export default function GeographyPage() {
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How do distance and direction clues work in the Geography Game?",
+        "name": "How does the Name the States quiz work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "After each incorrect guess, the game calculates the precise great-circle geodesic distance in kilometers/miles between your guessed location and the target region, alongside an 8-point compass bearing arrow (e.g. ↘ Southeast) and whether both regions share the same continent.",
+          "text": "Choose a country (USA or India), then pick a game mode. In 'Name All' mode, type state names from memory to fill the map green. In 'Guess the State' mode, a state is highlighted and you must identify it. In 'Find the State' mode, you're given a name and must click its location.",
         },
       },
       {
         "@type": "Question",
-        "name": "Is the Daily Geography Challenge the same for everyone worldwide?",
+        "name": "Which countries and states are available?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes! The Daily Challenge uses a deterministic date-based seed algorithm so every player globally receives the exact same daily puzzle on any given calendar date without requiring a login.",
+          "text": "The quiz currently supports United States (50 states + DC) and Indian States & Union Territories (28 states + 8 UTs). More countries may be added in the future.",
         },
       },
       {
         "@type": "Question",
-        "name": "What geographic datasets are available to play?",
+        "name": "Can I play on my mobile phone or tablet?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The platform currently supports World Countries (195+ sovereign nations), United States (50 states + DC), and Indian States & Union Territories (28 states + 8 UTs), with support for continent filtering.",
+          "text": "Yes! The interactive vector maps are fully touch-responsive with pinch-to-zoom and drag-pan gestures, optimized for seamless mobile screen layouts.",
         },
       },
     ],
@@ -89,122 +87,98 @@ export default function GeographyPage() {
 
       {/* Hero Section */}
       <section className="text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-4 py-1.5 text-xs font-bold text-indigo-400 mb-4">
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>SEO-First Interactive Geography Engine</span>
-        </div>
+        <nav className="mb-4 text-xs font-semibold text-muted-foreground">
+          <Link href="/" className="hover:text-foreground">Home</Link>
+          <span className="mx-2">/</span>
+          <span className="text-foreground">Name the States</span>
+        </nav>
+
         <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-          How Well Do You <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-sky-400 bg-clip-text text-transparent">Know the World?</span>
+          Name the States{" "}
+          <span className="bg-gradient-to-r from-emerald-400 via-teal-400 to-indigo-400 bg-clip-text text-transparent">
+            Map Quiz
+          </span>
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          Guess countries, states, and geographic territories from interactive vector maps, shape silhouettes, and distance clues. Play the global Daily Challenge or practice regionally.
+          Choose a country, then guess states by map, find them on the map, or name all from memory. Fill the entire map green to prove your mastery.
         </p>
 
-        {/* Quick Nav Links */}
+        {/* Quick Country Jump Links */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/games/guess-country"
+            href="/us-states"
             className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition-all hover:scale-105 active:scale-95"
           >
-            <Globe className="h-4 w-4" />
-            <span>Play Guess Region</span>
-          </Link>
-          <Link
-            href="/games/name-all"
-            className="flex items-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-2.5 text-sm font-bold text-emerald-400 transition-all hover:bg-emerald-500/20"
-          >
-            <CheckCircle2 className="h-4 w-4" />
-            <span>Name All (Fill Map)</span>
-          </Link>
-          <Link
-            href="/us-states"
-            className="flex items-center gap-2 rounded-2xl border border-border bg-surface px-5 py-2.5 text-sm font-bold text-foreground transition-all hover:bg-muted"
-          >
-            <span> US States (50)</span>
+            <Map className="h-4 w-4" />
+            <span>US States (50)</span>
           </Link>
           <Link
             href="/india-states"
+            className="flex items-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-2.5 text-sm font-bold text-emerald-400 transition-all hover:bg-emerald-500/20"
+          >
+            <MapPin className="h-4 w-4" />
+            <span>India States & UTs (36)</span>
+          </Link>
+          <Link
+            href="/countries"
             className="flex items-center gap-2 rounded-2xl border border-border bg-surface px-5 py-2.5 text-sm font-bold text-foreground transition-all hover:bg-muted"
           >
-            <span> India States (36)</span>
+            <span>Looking for countries instead?</span>
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>
 
       {/* Main Interactive Game Component */}
       <section id="game-app">
-        <GeographyGameContainer />
+        <GeographyGameContainer
+          initialDatasetId="us-states"
+          initialMode="guess-map"
+          allowedDatasets={["us-states", "india-states"]}
+          allowedModes={["guess-map", "find-map", "name-all"]}
+        />
       </section>
 
-      {/* Featured Game Modes Showcase */}
-      <section className="space-y-6">
-        <div className="text-center">
-          <h2 className="text-2xl font-black text-foreground sm:text-3xl">
-            Choose Your Favorite Way to Play
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Simple, fast, and educational geography games designed for all skill levels
+      {/* Country-Specific Directory Cards */}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Link
+          href="/us-states"
+          className="group rounded-3xl border border-border bg-surface/80 p-6 transition-all hover:border-indigo-500/50 hover:bg-surface hover:shadow-xl"
+        >
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+            <Map className="h-5 w-5" />
+          </div>
+          <h3 className="mt-4 text-lg font-bold text-foreground">United States</h3>
+          <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+            Explore all 50 states + DC. Browse each state's capital, population, area, neighboring states, and take dedicated quizzes.
           </p>
-        </div>
+          <div className="mt-3 flex items-center gap-1 text-sm font-bold text-indigo-400">
+            <span>View 50 States</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </div>
+        </Link>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Link
-            href="/games/guess-country"
-            className="group rounded-3xl border border-border bg-surface/80 p-5 transition-all hover:border-indigo-500/50 hover:bg-surface hover:shadow-xl"
-          >
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-              <Globe className="h-5 w-5" />
-            </div>
-            <h3 className="mt-4 text-base font-bold text-foreground">1. Guess Region</h3>
-            <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
-              A mystery country or state is highlighted on the map. Enter your guess and follow distance & direction arrows.
-            </p>
-          </Link>
-
-          <Link
-            href="/games/find-country"
-            className="group rounded-3xl border border-border bg-surface/80 p-5 transition-all hover:border-violet-500/50 hover:bg-surface hover:shadow-xl"
-          >
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400 group-hover:bg-violet-600 group-hover:text-white transition-colors">
-              <Map className="h-5 w-5" />
-            </div>
-            <h3 className="mt-4 text-base font-bold text-foreground">2. Find on Map</h3>
-            <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
-              Given a territory name, pinpoint and click its exact boundary on the interactive vector map.
-            </p>
-          </Link>
-
-          <Link
-            href="/games/name-all"
-            className="group rounded-3xl border border-border bg-surface/80 p-5 transition-all hover:border-emerald-500/50 hover:bg-surface hover:shadow-xl"
-          >
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-              <CheckCircle2 className="h-5 w-5" />
-            </div>
-            <h3 className="mt-4 text-base font-bold text-foreground">3. Name All (Fill Map)</h3>
-            <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
-              Name all 50 US States, 36 Indian States, or World Countries from memory. Watch the map fill in with green!
-            </p>
-          </Link>
-
-          <Link
-            href="/games/country-shape-quiz"
-            className="group rounded-3xl border border-border bg-surface/80 p-5 transition-all hover:border-sky-500/50 hover:bg-surface hover:shadow-xl"
-          >
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-400 group-hover:bg-sky-600 group-hover:text-white transition-colors">
-              <Sparkles className="h-5 w-5" />
-            </div>
-            <h3 className="mt-4 text-base font-bold text-foreground">4. Shape Quiz</h3>
-            <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
-              Recognize sovereign territories and states purely from their isolated boundary silhouette outlines.
-            </p>
-          </Link>
-        </div>
+        <Link
+          href="/india-states"
+          className="group rounded-3xl border border-border bg-surface/80 p-6 transition-all hover:border-emerald-500/50 hover:bg-surface hover:shadow-xl"
+        >
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+            <MapPin className="h-5 w-5" />
+          </div>
+          <h3 className="mt-4 text-lg font-bold text-foreground">India States & Union Territories</h3>
+          <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+            Master all 28 states and 8 union territories from Kashmir to Kanyakumari. Learn capitals, zones, and cultural facts.
+          </p>
+          <div className="mt-3 flex items-center gap-1 text-sm font-bold text-emerald-400">
+            <span>View 36 States & UTs</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </div>
+        </Link>
       </section>
 
       {/* Educational Features Section */}
       <section className="rounded-3xl border border-border/80 bg-surface/60 p-8 backdrop-blur-xl">
-        <h2 className="text-2xl font-black text-foreground">Why Play Interactive Map Quizzes?</h2>
+        <h2 className="text-2xl font-black text-foreground">Why Play State Map Quizzes?</h2>
         <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-indigo-400 font-bold text-sm">
@@ -212,16 +186,16 @@ export default function GeographyPage() {
               <span>Spatial Memory Building</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Interactive map interaction creates stronger cognitive associations than rote flashcards, helping you retain geographic borders and relative global positions permanently.
+              Interactive map interaction creates stronger cognitive associations than rote flashcards, helping you retain state borders and relative positions permanently.
             </p>
           </div>
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
               <CheckCircle2 className="h-4 w-4" />
-              <span>Instant Distance Clues</span>
+              <span>Instant Visual Feedback</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Every guess yields geodesic distance (km/mi) and 8-point compass bearing arrows so you triangulate mystery locations systematically like Wordle for geography.
+              Every correct answer lights up green on the map instantly. Watch the map fill in as you name more states, giving you a visual sense of progress and accomplishment.
             </p>
           </div>
           <div className="space-y-2">
@@ -230,7 +204,7 @@ export default function GeographyPage() {
               <span>Zero-Login Privacy</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Your daily streak, completion history, and personal high scores are persisted privately in your local browser without needing account creation or third-party trackers.
+              Your completion history and personal high scores are persisted privately in your local browser without needing account creation or third-party trackers.
             </p>
           </div>
         </div>
@@ -245,7 +219,7 @@ export default function GeographyPage() {
               How does the answer alias system work?
             </summary>
             <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
-              Our normalized answer matching system handles alternate spellings, common abbreviations, and official names. For instance, &quot;USA&quot;, &quot;United States&quot;, and &quot;America&quot; all resolve to the same entity seamlessly.
+              Our normalized answer matching system handles alternate spellings, common abbreviations, and official names. For instance, &quot;CA&quot;, &quot;California&quot;, and &quot;Cali&quot; all resolve to the same state seamlessly.
             </p>
           </details>
           <details className="rounded-2xl border border-border bg-surface p-4 transition-all">
@@ -258,10 +232,10 @@ export default function GeographyPage() {
           </details>
           <details className="rounded-2xl border border-border bg-surface p-4 transition-all">
             <summary className="cursor-pointer font-bold text-foreground text-sm sm:text-base">
-              How is the Daily Challenge score calculated?
+              What is the difference between &quot;Name the States&quot; and &quot;World Countries Map Quiz&quot;?
             </summary>
             <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
-              You earn 1,000 base points for identifying the region on your first try, 800 on your second, 600 on your third, and so on. Consecutive winning days increase your daily streak multiplier!
+              &quot;Name the States&quot; focuses on sub-national divisions (US states, Indian states & UTs). &quot;World Countries Map Quiz&quot; focuses on identifying sovereign countries globally. Visit the <a href="/countries" className="text-indigo-400 hover:text-indigo-300 font-semibold">Countries Quiz</a> for global geography.
             </p>
           </details>
         </div>

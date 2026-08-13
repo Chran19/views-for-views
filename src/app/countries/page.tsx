@@ -78,7 +78,13 @@ export default function CountriesHubPage() {
 
       {/* Game App */}
       <section>
-        <GeographyGameContainer initialDatasetId="world-countries" initialMode="guess-map" />
+        <GeographyGameContainer
+          initialDatasetId="world-countries"
+          initialMode="guess-map"
+          allowedDatasets={["world-countries"]}
+          allowedModes={["guess-map", "find-map", "name-all", "shape-quiz", "speed-run", "daily"]}
+          showContinentFilter={true}
+        />
       </section>
 
       {/* Explore Countries Directory */}

@@ -29,7 +29,13 @@ export default function FindCountryPage() {
       </section>
 
       <section>
-        <GeographyGameContainer initialDatasetId="world-countries" initialMode="find-map" />
+        <GeographyGameContainer
+          initialDatasetId="world-countries"
+          initialMode="find-map"
+          allowedDatasets={["world-countries"]}
+          allowedModes={["guess-map", "find-map", "name-all", "shape-quiz", "speed-run", "daily"]}
+          showContinentFilter={true}
+        />
       </section>
     </main>
   );

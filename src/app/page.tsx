@@ -88,6 +88,26 @@ const GAME_SUBTYPE_ICONS: Record<GameSubtype, React.ReactNode> = {
   "Party & Casual": <Sparkles className="h-4 w-4" />,
 };
 
+const GAME_SUBTYPE_COLORS: Record<GameSubtype, { text: string; bg: string }> = {
+  "All Games": { text: "text-orange-500", bg: "bg-orange-500/10" },
+  "Geography & Maps": { text: "text-emerald-500", bg: "bg-emerald-500/10" },
+  "Arcade & Action": { text: "text-red-500", bg: "bg-red-500/10" },
+  "Puzzle & Logic": { text: "text-violet-500", bg: "bg-violet-500/10" },
+  "Word & Trivia": { text: "text-amber-500", bg: "bg-amber-500/10" },
+  "Party & Casual": { text: "text-pink-500", bg: "bg-pink-500/10" },
+};
+
+function getToolColor(tool: Tool): { text: string; bg: string } {
+  if (tool.category === "Games") {
+    const subtype = GAME_SUBTYPES_MAP[tool.slug];
+    if (subtype && GAME_SUBTYPE_COLORS[subtype]) {
+      return GAME_SUBTYPE_COLORS[subtype];
+    }
+    return CATEGORY_COLORS["Games"];
+  }
+  return CATEGORY_COLORS[tool.category] ?? { text: "text-primary", bg: "bg-primary/10" };
+}
+
 const TOOL_CATEGORIES: ToolCategory[] = [
   "Developer Tools",
   "Text Tools",
@@ -111,6 +131,230 @@ const GAME_SUBTYPES_LIST: GameSubtype[] = [
   "Party & Casual",
 ];
 
+interface HoverConfig {
+  gradient: string;
+  cardHover: string;
+  textColor: string;
+  chars: string[];
+  iconBgActive: string;
+  iconTextActive: string;
+  iconShadow: string;
+  starColor: string;
+  starBg: string;
+  linkColor: string;
+}
+
+function getHoverConfig(tool: Tool): HoverConfig {
+  // Check if games subtype
+  if (tool.category === "Games") {
+    const subtype = GAME_SUBTYPES_MAP[tool.slug] || "Arcade & Action";
+    switch (subtype) {
+      case "Geography & Maps":
+        return {
+          gradient: "from-emerald-500/10 via-teal-500/5 to-sky-500/10",
+          cardHover: "hover:border-emerald-500/40 hover:shadow-[0_8px_30px_rgba(16,185,129,0.15)]",
+          textColor: "text-emerald-500/25",
+          chars: ["N", "S", "E", "W", "°", "′", "″", "▲", "▼"],
+          iconBgActive: "group-hover:bg-emerald-600",
+          iconTextActive: "group-hover:text-white",
+          iconShadow: "group-hover:shadow-[0_4px_12px_rgba(16,185,129,0.3)]",
+          starColor: "group-hover:text-emerald-500",
+          starBg: "group-hover:fill-emerald-500/20",
+          linkColor: "text-emerald-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
+        };
+      case "Arcade & Action":
+        return {
+          gradient: "from-red-500/10 via-orange-500/5 to-yellow-500/10",
+          cardHover: "hover:border-red-500/40 hover:shadow-[0_8px_30px_rgba(239,68,68,0.15)]",
+          textColor: "text-red-500/25",
+          chars: ["*", "o", "x", "v", "+1", "*", "o", "x", "v"],
+          iconBgActive: "group-hover:bg-red-600",
+          iconTextActive: "group-hover:text-white",
+          iconShadow: "group-hover:shadow-[0_4px_12px_rgba(239,68,68,0.3)]",
+          starColor: "group-hover:text-red-500",
+          starBg: "group-hover:fill-red-500/20",
+          linkColor: "text-red-500 group-hover:text-red-600 dark:group-hover:text-red-400"
+        };
+      case "Puzzle & Logic":
+        return {
+          gradient: "from-violet-500/10 via-indigo-500/5 to-purple-500/10",
+          cardHover: "hover:border-violet-500/40 hover:shadow-[0_8px_30px_rgba(139,92,246,0.15)]",
+          textColor: "text-violet-500/25",
+          chars: ["?", "!", "+", "=", "x", "o", "1", "0", "+"],
+          iconBgActive: "group-hover:bg-violet-600",
+          iconTextActive: "group-hover:text-white",
+          iconShadow: "group-hover:shadow-[0_4px_12px_rgba(139,92,246,0.3)]",
+          starColor: "group-hover:text-violet-500",
+          starBg: "group-hover:fill-violet-500/20",
+          linkColor: "text-violet-500 group-hover:text-violet-600 dark:group-hover:text-violet-400"
+        };
+      case "Word & Trivia":
+        return {
+          gradient: "from-amber-500/10 via-yellow-500/5 to-orange-500/10",
+          cardHover: "hover:border-amber-500/40 hover:shadow-[0_8px_30px_rgba(245,158,11,0.15)]",
+          textColor: "text-amber-500/25",
+          chars: ["?", "!", "A", "B", "C", "W", "O", "R", "D"],
+          iconBgActive: "group-hover:bg-amber-600",
+          iconTextActive: "group-hover:text-white",
+          iconShadow: "group-hover:shadow-[0_4px_12px_rgba(245,158,11,0.3)]",
+          starColor: "group-hover:text-amber-500",
+          starBg: "group-hover:fill-amber-500/20",
+          linkColor: "text-amber-500 group-hover:text-amber-600 dark:group-hover:text-amber-400"
+        };
+      case "Party & Casual":
+      default:
+        return {
+          gradient: "from-pink-500/10 via-rose-500/5 to-red-500/10",
+          cardHover: "hover:border-pink-500/40 hover:shadow-[0_8px_30px_rgba(236,72,153,0.15)]",
+          textColor: "text-pink-500/25",
+          chars: ["+", "o", "x", "v", "!", "?", "x", "o", "+"],
+          iconBgActive: "group-hover:bg-pink-600",
+          iconTextActive: "group-hover:text-white",
+          iconShadow: "group-hover:shadow-[0_4px_12px_rgba(236,72,153,0.3)]",
+          starColor: "group-hover:text-pink-500",
+          starBg: "group-hover:fill-pink-500/20",
+          linkColor: "text-pink-500 group-hover:text-pink-600 dark:group-hover:text-pink-400"
+        };
+    }
+  }
+
+  // Handle standard categories
+  switch (tool.category) {
+    case "Text Tools":
+      return {
+        gradient: "from-sky-500/10 via-indigo-500/5 to-purple-500/10",
+        cardHover: "hover:border-indigo-500/40 hover:shadow-[0_8px_30px_rgba(99,102,241,0.15)]",
+        textColor: "text-indigo-500/25",
+        chars: ["A", "B", "C", "E", "x", "k", "q", "j", "z"],
+        iconBgActive: "group-hover:bg-indigo-600",
+        iconTextActive: "group-hover:text-white",
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(99,102,241,0.3)]",
+        starColor: "group-hover:text-indigo-500",
+        starBg: "group-hover:fill-indigo-500/20",
+        linkColor: "text-sky-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400"
+      };
+    case "Developer Tools":
+      return {
+        gradient: "from-cyan-500/10 via-blue-500/5 to-indigo-500/10",
+        cardHover: "hover:border-cyan-500/40 hover:shadow-[0_8px_30px_rgba(6,182,212,0.15)]",
+        textColor: "text-cyan-500/25",
+        chars: ["{", "}", "[", "]", "<", ">", ";", "/", "*"],
+        iconBgActive: "group-hover:bg-cyan-600",
+        iconTextActive: "group-hover:text-white",
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(6,182,212,0.3)]",
+        starColor: "group-hover:text-cyan-500",
+        starBg: "group-hover:fill-cyan-500/20",
+        linkColor: "text-cyan-500 group-hover:text-cyan-600 dark:group-hover:text-cyan-400"
+      };
+    case "Calculator Tools":
+      return {
+        gradient: "from-emerald-500/10 via-teal-500/5 to-cyan-500/10",
+        cardHover: "hover:border-emerald-500/40 hover:shadow-[0_8px_30px_rgba(16,185,129,0.15)]",
+        textColor: "text-emerald-500/25",
+        chars: ["%", "+", "=", "+", "*", "7", "9", "/", "$"],
+        iconBgActive: "group-hover:bg-emerald-600",
+        iconTextActive: "group-hover:text-white",
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(16,185,129,0.3)]",
+        starColor: "group-hover:text-emerald-500",
+        starBg: "group-hover:fill-emerald-500/20",
+        linkColor: "text-emerald-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
+      };
+    case "Generator Tools":
+      return {
+        gradient: "from-violet-500/10 via-fuchsia-500/5 to-pink-500/10",
+        cardHover: "hover:border-violet-500/40 hover:shadow-[0_8px_30px_rgba(139,92,246,0.15)]",
+        textColor: "text-violet-500/25",
+        chars: ["0", "1", "A", "F", "x", "#", "*", "?", "!"],
+        iconBgActive: "group-hover:bg-violet-600",
+        iconTextActive: "group-hover:text-white",
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(139,92,246,0.3)]",
+        starColor: "group-hover:text-violet-500",
+        starBg: "group-hover:fill-violet-500/20",
+        linkColor: "text-violet-500 group-hover:text-violet-600 dark:group-hover:text-violet-400"
+      };
+    case "Converter Tools":
+      return {
+        gradient: "from-amber-500/10 via-orange-500/5 to-red-500/10",
+        cardHover: "hover:border-amber-500/40 hover:shadow-[0_8px_30px_rgba(245,158,11,0.15)]",
+        textColor: "text-amber-500/25",
+        chars: ["a", "b", "0", "1", "A", "B", "x", "y", "z"],
+        iconBgActive: "group-hover:bg-amber-600",
+        iconTextActive: "group-hover:text-white",
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(245,158,11,0.3)]",
+        starColor: "group-hover:text-amber-500",
+        starBg: "group-hover:fill-amber-500/20",
+        linkColor: "text-amber-500 group-hover:text-amber-600 dark:group-hover:text-amber-400"
+      };
+    case "Utility Tools":
+      return {
+        gradient: "from-teal-500/10 via-cyan-500/5 to-blue-500/10",
+        cardHover: "hover:border-teal-500/40 hover:shadow-[0_8px_30px_rgba(20,184,166,0.15)]",
+        textColor: "text-teal-500/25",
+        chars: ["#", "*", "?", "!", "+", "-", "=", "o", "x"],
+        iconBgActive: "group-hover:bg-teal-600",
+        iconTextActive: "group-hover:text-white",
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(20,184,166,0.3)]",
+        starColor: "group-hover:text-teal-500",
+        starBg: "group-hover:fill-teal-500/20",
+        linkColor: "text-teal-500 group-hover:text-teal-600 dark:group-hover:text-teal-400"
+      };
+    case "Time Tools":
+      return {
+        gradient: "from-fuchsia-500/10 via-rose-500/5 to-pink-500/10",
+        cardHover: "hover:border-fuchsia-500/40 hover:shadow-[0_8px_30px_rgba(217,70,239,0.15)]",
+        textColor: "text-fuchsia-500/25",
+        chars: ["12", "3", "6", "9", ":", "min", "sec", "h", "s"],
+        iconBgActive: "group-hover:bg-fuchsia-600",
+        iconTextActive: "group-hover:text-white",
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(217,70,239,0.3)]",
+        starColor: "group-hover:text-fuchsia-500",
+        starBg: "group-hover:fill-fuchsia-500/20",
+        linkColor: "text-fuchsia-500 group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400"
+      };
+    case "Image Tools":
+    case "Design Tools":
+      return {
+        gradient: "from-rose-500/10 via-indigo-500/5 to-violet-500/10",
+        cardHover: "hover:border-rose-500/40 hover:shadow-[0_8px_30px_rgba(244,63,94,0.15)]",
+        textColor: "text-rose-500/25",
+        chars: ["o", "x", "+", "-", "*", "o", "x", "+", "-"],
+        iconBgActive: "group-hover:bg-rose-600",
+        iconTextActive: "group-hover:text-white",
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(244,63,94,0.3)]",
+        starColor: "group-hover:text-rose-500",
+        starBg: "group-hover:fill-rose-500/20",
+        linkColor: "text-rose-500 group-hover:text-rose-600 dark:group-hover:text-rose-400"
+      };
+    case "Financial Tools":
+      return {
+        gradient: "from-lime-500/10 via-emerald-500/5 to-teal-500/10",
+        cardHover: "hover:border-lime-500/40 hover:shadow-[0_8px_30px_rgba(132,204,22,0.15)]",
+        textColor: "text-lime-500/25",
+        chars: ["$", "7", "9", "%", "+", "-", "=", "7", "9"],
+        iconBgActive: "group-hover:bg-lime-600",
+        iconTextActive: "group-hover:text-white",
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(132,204,22,0.3)]",
+        starColor: "group-hover:text-lime-500",
+        starBg: "group-hover:fill-lime-500/20",
+        linkColor: "text-lime-500 group-hover:text-lime-600 dark:group-hover:text-lime-400"
+      };
+    case "Fun Tools":
+    default:
+      return {
+        gradient: "from-pink-500/10 via-rose-500/5 to-purple-500/10",
+        cardHover: "hover:border-pink-500/40 hover:shadow-[0_8px_30px_rgba(236,72,153,0.15)]",
+        textColor: "text-pink-500/25",
+        chars: ["*", "o", "x", "v", "!", "?", "o", "x", "*"],
+        iconBgActive: "group-hover:bg-pink-600",
+        iconTextActive: "group-hover:text-white",
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(236,72,153,0.3)]",
+        starColor: "group-hover:text-pink-500",
+        starBg: "group-hover:fill-pink-500/20",
+        linkColor: "text-pink-500 group-hover:text-pink-600 dark:group-hover:text-pink-400"
+      };
+  }
+}
+
 function ToolCard({
   tool,
   isFavorite,
@@ -120,48 +364,107 @@ function ToolCard({
   isFavorite: boolean;
   onToggleFavorite: (slug: string, e: React.MouseEvent) => void;
 }) {
+  const hoverConfig = getHoverConfig(tool);
+  const hasHoverEffect =
+    tool.category === "Text Tools" ||
+    tool.category === "Calculator Tools" ||
+    tool.category === "Financial Tools";
+
   return (
-    <Link
-      href={`/${tool.slug}`}
-      className="group relative flex flex-col rounded-2xl border border-border bg-card p-6 no-underline shadow-sm hover:border-border-hover hover:bg-card-hover hover:shadow-md transition-all"
+    <div
+      className={`group relative flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 ${
+        hasHoverEffect
+          ? hoverConfig.cardHover
+          : "hover:border-border-hover hover:bg-card-hover hover:shadow-md"
+      }`}
     >
+      {/* 1. Sibling Link Overlay (fixes nested interactive browser click bugs) */}
+      <Link
+        href={`/${tool.slug}`}
+        className="absolute inset-0 z-0 rounded-2xl"
+      />
+
+      {/* 2. Background Gradient Overlay */}
+      {hasHoverEffect && (
+        <div className={`absolute inset-0 bg-gradient-to-br ${hoverConfig.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl overflow-hidden`} />
+      )}
+
+      {/* 3. Floating Elements */}
+      {hasHoverEffect && (
+        <div className="absolute inset-0 pointer-events-none overflow-visible opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <span className={`absolute text-6xl font-extrabold ${hoverConfig.textColor} select-none animate-drift-slow`} style={{ top: "5%", left: "12%" }}>{hoverConfig.chars[0]}</span>
+          <span className={`absolute text-4xl font-bold ${hoverConfig.textColor} select-none animate-drift-fast`} style={{ top: "70%", left: "40%", animationDelay: "1s" }}>{hoverConfig.chars[1]}</span>
+          <span className={`absolute text-5xl font-extrabold ${hoverConfig.textColor} select-none animate-drift-slow`} style={{ top: "40%", left: "70%", animationDelay: "0.5s" }}>{hoverConfig.chars[2]}</span>
+          <span className={`absolute text-4xl font-bold ${hoverConfig.textColor} select-none animate-drift-fast`} style={{ top: "25%", left: "50%", animationDelay: "2s" }}>{hoverConfig.chars[3]}</span>
+          <span className={`absolute text-3xl font-medium ${hoverConfig.textColor} select-none animate-drift-slow`} style={{ top: "5%", left: "60%", animationDelay: "1.2s" }}>{hoverConfig.chars[4]}</span>
+          <span className={`absolute text-2xl font-semibold ${hoverConfig.textColor} select-none animate-drift-fast`} style={{ top: "20%", left: "80%", animationDelay: "3s" }}>{hoverConfig.chars[5]}</span>
+          <span className={`absolute text-3xl font-medium ${hoverConfig.textColor} select-none animate-drift-slow`} style={{ top: "60%", left: "85%", animationDelay: "0.8s" }}>{hoverConfig.chars[6]}</span>
+          <span className={`absolute text-2xl font-bold ${hoverConfig.textColor} select-none animate-drift-fast`} style={{ top: "80%", left: "55%", animationDelay: "2.2s" }}>{hoverConfig.chars[7]}</span>
+          <span className={`absolute text-3xl font-semibold ${hoverConfig.textColor} select-none animate-drift-slow`} style={{ top: "50%", left: "62%", animationDelay: "1.7s" }}>{hoverConfig.chars[8]}</span>
+        </div>
+      )}
+
+      {/* 4. Star Highlight Button (Absolute sibling with pointer-events-auto and high z-index) */}
       <button
         onClick={(e) => onToggleFavorite(tool.slug, e)}
-        className="absolute right-4 top-4 z-10 rounded-full p-2 text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50"
+        className="absolute right-4 top-4 z-20 rounded-full p-2 text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50 pointer-events-auto"
         title={isFavorite ? "Remove from favorites" : "Add to favorites"}
       >
         <Star
-          className={`h-5 w-5 transition-transform ${
+          className={`h-5 w-5 transition-all duration-300 ${
             isFavorite
               ? "fill-primary text-primary scale-110"
+              : hasHoverEffect
+              ? `text-muted-foreground ${hoverConfig.starColor} ${hoverConfig.starBg} group-hover:scale-110`
               : "scale-100 hover:scale-110"
           }`}
         />
       </button>
 
-      <div className="mb-3 flex items-center gap-3 pr-8">
-        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl ${CATEGORY_COLORS[tool.category]?.bg ?? 'bg-primary/10'} ${CATEGORY_COLORS[tool.category]?.text ?? 'text-primary'}`}>
-          {tool.icon}
-        </span>
-        <div>
-          <h2 className="text-base font-semibold text-foreground line-clamp-1">
-            {tool.name}
-          </h2>
-          <span className={`text-xs font-medium ${CATEGORY_COLORS[tool.category]?.text ?? 'text-primary'} opacity-80`}>
-            {tool.category === "Games" && GAME_SUBTYPES_MAP[tool.slug]
-              ? GAME_SUBTYPES_MAP[tool.slug]
-              : tool.category}
+      {/* 5. Non-Interactive Card Content wrapper (Clicks fall through to Link overlay) */}
+      <div className="flex flex-col h-full pointer-events-none relative z-10">
+        {/* Icon Section */}
+        <div className="mb-3 flex items-center gap-3 pr-8">
+          <span
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl transition-all duration-300 ${
+              getToolColor(tool).bg
+            } ${getToolColor(tool).text} ${
+              hasHoverEffect
+                ? `group-hover:scale-110 ${hoverConfig.iconBgActive} ${hoverConfig.iconTextActive} ${hoverConfig.iconShadow}`
+                : ""
+            }`}
+          >
+            {tool.icon}
           </span>
+          <div>
+            <h2 className="text-base font-semibold text-foreground line-clamp-1">
+              {tool.name}
+            </h2>
+            <span className={`text-xs font-medium ${getToolColor(tool).text} opacity-80`}>
+              {tool.category === "Games" && GAME_SUBTYPES_MAP[tool.slug]
+                ? GAME_SUBTYPES_MAP[tool.slug]
+                : tool.category}
+            </span>
+          </div>
+        </div>
+
+        <p className="text-sm leading-relaxed text-muted-foreground flex-grow mb-4">
+          {tool.shortDescription}
+        </p>
+        
+        {/* Link Action */}
+        <div
+          className={`mt-auto flex items-center text-sm font-semibold transition-all duration-300 ${
+            hasHoverEffect
+              ? hoverConfig.linkColor
+              : `${getToolColor(tool).text}`
+          } group-hover:gap-2`}
+        >
+          <span>{tool.category === "Games" ? "Play Game" : "Use Tool"}</span>
+          <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
         </div>
       </div>
-      <p className="text-sm leading-relaxed text-muted-foreground flex-grow mb-4">
-        {tool.shortDescription}
-      </p>
-      <div className={`mt-auto flex items-center text-sm font-semibold ${CATEGORY_COLORS[tool.category]?.text ?? 'text-primary'} group-hover:gap-2 transition-all`}>
-        <span>{tool.category === "Games" ? "Play Game" : "Use Tool"}</span>
-        <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
-      </div>
-    </Link>
+    </div>
   );
 }
 
@@ -179,7 +482,7 @@ export default function HomePage() {
     if (saved) {
       try {
         setFavorites(JSON.parse(saved));
-      } catch (e) {}
+      } catch (e) { }
     }
   }, []);
 
@@ -208,7 +511,7 @@ export default function HomePage() {
 
   // Filter tools based on mainTab, activeToolCategory, activeGameSubtype, and search
   const filtered = useMemo(() => {
-    return tools.filter((tool) => {
+    const list = tools.filter((tool) => {
       const isGame = tool.category === "Games";
 
       // 1. Search Query Filter
@@ -242,10 +545,12 @@ export default function HomePage() {
 
       return true;
     });
+
+    return [...list].sort((a, b) => a.name.localeCompare(b.name));
   }, [search, mainTab, activeToolCategory, activeGameSubtype]);
 
   const favoriteTools = useMemo(
-    () => tools.filter((t) => favorites.includes(t.slug)),
+    () => tools.filter((t) => favorites.includes(t.slug)).sort((a, b) => a.name.localeCompare(b.name)),
     [favorites]
   );
 
@@ -273,8 +578,8 @@ export default function HomePage() {
                 mainTab === "Games"
                   ? "Search games (e.g. Geography, Snake, Wordle, 2048)..."
                   : mainTab === "Tools"
-                  ? "Search tools (e.g. JSON, Password, Calculator, Base64)..."
-                  : "Search 100+ tools and games..."
+                    ? "Search tools (e.g. JSON, Password, Calculator, Base64)..."
+                    : "Search 100+ tools and games..."
               }
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -293,17 +598,15 @@ export default function HomePage() {
             setActiveToolCategory("All");
             setActiveGameSubtype("All Games");
           }}
-          className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all ${
-            mainTab === "All"
+          className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all ${mainTab === "All"
               ? "bg-primary text-primary-foreground shadow-md scale-105"
               : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
-          }`}
+            }`}
         >
           <Layers className="h-4 w-4" />
           <span>All Items</span>
-          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-            mainTab === "All" ? "bg-white/20" : "bg-primary/10 text-primary"
-          }`}>
+          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${mainTab === "All" ? "bg-white/20" : "bg-primary/10 text-primary"
+            }`}>
             {tools.length}
           </span>
         </button>
@@ -313,17 +616,15 @@ export default function HomePage() {
             setMainTab("Tools");
             setActiveToolCategory("All");
           }}
-          className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all ${
-            mainTab === "Tools"
+          className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all ${mainTab === "Tools"
               ? "bg-primary text-primary-foreground shadow-md scale-105"
               : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
-          }`}
+            }`}
         >
           <Wrench className="h-4 w-4" />
           <span>Tools</span>
-          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-            mainTab === "Tools" ? "bg-white/20" : "bg-primary/10 text-primary"
-          }`}>
+          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${mainTab === "Tools" ? "bg-white/20" : "bg-primary/10 text-primary"
+            }`}>
             {totalToolsCount}
           </span>
         </button>
@@ -333,17 +634,15 @@ export default function HomePage() {
             setMainTab("Games");
             setActiveGameSubtype("All Games");
           }}
-          className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all ${
-            mainTab === "Games"
+          className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all ${mainTab === "Games"
               ? "bg-primary text-primary-foreground shadow-md scale-105"
               : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
-          }`}
+            }`}
         >
           <Gamepad2 className="h-4 w-4" />
           <span>Games</span>
-          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-            mainTab === "Games" ? "bg-white/20" : "bg-primary/10 text-primary"
-          }`}>
+          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${mainTab === "Games" ? "bg-white/20" : "bg-primary/10 text-primary"
+            }`}>
             {totalGamesCount}
           </span>
         </button>
@@ -358,20 +657,19 @@ export default function HomePage() {
               subtype === "All Games"
                 ? totalGamesCount
                 : tools.filter(
-                    (t) =>
-                      t.category === "Games" &&
-                      GAME_SUBTYPES_MAP[t.slug] === subtype
-                  ).length;
+                  (t) =>
+                    t.category === "Games" &&
+                    GAME_SUBTYPES_MAP[t.slug] === subtype
+                ).length;
 
             return (
               <button
                 key={subtype}
                 onClick={() => setActiveGameSubtype(subtype)}
-                className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
-                  activeGameSubtype === subtype
+                className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${activeGameSubtype === subtype
                     ? "bg-primary text-primary-foreground shadow-sm scale-105"
                     : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
+                  }`}
               >
                 {GAME_SUBTYPE_ICONS[subtype]}
                 <span>{subtype}</span>
@@ -384,11 +682,10 @@ export default function HomePage() {
           <>
             <button
               onClick={() => setActiveToolCategory("All")}
-              className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
-                activeToolCategory === "All"
+              className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${activeToolCategory === "All"
                   ? "bg-primary text-primary-foreground shadow-sm scale-105"
                   : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
+                }`}
             >
               <span>All Tools ({totalToolsCount})</span>
             </button>
@@ -400,11 +697,10 @@ export default function HomePage() {
                 <button
                   key={cat}
                   onClick={() => setActiveToolCategory(cat)}
-                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
-                    activeToolCategory === cat
+                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${activeToolCategory === cat
                       ? "bg-primary text-primary-foreground shadow-sm scale-105"
                       : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
-                  }`}
+                    }`}
                 >
                   <span className="text-sm">{CATEGORY_ICONS[cat]}</span>
                   <span>{cat}</span>
@@ -418,11 +714,10 @@ export default function HomePage() {
           <>
             <button
               onClick={() => setActiveToolCategory("All")}
-              className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
-                activeToolCategory === "All"
+              className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${activeToolCategory === "All"
                   ? "bg-primary text-primary-foreground shadow-sm scale-105"
                   : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
+                }`}
             >
               <span>All Categories ({tools.length})</span>
             </button>
@@ -432,11 +727,10 @@ export default function HomePage() {
                 <button
                   key={cat}
                   onClick={() => setActiveToolCategory(cat)}
-                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
-                    activeToolCategory === cat
+                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${activeToolCategory === cat
                       ? "bg-primary text-primary-foreground shadow-sm scale-105"
                       : "border border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
-                  }`}
+                    }`}
                 >
                   <span className="text-sm">{CATEGORY_ICONS[cat]}</span>
                   <span>{cat}</span>
@@ -480,14 +774,14 @@ export default function HomePage() {
             {search !== ""
               ? "Search Results"
               : mainTab === "Games"
-              ? activeGameSubtype
-              : mainTab === "Tools"
-              ? activeToolCategory === "All"
-                ? "All Tools"
-                : activeToolCategory
-              : activeToolCategory === "All"
-              ? "All Tools & Games"
-              : activeToolCategory}
+                ? activeGameSubtype
+                : mainTab === "Tools"
+                  ? activeToolCategory === "All"
+                    ? "All Tools"
+                    : activeToolCategory
+                  : activeToolCategory === "All"
+                    ? "All Tools & Games"
+                    : activeToolCategory}
           </h2>
           <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
             {filtered.length}

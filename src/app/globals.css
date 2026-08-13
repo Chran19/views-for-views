@@ -92,13 +92,16 @@ body {
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--background);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--border-hover);
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--muted-fg);
 }
@@ -117,15 +120,74 @@ body {
 }
 
 /* ---- Smooth transitions for theme switch ---- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   transition-property: background-color, border-color;
   transition-duration: 0.15s;
   transition-timing-function: ease;
 }
 
 /* Override for things that shouldn't transition */
-input, textarea, select, button, a {
+input,
+textarea,
+select,
+button,
+a {
   transition-property: background-color, border-color, color, box-shadow, transform, opacity;
   transition-duration: 0.15s;
   transition-timing-function: ease;
+}
+
+/* ---- Floating Hover Animation for Cards ---- */
+@keyframes drift-up-slow {
+  0% {
+    transform: translateY(40px) scale(0.8) rotate(-10deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.25;
+  }
+  85% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-120px) scale(1.3) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes drift-up-fast {
+  0% {
+    transform: translateY(50px) scale(0.7) rotate(5deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.3;
+  }
+  80% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-140px) scale(1.2) rotate(-15deg);
+    opacity: 0;
+  }
+}
+
+.animate-drift-slow {
+  opacity: 0;
+  transform: translateY(40px) scale(0.8);
+}
+
+.animate-drift-fast {
+  opacity: 0;
+  transform: translateY(50px) scale(0.7);
+}
+
+.group:hover .animate-drift-slow {
+  animation: drift-up-slow 4.5s infinite ease-out;
+}
+
+.group:hover .animate-drift-fast {
+  animation: drift-up-fast 3s infinite ease-out;
 }

@@ -34,7 +34,13 @@ export default function SpeedGeographyPage() {
       </section>
 
       <section>
-        <GeographyGameContainer initialDatasetId="world-countries" initialMode="speed-run" />
+        <GeographyGameContainer
+          initialDatasetId="world-countries"
+          initialMode="speed-run"
+          allowedDatasets={["world-countries"]}
+          allowedModes={["guess-map", "find-map", "name-all", "shape-quiz", "speed-run", "daily"]}
+          showContinentFilter={true}
+        />
       </section>
     </main>
   );

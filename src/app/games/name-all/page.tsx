@@ -36,7 +36,12 @@ export default function NameAllGamePage() {
       </section>
 
       <section>
-        <GeographyGameContainer initialDatasetId="us-states" initialMode="name-all" />
+        <GeographyGameContainer
+          initialDatasetId="us-states"
+          initialMode="name-all"
+          allowedDatasets={["us-states", "india-states"]}
+          allowedModes={["guess-map", "find-map", "name-all"]}
+        />
       </section>
     </main>
   );

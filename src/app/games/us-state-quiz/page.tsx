@@ -29,7 +29,12 @@ export default function USStateQuizPage() {
       </section>
 
       <section>
-        <GeographyGameContainer initialDatasetId="us-states" initialMode="guess-map" />
+        <GeographyGameContainer
+          initialDatasetId="us-states"
+          initialMode="guess-map"
+          allowedDatasets={["us-states"]}
+          allowedModes={["guess-map", "find-map", "name-all"]}
+        />
       </section>
     </main>
   );
