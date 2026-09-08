@@ -68,8 +68,8 @@ export default function CountriesHubPage() {
           <span className="text-foreground">Countries</span>
         </nav>
 
-        <h1 className="text-3xl font-black text-foreground sm:text-5xl">
-          World Countries <span className="text-indigo-400">Map Quiz</span>
+        <h1 className="font-serif text-4xl font-bold text-foreground sm:text-5xl">
+          World Countries <span className="text-primary">Map Quiz</span>
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground">
           Test your global geographical acumen. Identify highlighted nations across Africa, Asia, Europe, North America, South America, and Oceania.
@@ -91,12 +91,12 @@ export default function CountriesHubPage() {
       <section className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-4">
           <div>
-            <h2 className="text-2xl font-black text-foreground">Explore Countries Directory</h2>
+            <h2 className="font-serif text-2xl font-bold text-foreground">Explore Countries Directory</h2>
             <p className="text-xs text-muted-foreground">
               Select any country to view its detailed map, geographic stats, borders, and dedicated quizzes.
             </p>
           </div>
-          <span className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-bold text-indigo-400">
+          <span className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
             {WORLD_COUNTRIES.length} Sovereign Nations
           </span>
         </div>
@@ -106,12 +106,12 @@ export default function CountriesHubPage() {
             <Link
               key={c.id}
               href={`/countries/${c.slug}`}
-              className="group flex items-center justify-between rounded-2xl border border-border bg-surface/70 p-4 transition-all hover:border-indigo-500/50 hover:bg-surface hover:shadow-lg"
+              className="group flex items-center justify-between rounded-2xl border border-border bg-card p-4 transition-all hover:border-primary/50 hover:bg-card-hover hover:shadow-md"
             >
               <div className="flex items-center gap-3">
                 <span className="text-2xl">{c.flagEmoji}</span>
                 <div>
-                  <h3 className="text-sm font-bold text-foreground group-hover:text-indigo-400 transition-colors">
+                  <h3 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors">
                     {c.name}
                   </h3>
                   <p className="text-xs text-muted-foreground">
@@ -119,7 +119,7 @@ export default function CountriesHubPage() {
                   </p>
                 </div>
               </div>
-              <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 group-hover:text-indigo-400 transition-all" />
+              <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 group-hover:text-primary transition-all" />
             </Link>
           ))}
         </div>

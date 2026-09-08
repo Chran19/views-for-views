@@ -93,9 +93,9 @@ export default function GeographyPage() {
           <span className="text-foreground">Name the States</span>
         </nav>
 
-        <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+        <h1 className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
           Name the States{" "}
-          <span className="bg-gradient-to-r from-emerald-400 via-teal-400 to-indigo-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
             Map Quiz
           </span>
         </h1>
@@ -107,21 +107,21 @@ export default function GeographyPage() {
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/us-states"
-            className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition-all hover:scale-105 active:scale-95"
+            className="flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary-hover active:scale-95"
           >
             <Map className="h-4 w-4" />
             <span>US States (50)</span>
           </Link>
           <Link
             href="/india-states"
-            className="flex items-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-2.5 text-sm font-bold text-emerald-400 transition-all hover:bg-emerald-500/20"
+            className="flex items-center gap-2 rounded-xl border border-accent/40 bg-accent/10 px-5 py-2.5 text-sm font-semibold text-accent transition-all hover:bg-accent/20"
           >
             <MapPin className="h-4 w-4" />
             <span>India States & UTs (36)</span>
           </Link>
           <Link
             href="/countries"
-            className="flex items-center gap-2 rounded-2xl border border-border bg-surface px-5 py-2.5 text-sm font-bold text-foreground transition-all hover:bg-muted"
+            className="flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-foreground transition-all hover:bg-muted"
           >
             <span>Looking for countries instead?</span>
             <ArrowRight className="h-4 w-4" />
@@ -143,16 +143,16 @@ export default function GeographyPage() {
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Link
           href="/us-states"
-          className="group rounded-3xl border border-border bg-surface/80 p-6 transition-all hover:border-indigo-500/50 hover:bg-surface hover:shadow-xl"
+          className="group rounded-2xl border border-border bg-card p-6 transition-all hover:border-primary/50 hover:bg-card-hover hover:shadow-md"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
             <Map className="h-5 w-5" />
           </div>
-          <h3 className="mt-4 text-lg font-bold text-foreground">United States</h3>
+          <h3 className="mt-4 font-serif text-xl font-bold text-foreground">United States</h3>
           <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
             Explore all 50 states + DC. Browse each state's capital, population, area, neighboring states, and take dedicated quizzes.
           </p>
-          <div className="mt-3 flex items-center gap-1 text-sm font-bold text-indigo-400">
+          <div className="mt-3 flex items-center gap-1 text-sm font-semibold text-primary">
             <span>View 50 States</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </div>

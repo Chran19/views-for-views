@@ -67,8 +67,8 @@ export default function USStatesHubPage() {
           <span className="text-foreground">US States</span>
         </nav>
 
-        <h1 className="text-3xl font-black text-foreground sm:text-5xl">
-          United States <span className="text-indigo-400">Map Quiz</span>
+        <h1 className="font-serif text-4xl font-bold text-foreground sm:text-5xl">
+          United States <span className="text-primary">Map Quiz</span>
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground">
           Identify all 50 states on an accurate Albers USA vector map. Test your knowledge of state capitals, abbreviations, and neighboring borders.
@@ -89,12 +89,12 @@ export default function USStatesHubPage() {
       <section className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-4">
           <div>
-            <h2 className="text-2xl font-black text-foreground">50 US States Directory</h2>
+            <h2 className="font-serif text-2xl font-bold text-foreground">50 US States Directory</h2>
             <p className="text-xs text-muted-foreground">
               Select any state to view its outline, capital, population, neighboring states, and dedicated quiz.
             </p>
           </div>
-          <span className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-bold text-indigo-400">
+          <span className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
             {US_STATES.length} States & Territories
           </span>
         </div>
@@ -104,14 +104,14 @@ export default function USStatesHubPage() {
             <Link
               key={s.id}
               href={`/us-states/${s.slug}`}
-              className="group flex items-center justify-between rounded-2xl border border-border bg-surface/70 p-4 transition-all hover:border-indigo-500/50 hover:bg-surface hover:shadow-lg"
+              className="group flex items-center justify-between rounded-2xl border border-border bg-card p-4 transition-all hover:border-primary/50 hover:bg-card-hover hover:shadow-md"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/10 text-xs font-bold text-indigo-400">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-xs font-bold text-primary">
                   {s.code}
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-foreground group-hover:text-indigo-400 transition-colors">
+                  <h3 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors">
                     {s.name}
                   </h3>
                   <p className="text-xs text-muted-foreground">
@@ -119,7 +119,7 @@ export default function USStatesHubPage() {
                   </p>
                 </div>
               </div>
-              <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 group-hover:text-indigo-400 transition-all" />
+              <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 group-hover:text-primary transition-all" />
             </Link>
           ))}
         </div>

@@ -17,19 +17,19 @@ export default function FeedbackCard({
     distanceUnit === "miles" ? feedback.distanceMiles : feedback.distanceKm;
   const unitLabel = distanceUnit === "miles" ? "mi" : "km";
 
-  // Compute color scheme based on closeness
-  let badgeColor = "bg-rose-500/10 border-rose-500/20 text-rose-400";
-  let barColor = "bg-rose-500";
+  // Compute color scheme based on closeness (Old Money Heritage Palette)
+  let badgeColor = "bg-danger/10 border-danger/25 text-danger";
+  let barColor = "bg-danger";
 
   if (feedback.isCorrect) {
-    badgeColor = "bg-emerald-500/20 border-emerald-500/30 text-emerald-400";
-    barColor = "bg-emerald-500";
+    badgeColor = "bg-primary/15 border-primary/30 text-primary";
+    barColor = "bg-primary";
   } else if (feedback.proximityPercentage >= 80) {
-    badgeColor = "bg-amber-500/20 border-amber-500/30 text-amber-400";
-    barColor = "bg-amber-500";
+    badgeColor = "bg-accent/15 border-accent/30 text-accent";
+    barColor = "bg-accent";
   } else if (feedback.proximityPercentage >= 50) {
-    badgeColor = "bg-orange-500/20 border-orange-500/30 text-orange-400";
-    barColor = "bg-orange-500";
+    badgeColor = "bg-warning/15 border-warning/30 text-warning";
+    barColor = "bg-warning";
   }
 
   return (
@@ -42,9 +42,9 @@ export default function FeedbackCard({
           </div>
           <div className="flex items-center gap-2">
             {feedback.isCorrect ? (
-              <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+              <CheckCircle2 className="h-5 w-5 text-primary" />
             ) : (
-              <XCircle className="h-5 w-5 text-rose-400" />
+              <XCircle className="h-5 w-5 text-danger" />
             )}
             <span className="text-sm font-bold text-foreground sm:text-base">
               {feedback.guessName}
@@ -58,8 +58,8 @@ export default function FeedbackCard({
           <div
             className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${
               feedback.sameContinent
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-                : "border-slate-500/30 bg-slate-500/10 text-slate-400"
+                ? "border-primary/30 bg-primary/10 text-primary"
+                : "border-border bg-muted/50 text-muted-foreground"
             }`}
           >
             {feedback.sameContinent ? "Same Region" : "Different Region"}
@@ -67,7 +67,7 @@ export default function FeedbackCard({
 
           {/* Direction Bearing Arrow */}
           <div className="flex items-center gap-1.5 rounded-lg border border-border bg-muted/50 px-2.5 py-1 text-xs font-bold text-foreground">
-            <Compass className="h-3.5 w-3.5 text-indigo-400" />
+            <Compass className="h-3.5 w-3.5 text-accent" />
             <span>{feedback.directionText}</span>
           </div>
 

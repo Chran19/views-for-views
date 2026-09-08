@@ -107,13 +107,13 @@ export default function GuessInputBar({
           disabled={disabled}
           autoComplete="off"
           spellCheck="false"
-          className="h-14 w-full rounded-2xl border-2 border-border/80 bg-surface/90 pl-12 pr-28 text-base font-medium text-foreground placeholder:text-muted-foreground shadow-xl backdrop-blur-xl transition-all focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 disabled:opacity-50"
+          className="h-14 w-full rounded-2xl border border-input-border bg-input pl-12 pr-28 text-base font-medium text-foreground placeholder:text-muted-foreground shadow-sm transition-all focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15 disabled:opacity-50"
         />
         <button
           type="button"
           onClick={() => handleSubmit()}
           disabled={disabled || query.trim().length === 0}
-          className="absolute right-2 flex h-10 items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 text-sm font-semibold text-white shadow-md shadow-indigo-500/25 transition-all hover:opacity-90 hover:scale-[1.02] active:scale-95 disabled:opacity-40 disabled:hover:scale-100"
+          className="absolute right-2 flex h-10 items-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary-hover active:scale-95 disabled:opacity-40"
         >
           <span>Guess</span>
           <Send className="h-3.5 w-3.5" />
