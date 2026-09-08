@@ -18,28 +18,28 @@ interface ToolLayoutProps {
 }
 
 const THEME_CLASSES = {
-  blue: { text: "text-blue-500", textHover: "hover:text-blue-500", bgLight: "bg-blue-500/10" },
-  emerald: { text: "text-emerald-500", textHover: "hover:text-emerald-500", bgLight: "bg-emerald-500/10" },
-  rose: { text: "text-rose-500", textHover: "hover:text-rose-500", bgLight: "bg-rose-500/10" },
-  violet: { text: "text-violet-500", textHover: "hover:text-violet-500", bgLight: "bg-violet-500/10" },
-  amber: { text: "text-amber-500", textHover: "hover:text-amber-500", bgLight: "bg-amber-500/10" },
-  cyan: { text: "text-cyan-500", textHover: "hover:text-cyan-500", bgLight: "bg-cyan-500/10" },
-  fuchsia: { text: "text-fuchsia-500", textHover: "hover:text-fuchsia-500", bgLight: "bg-fuchsia-500/10" },
+  navy: { text: "text-slate-700 dark:text-slate-300", textHover: "hover:text-slate-800 dark:hover:text-slate-200", bgLight: "bg-slate-700/10 dark:bg-slate-300/10" },
+  forest: { text: "text-emerald-800 dark:text-emerald-400", textHover: "hover:text-emerald-900 dark:hover:text-emerald-300", bgLight: "bg-emerald-800/10 dark:bg-emerald-400/10" },
+  oxblood: { text: "text-rose-900 dark:text-rose-400", textHover: "hover:text-rose-950 dark:hover:text-rose-300", bgLight: "bg-rose-900/10 dark:bg-rose-400/10" },
+  plum: { text: "text-purple-900 dark:text-purple-400", textHover: "hover:text-purple-950 dark:hover:text-purple-300", bgLight: "bg-purple-900/10 dark:bg-purple-400/10" },
+  gold: { text: "text-amber-800 dark:text-amber-400", textHover: "hover:text-amber-900 dark:hover:text-amber-300", bgLight: "bg-amber-800/10 dark:bg-amber-400/10" },
+  prussian: { text: "text-sky-900 dark:text-sky-400", textHover: "hover:text-sky-950 dark:hover:text-sky-300", bgLight: "bg-sky-900/10 dark:bg-sky-400/10" },
+  bordeaux: { text: "text-red-900 dark:text-red-400", textHover: "hover:text-red-950 dark:hover:text-red-300", bgLight: "bg-red-900/10 dark:bg-red-400/10" },
 } as const;
 
 const CATEGORY_THEMES: Record<string, keyof typeof THEME_CLASSES> = {
-  "Text Tools": "blue",
-  "Generator Tools": "violet",
-  "Calculator Tools": "emerald",
-  "Developer Tools": "cyan",
-  "Converter Tools": "amber",
-  "Utility Tools": "blue",
-  "Time Tools": "fuchsia",
-  "Image Tools": "rose",
-  "Games": "fuchsia",
-  "Fun Tools": "rose",
-  "Design Tools": "rose",
-  "Financial Tools": "emerald",
+  "Text Tools": "navy",
+  "Generator Tools": "plum",
+  "Calculator Tools": "forest",
+  "Developer Tools": "prussian",
+  "Converter Tools": "gold",
+  "Utility Tools": "navy",
+  "Time Tools": "bordeaux",
+  "Image Tools": "oxblood",
+  "Games": "forest",
+  "Fun Tools": "oxblood",
+  "Design Tools": "plum",
+  "Financial Tools": "gold",
 };
 
 export default function ToolLayout({
@@ -53,7 +53,7 @@ export default function ToolLayout({
 }: ToolLayoutProps) {
   const related = getRelatedTools(slug, 4);
   const currentTool = tools.find(t => t.slug === slug);
-  const themeName = currentTool ? CATEGORY_THEMES[currentTool.category] || "blue" : "blue";
+  const themeName = currentTool ? CATEGORY_THEMES[currentTool.category] || "navy" : "navy";
   const theme = THEME_CLASSES[themeName];
 
   return (
@@ -77,7 +77,7 @@ export default function ToolLayout({
       </nav>
 
       {/* H1 Title */}
-      <h1 className="mb-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h1 className="mb-3 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
         {title}
       </h1>
       <p className="mb-8 max-w-2xl text-lg text-muted-foreground">

@@ -89,12 +89,12 @@ const GAME_SUBTYPE_ICONS: Record<GameSubtype, React.ReactNode> = {
 };
 
 const GAME_SUBTYPE_COLORS: Record<GameSubtype, { text: string; bg: string }> = {
-  "All Games": { text: "text-orange-500", bg: "bg-orange-500/10" },
-  "Geography & Maps": { text: "text-emerald-500", bg: "bg-emerald-500/10" },
-  "Arcade & Action": { text: "text-red-500", bg: "bg-red-500/10" },
-  "Puzzle & Logic": { text: "text-violet-500", bg: "bg-violet-500/10" },
-  "Word & Trivia": { text: "text-amber-500", bg: "bg-amber-500/10" },
-  "Party & Casual": { text: "text-pink-500", bg: "bg-pink-500/10" },
+  "All Games": { text: "text-amber-900 dark:text-amber-300", bg: "bg-amber-900/10 dark:bg-amber-400/10" },
+  "Geography & Maps": { text: "text-emerald-800 dark:text-emerald-400", bg: "bg-emerald-800/10 dark:bg-emerald-400/10" },
+  "Arcade & Action": { text: "text-rose-900 dark:text-rose-300", bg: "bg-rose-900/10 dark:bg-rose-400/10" },
+  "Puzzle & Logic": { text: "text-purple-900 dark:text-purple-300", bg: "bg-purple-900/10 dark:bg-purple-400/10" },
+  "Word & Trivia": { text: "text-amber-800 dark:text-amber-400", bg: "bg-amber-800/10 dark:bg-amber-400/10" },
+  "Party & Casual": { text: "text-red-900 dark:text-red-300", bg: "bg-red-900/10 dark:bg-red-400/10" },
 };
 
 function getToolColor(tool: Tool): { text: string; bg: string } {
@@ -222,16 +222,16 @@ function getHoverConfig(tool: Tool): HoverConfig {
   switch (tool.category) {
     case "Text Tools":
       return {
-        gradient: "from-sky-500/10 via-indigo-500/5 to-purple-500/10",
-        cardHover: "hover:border-indigo-500/40 hover:shadow-[0_8px_30px_rgba(99,102,241,0.15)]",
-        textColor: "text-indigo-500/25",
+        gradient: "from-slate-700/10 via-stone-600/5 to-amber-800/10",
+        cardHover: "hover:border-slate-600/40 hover:shadow-[0_8px_30px_rgba(71,85,105,0.12)]",
+        textColor: "text-slate-600/20",
         chars: ["A", "B", "C", "E", "x", "k", "q", "j", "z"],
-        iconBgActive: "group-hover:bg-indigo-600",
+        iconBgActive: "group-hover:bg-slate-700",
         iconTextActive: "group-hover:text-white",
-        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(99,102,241,0.3)]",
-        starColor: "group-hover:text-indigo-500",
-        starBg: "group-hover:fill-indigo-500/20",
-        linkColor: "text-sky-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400"
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(51,65,85,0.25)]",
+        starColor: "group-hover:text-slate-700 dark:group-hover:text-slate-300",
+        starBg: "group-hover:fill-slate-700/20",
+        linkColor: "text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white"
       };
     case "Developer Tools":
       return {
@@ -248,16 +248,16 @@ function getHoverConfig(tool: Tool): HoverConfig {
       };
     case "Calculator Tools":
       return {
-        gradient: "from-emerald-500/10 via-teal-500/5 to-cyan-500/10",
-        cardHover: "hover:border-emerald-500/40 hover:shadow-[0_8px_30px_rgba(16,185,129,0.15)]",
-        textColor: "text-emerald-500/25",
+        gradient: "from-emerald-800/10 via-teal-800/5 to-amber-800/10",
+        cardHover: "hover:border-emerald-800/40 hover:shadow-[0_8px_30px_rgba(27,77,62,0.15)]",
+        textColor: "text-emerald-800/20 dark:text-emerald-400/20",
         chars: ["%", "+", "=", "+", "*", "7", "9", "/", "$"],
-        iconBgActive: "group-hover:bg-emerald-600",
+        iconBgActive: "group-hover:bg-emerald-800",
         iconTextActive: "group-hover:text-white",
-        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(16,185,129,0.3)]",
-        starColor: "group-hover:text-emerald-500",
-        starBg: "group-hover:fill-emerald-500/20",
-        linkColor: "text-emerald-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(27,77,62,0.3)]",
+        starColor: "group-hover:text-emerald-800 dark:group-hover:text-emerald-400",
+        starBg: "group-hover:fill-emerald-800/20",
+        linkColor: "text-emerald-800 dark:text-emerald-400 group-hover:text-emerald-900 dark:group-hover:text-emerald-300"
       };
     case "Generator Tools":
       return {
@@ -327,16 +327,16 @@ function getHoverConfig(tool: Tool): HoverConfig {
       };
     case "Financial Tools":
       return {
-        gradient: "from-lime-500/10 via-emerald-500/5 to-teal-500/10",
-        cardHover: "hover:border-lime-500/40 hover:shadow-[0_8px_30px_rgba(132,204,22,0.15)]",
-        textColor: "text-lime-500/25",
+        gradient: "from-amber-800/10 via-emerald-800/5 to-stone-700/10",
+        cardHover: "hover:border-amber-800/40 hover:shadow-[0_8px_30px_rgba(154,123,62,0.15)]",
+        textColor: "text-amber-800/20 dark:text-amber-400/20",
         chars: ["$", "7", "9", "%", "+", "-", "=", "7", "9"],
-        iconBgActive: "group-hover:bg-lime-600",
+        iconBgActive: "group-hover:bg-amber-800",
         iconTextActive: "group-hover:text-white",
-        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(132,204,22,0.3)]",
-        starColor: "group-hover:text-lime-500",
-        starBg: "group-hover:fill-lime-500/20",
-        linkColor: "text-lime-500 group-hover:text-lime-600 dark:group-hover:text-lime-400"
+        iconShadow: "group-hover:shadow-[0_4px_12px_rgba(154,123,62,0.3)]",
+        starColor: "group-hover:text-amber-800 dark:group-hover:text-amber-400",
+        starBg: "group-hover:fill-amber-800/20",
+        linkColor: "text-amber-800 dark:text-amber-400 group-hover:text-amber-900 dark:group-hover:text-amber-300"
       };
     case "Fun Tools":
     default:
@@ -559,14 +559,14 @@ export default function HomePage() {
       {/* Hero Header */}
       <section className="mb-10 text-center">
         <div className="mx-auto max-w-3xl">
-          <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Free Online Tools &{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Browser Games
+          <h1 className="mb-4 font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            Curated Online Tools &{" "}
+            <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
+              Classic Games
             </span>
           </h1>
-          <p className="mb-8 text-lg text-muted-foreground sm:text-xl">
-            No signup. No downloads. 100+ utilities and interactive games running instantly on your device.
+          <p className="mb-8 text-base text-muted-foreground sm:text-lg">
+            No signup. No downloads. 100+ utilities and interactive games crafted to run instantaneously in your browser.
           </p>
 
           {/* Search Box */}
