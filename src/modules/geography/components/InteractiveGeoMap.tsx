@@ -2,12 +2,14 @@
 
 import React, { useMemo, useState, useRef, useEffect } from "react";
 import { geoNaturalEarth1, geoAlbersUsa, geoMercator, geoPath, geoGraticule } from "d3-geo";
-import { GeographicEntity, DatasetId } from "../types";
-import { ZoomIn, ZoomOut, RotateCcw, Crosshair, MapPin } from "lucide-react";
+import { GeographicEntity, DatasetId, Continent } from "../types";
+import { ZoomIn, ZoomOut, RotateCcw, Crosshair } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 
 interface InteractiveGeoMapProps {
   entities: GeographicEntity[];
   datasetId: DatasetId;
+  activeContinent?: Continent | "all";
   targetEntity?: GeographicEntity | null;
   guessedEntityIds?: string[];
   filledEntityIds?: string[];
@@ -25,6 +27,7 @@ interface InteractiveGeoMapProps {
 export default function InteractiveGeoMap({
   entities,
   datasetId,
+  activeContinent = "all",
   targetEntity,
   guessedEntityIds = [],
   filledEntityIds = [],
@@ -39,6 +42,8 @@ export default function InteractiveGeoMap({
   className = "",
 }: InteractiveGeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null);
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   // Pan & Zoom state
   const [zoom, setZoom] = useState(1);
@@ -112,20 +117,36 @@ export default function InteractiveGeoMap({
     return projection(targetEntity.center) || null;
   }, [targetEntity, projection]);
 
-  // Reset zoom & pan when dataset changes
+  // Reset or auto-focus zoom & pan when dataset or continent filter changes
   useEffect(() => {
+    if (datasetId === "world-countries" && activeContinent !== "all") {
+      const presets: Partial<Record<Continent, { zoom: number; pan: { x: number; y: number } }>> = {
+        Europe: { zoom: 2.6, pan: { x: -45, y: 175 } },
+        Africa: { zoom: 1.9, pan: { x: -40, y: -25 } },
+        Asia: { zoom: 1.8, pan: { x: -240, y: 65 } },
+        "North America": { zoom: 1.8, pan: { x: 245, y: 105 } },
+        "South America": { zoom: 2.1, pan: { x: 165, y: -115 } },
+        Oceania: { zoom: 2.2, pan: { x: -340, y: -115 } },
+      };
+      const preset = presets[activeContinent];
+      if (preset) {
+        setZoom(preset.zoom);
+        setPan(preset.pan);
+        return;
+      }
+    }
     setZoom(1);
     setPan({ x: 0, y: 0 });
-  }, [datasetId]);
+  }, [datasetId, activeContinent]);
 
-  // Handle Mouse / Touch Dragging
-  const handleMouseDown = (e: React.MouseEvent) => {
+  // Handle Mouse / Touch Pointer Dragging
+  const handlePointerDown = (e: React.PointerEvent) => {
     if (!interactive) return;
     setIsDragging(true);
     setDragStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handlePointerMove = (e: React.PointerEvent) => {
     if (isDragging && interactive) {
       setPan({
         x: e.clientX - dragStart.x,
@@ -142,8 +163,18 @@ export default function InteractiveGeoMap({
     }
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = () => {
     setIsDragging(false);
+  };
+
+  const focusOnTarget = () => {
+    if (!targetProjectedCenter) return;
+    const targetZoom = datasetId === "world-countries" ? 3.0 : 2.2;
+    setZoom(targetZoom);
+    setPan({
+      x: (width / 2 - targetProjectedCenter[0]) * targetZoom * 0.65,
+      y: (height / 2 - targetProjectedCenter[1]) * targetZoom * 0.65,
+    });
   };
 
   // Non-passive native wheel event listener to prevent whole-page scrolling on map zoom
@@ -171,52 +202,152 @@ export default function InteractiveGeoMap({
     setPan({ x: 0, y: 0 });
   };
 
+  const palette = isDark
+    ? {
+        oceanStart: "#0c1311",
+        oceanMid: "#090f0d",
+        oceanEnd: "#060a08",
+        graticule: "#27322b",
+        landBase: "#1c2420",
+        landStroke: "#38443c",
+        landHover: "#2a352f",
+        landHoverStroke: "#9c9487",
+        correctFill: "#2f7a5b",
+        correctStroke: "#68b894",
+        missedFill: "#8b2635",
+        missedStroke: "#d47683",
+        targetFill: "#b58e45",
+        targetStroke: "#ebd094",
+        guessedFill: "#2c4a6e",
+        guessedStroke: "#7da2ce",
+        highlightFill: "#3d6a63",
+        highlightStroke: "#8ec5bc",
+        labelText: "#ede8df",
+        compassStroke: "#c5a059",
+      }
+    : {
+        oceanStart: "#efe9da",
+        oceanMid: "#e7dfc9",
+        oceanEnd: "#ded4ba",
+        graticule: "#c6b99c",
+        landBase: "#dfd5be",
+        landStroke: "#9c8b6e",
+        landHover: "#d2c5a8",
+        landHoverStroke: "#5c4f3c",
+        correctFill: "#1b4d3e",
+        correctStroke: "#12362b",
+        missedFill: "#8b2635",
+        missedStroke: "#5f1621",
+        targetFill: "#b88a36",
+        targetStroke: "#6f4e14",
+        guessedFill: "#2b4668",
+        guessedStroke: "#1b2e46",
+        highlightFill: "#315b50",
+        highlightStroke: "#1e3d35",
+        labelText: "#1b1917",
+        compassStroke: "#8a6d33",
+      };
+
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 shadow-2xl backdrop-blur-xl transition-all overscroll-contain ${className}`}
-      onMouseUp={handleMouseUp}
-      onMouseLeave={() => {
-        handleMouseUp();
+      className={`relative w-full overflow-hidden rounded-2xl border border-border bg-card shadow-lg transition-all overscroll-contain ${className}`}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      onPointerLeave={() => {
+        handlePointerUp();
         setHoveredEntity(null);
       }}
     >
       {/* Interactive Map Overlay Controls */}
       {interactive && (
-        <div className="absolute right-4 top-4 z-20 flex flex-col gap-1.5 rounded-2xl border border-white/10 bg-slate-950/80 p-1.5 shadow-xl backdrop-blur-md">
+        <div className="absolute right-4 top-4 z-20 flex flex-col gap-1 rounded-xl border border-border bg-surface/90 p-1 shadow-md backdrop-blur-md">
           <button
+            type="button"
             onClick={zoomIn}
             aria-label="Zoom in"
             title="Zoom In"
-            className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-300 transition-colors hover:bg-white/10 hover:text-white active:scale-95"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-foreground/80 transition-colors hover:bg-muted hover:text-foreground active:scale-95"
           >
             <ZoomIn className="h-4 w-4" />
           </button>
           <button
+            type="button"
             onClick={zoomOut}
             aria-label="Zoom out"
             title="Zoom Out"
-            className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-300 transition-colors hover:bg-white/10 hover:text-white active:scale-95"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-foreground/80 transition-colors hover:bg-muted hover:text-foreground active:scale-95"
           >
             <ZoomOut className="h-4 w-4" />
           </button>
+          {targetEntity && !isSilhouette && (
+            <button
+              type="button"
+              onClick={focusOnTarget}
+              aria-label="Center on Target"
+              title="Center on Highlighted Region"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-accent transition-colors hover:bg-muted active:scale-95"
+            >
+              <Crosshair className="h-4 w-4" />
+            </button>
+          )}
           <button
+            type="button"
             onClick={resetView}
             aria-label="Reset View"
             title="Reset Map View"
-            className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-300 transition-colors hover:bg-white/10 hover:text-white active:scale-95"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-foreground/80 transition-colors hover:bg-muted hover:text-foreground active:scale-95"
           >
             <RotateCcw className="h-4 w-4" />
           </button>
         </div>
       )}
 
+      {/* Compact Cartographic Legend */}
+      <div className="pointer-events-none absolute bottom-3 right-3 z-20 hidden sm:flex items-center gap-3 rounded-xl border border-border/80 bg-surface/85 px-3 py-1.5 text-[10px] font-semibold text-muted-foreground shadow-sm backdrop-blur-md">
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: palette.targetFill }} />
+          Target
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: palette.correctFill }} />
+          Found
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: palette.guessedFill }} />
+          Guessed
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: palette.missedFill }} />
+          Missed
+        </span>
+      </div>
+
+      {/* Hover Tooltip for Revealed / Filled / Missed Regions */}
+      {hoveredEntity &&
+        (showLabels ||
+          Boolean(correctEntityId) ||
+          filledEntityIds.includes(hoveredEntity.id) ||
+          missedEntityIds.includes(hoveredEntity.id)) &&
+        mousePos && (
+          <div
+            className="pointer-events-none absolute z-30 rounded-lg border border-border bg-surface/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-lg backdrop-blur-md"
+            style={{
+              left: Math.min(mousePos.x + 12, 680),
+              top: Math.max(mousePos.y - 28, 12),
+            }}
+          >
+            {hoveredEntity.flagEmoji ? `${hoveredEntity.flagEmoji} ` : ""}
+            {hoveredEntity.name}
+          </div>
+        )}
+
       {/* Target Result Indicator on Map when Round Over */}
       {correctEntityId && targetEntity && (
-        <div className="absolute left-4 top-4 z-20 flex items-center gap-2.5 rounded-2xl border border-emerald-500/40 bg-slate-950/90 px-3.5 py-2 shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="absolute left-4 top-4 z-20 flex items-center gap-2.5 rounded-xl border border-primary/40 bg-surface/95 px-3.5 py-2 shadow-lg backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-200">
           <span className="text-2xl">{targetEntity.flagEmoji}</span>
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Target Location</span>
-            <h4 className="text-xs font-black text-white">{targetEntity.name}</h4>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-primary">Target Location</span>
+            <h4 className="font-serif text-sm font-bold text-foreground">{targetEntity.name}</h4>
           </div>
         </div>
       )}
@@ -226,24 +357,24 @@ export default function InteractiveGeoMap({
         ref={svgRef}
         viewBox={`0 0 ${width} ${height}`}
         className={`h-full w-full select-none touch-none ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
       >
         <defs>
           <radialGradient id="oceanGrad" cx="50%" cy="50%" r="75%">
-            <stop offset="0%" stopColor="#0b1329" />
-            <stop offset="60%" stopColor="#050a18" />
-            <stop offset="100%" stopColor="#020612" />
+            <stop offset="0%" stopColor={palette.oceanStart} />
+            <stop offset="60%" stopColor={palette.oceanMid} />
+            <stop offset="100%" stopColor={palette.oceanEnd} />
           </radialGradient>
           <filter id="targetGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
           <filter id="successGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="5" result="blur" />
+            <feGaussianBlur stdDeviation="3" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -253,6 +384,24 @@ export default function InteractiveGeoMap({
 
         {/* Ocean Background Layer */}
         <rect width={width} height={height} fill="url(#oceanGrad)" />
+
+        {/* Subtle Cartographic Frame & Compass Rose Watermark */}
+        <rect
+          x="10"
+          y="10"
+          width={width - 20}
+          height={height - 20}
+          fill="none"
+          stroke={palette.compassStroke}
+          strokeWidth="0.75"
+          opacity={0.3}
+        />
+        <g transform={`translate(46, ${height - 46})`} opacity={0.35}>
+          <circle r="18" fill="none" stroke={palette.compassStroke} strokeWidth="0.9" />
+          <circle r="13" fill="none" stroke={palette.compassStroke} strokeWidth="0.5" strokeDasharray="2,2" />
+          <path d="M0,-22 L3,-4 L22,0 L4,3 L0,22 L-3,4 L-22,0 L-4,-3 Z" fill={palette.compassStroke} />
+          <text y="-25" textAnchor="middle" fill={palette.compassStroke} fontSize="7" fontWeight="bold">N</text>
+        </g>
 
         {/* Transformed Map Layer */}
         <g
@@ -267,10 +416,10 @@ export default function InteractiveGeoMap({
             <path
               d={graticulePath}
               fill="none"
-              stroke="#1e293b"
+              stroke={palette.graticule}
               strokeWidth={0.5 / Math.sqrt(zoom)}
               strokeDasharray="2,4"
-              opacity={0.6}
+              opacity={0.65}
             />
           )}
 
@@ -285,37 +434,37 @@ export default function InteractiveGeoMap({
             const isHovered = hoveredEntity?.id === entity.id;
 
             // Compute Fill and Stroke Color Palette
-            let fillColor = "#1e293b"; // base slate-800
-            let strokeColor = "#334155"; // slate-700
-            let strokeWidth = 0.6;
+            let fillColor = palette.landBase;
+            let strokeColor = palette.landStroke;
+            let strokeWidth = 0.65;
             let filter = "";
 
             if (isCorrect || isFilled) {
-              fillColor = "#10b981"; // Emerald-500
-              strokeColor = "#34d399";
-              strokeWidth = 1.6;
+              fillColor = palette.correctFill;
+              strokeColor = palette.correctStroke;
+              strokeWidth = 1.4;
               filter = "url(#successGlow)";
             } else if (isMissed) {
-              fillColor = "#f43f5e"; // Rose-500
-              strokeColor = "#fda4af";
-              strokeWidth = 1.4;
+              fillColor = palette.missedFill;
+              strokeColor = palette.missedStroke;
+              strokeWidth = 1.2;
             } else if (isTarget && !isSilhouette) {
-              fillColor = "#6366f1"; // Indigo-500
-              strokeColor = "#c7d2fe"; // Indigo-200
-              strokeWidth = 2.2;
+              fillColor = palette.targetFill;
+              strokeColor = palette.targetStroke;
+              strokeWidth = 2.0;
               filter = "url(#targetGlow)";
             } else if (isGuessed) {
-              fillColor = "#f59e0b"; // Amber-500
-              strokeColor = "#fde68a";
-              strokeWidth = 1.2;
+              fillColor = palette.guessedFill;
+              strokeColor = palette.guessedStroke;
+              strokeWidth = 1.1;
             } else if (isHighlighted) {
-              fillColor = "#38bdf8"; // Sky-400
-              strokeColor = "#bae6fd";
-              strokeWidth = 1.5;
+              fillColor = palette.highlightFill;
+              strokeColor = palette.highlightStroke;
+              strokeWidth = 1.4;
             } else if (isHovered) {
-              fillColor = "#334155"; // Slate-700
-              strokeColor = "#94a3b8";
-              strokeWidth = 1.0;
+              fillColor = palette.landHover;
+              strokeColor = palette.landHoverStroke;
+              strokeWidth = 0.95;
             }
 
             return (
@@ -326,7 +475,7 @@ export default function InteractiveGeoMap({
                   stroke={strokeColor}
                   strokeWidth={strokeWidth / Math.sqrt(zoom)}
                   filter={filter}
-                  className="transition-all duration-200 cursor-pointer hover:brightness-110"
+                  className="transition-all duration-200 cursor-pointer hover:brightness-105"
                   onMouseEnter={() => setHoveredEntity(entity)}
                   onMouseLeave={() => setHoveredEntity(null)}
                   onClick={(e) => {
@@ -343,9 +492,9 @@ export default function InteractiveGeoMap({
                     y={projectedCenter[1]}
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    fill="#ffffff"
+                    fill={isFilled || isMissed ? "#ffffff" : palette.labelText}
                     fontSize={Math.max(8.5 / zoom, 5.5)}
-                    className="pointer-events-none font-bold drop-shadow-md"
+                    className="pointer-events-none font-bold drop-shadow-sm"
                   >
                     {entity.name}
                   </text>
@@ -360,33 +509,33 @@ export default function InteractiveGeoMap({
               <circle
                 r={12 / Math.sqrt(zoom)}
                 fill="none"
-                stroke={correctEntityId ? "#10b981" : "#6366f1"}
+                stroke={correctEntityId ? palette.correctFill : palette.targetFill}
                 strokeWidth={2 / Math.sqrt(zoom)}
                 className="animate-ping opacity-75"
               />
               <circle
                 r={5 / Math.sqrt(zoom)}
                 fill="#ffffff"
-                stroke={correctEntityId ? "#10b981" : "#6366f1"}
+                stroke={correctEntityId ? palette.correctFill : palette.targetFill}
                 strokeWidth={2.5 / Math.sqrt(zoom)}
               />
               {correctEntityId && (
                 <g transform={`translate(0, ${-18 / Math.sqrt(zoom)})`}>
                   <rect
-                    x={-50 / Math.sqrt(zoom)}
+                    x={-54 / Math.sqrt(zoom)}
                     y={-14 / Math.sqrt(zoom)}
-                    width={100 / Math.sqrt(zoom)}
+                    width={108 / Math.sqrt(zoom)}
                     height={18 / Math.sqrt(zoom)}
-                    rx={6 / Math.sqrt(zoom)}
-                    fill="#0f172a"
-                    stroke="#10b981"
+                    rx={5 / Math.sqrt(zoom)}
+                    fill={isDark ? "#151916" : "#fcfaf5"}
+                    stroke={palette.correctFill}
                     strokeWidth={1.2 / Math.sqrt(zoom)}
-                    opacity={0.95}
+                    opacity={0.96}
                   />
                   <text
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    fill="#f8fafc"
+                    fill={palette.labelText}
                     fontSize={Math.max(9 / Math.sqrt(zoom), 7)}
                     fontWeight="bold"
                     y={-4 / Math.sqrt(zoom)}
@@ -407,14 +556,14 @@ export default function InteractiveGeoMap({
             >
               <circle
                 r={6 / Math.sqrt(zoom)}
-                fill="#ef4444"
+                fill={palette.missedFill}
                 stroke="#ffffff"
                 strokeWidth={2 / Math.sqrt(zoom)}
               />
               <circle
                 r={14 / Math.sqrt(zoom)}
                 fill="none"
-                stroke="#ef4444"
+                stroke={palette.missedFill}
                 strokeWidth={1.5 / Math.sqrt(zoom)}
                 className="animate-ping"
               />

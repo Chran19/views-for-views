@@ -77,7 +77,7 @@ export default function GeographyGameContainer({
   const [isRoundOver, setIsRoundOver] = useState<boolean>(false);
   const [isWon, setIsWon] = useState<boolean>(false);
   const [timeSpentSeconds, setTimeSpentSeconds] = useState<number>(0);
-  const [hintRevealed, setHintRevealed] = useState<boolean>(false);
+  const [hintLevel, setHintLevel] = useState<number>(0);
   const [findClickPoint, setFindClickPoint] = useState<[number, number] | null>(null);
   const [correctEntityId, setCorrectEntityId] = useState<string | null>(null);
 
@@ -85,6 +85,7 @@ export default function GeographyGameContainer({
   const [namedEntityIds, setNamedEntityIds] = useState<string[]>([]);
   const [missedEntityIds, setMissedEntityIds] = useState<string[]>([]);
   const [isNameAllGivenUp, setIsNameAllGivenUp] = useState<boolean>(false);
+  const [hintedEntityId, setHintedEntityId] = useState<string | null>(null);
 
   const dataset = useMemo(() => getDataset(datasetId), [datasetId]);
   const activeEntities = useMemo(() => {
@@ -119,7 +120,7 @@ export default function GeographyGameContainer({
     setIsRoundOver(false);
     setIsWon(false);
     setTimeSpentSeconds(0);
-    setHintRevealed(false);
+    setHintLevel(0);
     setFindClickPoint(null);
     setCorrectEntityId(null);
 
@@ -127,6 +128,7 @@ export default function GeographyGameContainer({
     setNamedEntityIds([]);
     setMissedEntityIds([]);
     setIsNameAllGivenUp(false);
+    setHintedEntityId(null);
   }, [activeEntities, dataset, forcedTargetSlug]);
 
   // Reset or start round on dataset or mode change
@@ -266,11 +268,15 @@ export default function GeographyGameContainer({
     if (!namedEntityIds.includes(entityId)) {
       setNamedEntityIds((prev) => [...prev, entityId]);
     }
+    if (hintedEntityId === entityId) {
+      setHintedEntityId(null);
+    }
   };
 
   // Name-All Mode Handler: give up & reveal
   const handleNameAllGiveUp = () => {
     setIsNameAllGivenUp(true);
+    setHintedEntityId(null);
     const missing = activeEntities
       .filter((e) => !namedEntityIds.includes(e.id))
       .map((e) => e.id);
@@ -282,12 +288,26 @@ export default function GeographyGameContainer({
     setNamedEntityIds([]);
     setMissedEntityIds([]);
     setIsNameAllGivenUp(false);
+    setHintedEntityId(null);
   };
 
   const handleRevealHint = () => {
-    if (hintRevealed || isRoundOver || !targetEntity) return;
-    setHintRevealed(true);
-    setScore((prev) => Math.max(0, prev - 50));
+    if (hintLevel >= 3 || isRoundOver || !targetEntity) return;
+    const nextLevel = hintLevel + 1;
+    const penalties = [0, 25, 40, 60];
+    setHintLevel(nextLevel);
+    setScore((prev) => Math.max(0, prev - penalties[nextLevel]));
+  };
+
+  const maskNameHint = (name: string) => {
+    if (name.length <= 2) return `${name[0]} _`;
+    return name
+      .split(" ")
+      .map((word) => {
+        if (word.length <= 2) return word[0] + "_".repeat(word.length - 1);
+        return word[0] + " " + "_ ".repeat(word.length - 2) + word[word.length - 1];
+      })
+      .join("   ");
   };
 
   // Derive which datasets & modes to show
@@ -295,12 +315,12 @@ export default function GeographyGameContainer({
   const showDatasetSwitcher = visibleDatasets.length > 1;
 
   const ALL_MODES: Array<{ id: GameMode; icon: React.ReactNode; getLabel: (noun: string) => string; activeColor: string }> = [
-    { id: "guess-map", icon: <Globe className="h-3.5 w-3.5" />, getLabel: (n) => `Guess the ${n.charAt(0).toUpperCase() + n.slice(1)}`, activeColor: "bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 shadow-sm" },
-    { id: "find-map", icon: <Map className="h-3.5 w-3.5" />, getLabel: (n) => `Find the ${n.charAt(0).toUpperCase() + n.slice(1)}`, activeColor: "bg-violet-500/20 text-violet-400 border border-violet-500/40 shadow-sm" },
-    { id: "name-all", icon: <Edit3 className="h-3.5 w-3.5" />, getLabel: () => "Name All (Fill Map)", activeColor: "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-sm" },
-    { id: "shape-quiz", icon: <Sparkles className="h-3.5 w-3.5" />, getLabel: () => "Shape Quiz", activeColor: "bg-sky-500/20 text-sky-400 border border-sky-500/40 shadow-sm" },
-    { id: "speed-run", icon: <Zap className="h-3.5 w-3.5" />, getLabel: () => "Speed Run 60s", activeColor: "bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-sm" },
-    { id: "daily", icon: <CalendarDays className="h-3.5 w-3.5" />, getLabel: () => "Daily Challenge", activeColor: "bg-rose-500/20 text-rose-400 border border-rose-500/40 shadow-sm" },
+    { id: "guess-map", icon: <Globe className="h-3.5 w-3.5" />, getLabel: (n) => `Guess the ${n.charAt(0).toUpperCase() + n.slice(1)}`, activeColor: "bg-primary text-primary-foreground shadow-sm" },
+    { id: "find-map", icon: <Map className="h-3.5 w-3.5" />, getLabel: (n) => `Find the ${n.charAt(0).toUpperCase() + n.slice(1)}`, activeColor: "bg-accent text-primary-foreground shadow-sm" },
+    { id: "name-all", icon: <Edit3 className="h-3.5 w-3.5" />, getLabel: () => "Name All (Fill Map)", activeColor: "bg-emerald-800/15 dark:bg-emerald-400/15 text-emerald-800 dark:text-emerald-400 border border-emerald-800/30 dark:border-emerald-400/30 shadow-sm" },
+    { id: "shape-quiz", icon: <Sparkles className="h-3.5 w-3.5" />, getLabel: () => "Shape Quiz", activeColor: "bg-slate-700/15 dark:bg-slate-300/15 text-slate-800 dark:text-slate-200 border border-slate-700/30 dark:border-slate-300/30 shadow-sm" },
+    { id: "speed-run", icon: <Zap className="h-3.5 w-3.5" />, getLabel: () => "Speed Run 60s", activeColor: "bg-amber-800/15 dark:bg-amber-400/15 text-amber-800 dark:text-amber-400 border border-amber-800/30 dark:border-amber-400/30 shadow-sm" },
+    { id: "daily", icon: <CalendarDays className="h-3.5 w-3.5" />, getLabel: () => "Daily Challenge", activeColor: "bg-rose-900/15 dark:bg-rose-400/15 text-rose-900 dark:text-rose-300 border border-rose-900/30 dark:border-rose-400/30 shadow-sm" },
   ];
   const visibleModes = allowedModes ? ALL_MODES.filter((m) => allowedModes.includes(m.id)) : ALL_MODES.filter((m) => m.id !== "speed-run" && m.id !== "daily");
 
@@ -332,8 +352,8 @@ export default function GeographyGameContainer({
                   onClick={() => setDatasetId(dsId)}
                   className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
                     datasetId === dsId
-                      ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/25 scale-105"
-                      : "border border-border bg-muted/30 text-foreground hover:bg-muted"
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "border border-border bg-muted/40 text-foreground hover:bg-muted"
                   }`}
                 >
                   {datasetIcons[dsId]}
@@ -345,12 +365,12 @@ export default function GeographyGameContainer({
 
           {/* User Streak & Score Badge */}
           <div className={`flex items-center gap-3 ${showDatasetSwitcher ? "ml-auto" : ""}`}>
-            <div className="flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-500">
-              <Flame className="h-4 w-4 fill-amber-500" />
+            <div className="flex items-center gap-1.5 rounded-xl border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-bold text-accent">
+              <Flame className="h-4 w-4 fill-accent" />
               <span>{streak} Streak</span>
             </div>
             {mode !== "name-all" && (
-              <div className="flex items-center gap-1.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 text-xs font-bold text-indigo-400">
+              <div className="flex items-center gap-1.5 rounded-xl border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary">
                 <Trophy className="h-4 w-4" />
                 <span>{score} pts</span>
               </div>
@@ -410,7 +430,7 @@ export default function GeographyGameContainer({
             {/* Top Status Header above Map */}
             <div className="flex items-center justify-between border-b border-border/60 bg-muted/30 px-5 py-3">
               <div className="flex items-center gap-2">
-                <span className="flex h-2.5 w-2.5 rounded-full bg-indigo-500 animate-pulse" />
+                <span className="flex h-2.5 w-2.5 rounded-full bg-accent animate-pulse" />
                 <span className="text-xs font-bold text-foreground">
                   {mode === "name-all"
                     ? `Fill the Map: ${namedEntityIds.length}/${activeEntities.length} Named`
@@ -423,7 +443,7 @@ export default function GeographyGameContainer({
               </div>
 
               {isRoundOver && targetEntity && mode !== "name-all" && (
-                <div className="flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 text-xs font-bold text-emerald-400">
+                <div className="flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-0.5 text-xs font-bold text-primary">
                   <MapPin className="h-3.5 w-3.5" />
                   <span>{targetEntity.name}</span>
                 </div>
@@ -433,16 +453,18 @@ export default function GeographyGameContainer({
             {/* Map Canvas */}
             <div className="p-3 sm:p-4">
               {mode === "shape-quiz" && targetEntity ? (
-                <SilhouetteViewer entity={targetEntity} showHint={hintRevealed || isRoundOver} />
+                <SilhouetteViewer entity={targetEntity} showHint={hintLevel > 0 || isRoundOver} />
               ) : (
                 <InteractiveGeoMap
                   entities={activeEntities}
                   datasetId={datasetId}
+                  activeContinent={continent}
                   targetEntity={mode !== "find-map" || isRoundOver ? targetEntity : null}
                   guessedEntityIds={guesses.map((g) => g.guessId)}
                   filledEntityIds={namedEntityIds}
                   missedEntityIds={missedEntityIds}
                   correctEntityId={correctEntityId}
+                  highlightedEntityId={hintedEntityId}
                   onEntityClick={handleMapEntityClick}
                   selectedClickPoint={findClickPoint}
                   interactive={true}
@@ -466,6 +488,7 @@ export default function GeographyGameContainer({
               missedEntityIds={missedEntityIds}
               isGivenUp={isNameAllGivenUp}
               onEntityNamed={handleNameAllEntityNamed}
+              onHintEntity={setHintedEntityId}
               onGiveUp={handleNameAllGiveUp}
               onReset={handleNameAllReset}
             />
@@ -486,14 +509,14 @@ export default function GeographyGameContainer({
             <div className="flex flex-col gap-4 rounded-3xl border border-border/80 bg-surface/90 p-5 shadow-xl backdrop-blur-2xl sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-accent">
                     {mode === "find-map"
                       ? "Target Search"
                       : mode === "shape-quiz"
                       ? "Shape Quiz"
                       : "Map Guessing"}
                   </span>
-                  <h3 className="text-xl font-black text-foreground sm:text-2xl">
+                  <h3 className="font-serif text-xl font-bold text-foreground sm:text-2xl">
                     {mode === "find-map" && targetEntity
                       ? `Locate ${targetEntity.name}`
                       : mode === "shape-quiz"
@@ -513,13 +536,28 @@ export default function GeographyGameContainer({
                   : "Enter your guess below. Distance and bearing clues will guide you."}
               </p>
 
-              {/* Hint Card if unlocked */}
-              {hintRevealed && targetEntity && (
-                <div className="flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs font-semibold text-amber-300 animate-in fade-in zoom-in-95 duration-200">
-                  <Sparkles className="h-4 w-4 shrink-0" />
-                  <span>
-                     Capital: <strong>{targetEntity.capital}</strong> • Starts with: <strong>{targetEntity.name[0]}</strong>
-                  </span>
+              {/* Progressive 3-Tier Hints */}
+              {hintLevel > 0 && targetEntity && (
+                <div className="space-y-2 rounded-2xl border border-accent/35 bg-accent/10 p-3.5 text-xs text-foreground animate-in fade-in zoom-in-95 duration-200">
+                  <div className="flex items-center gap-2 font-semibold text-accent">
+                    <Sparkles className="h-4 w-4 shrink-0" />
+                    <span>
+                      Hint 1 (Region): <strong>{targetEntity.continent}</strong>
+                      {targetEntity.subregion ? ` • ${targetEntity.subregion}` : ""}
+                      {targetEntity.neighbors ? ` • ${targetEntity.neighbors.length} borders` : ""}
+                    </span>
+                  </div>
+                  {hintLevel >= 2 && (
+                    <div className="border-t border-accent/20 pt-2 text-foreground/90">
+                      Hint 2 (Capital & Scale): Capital is <strong>{targetEntity.capital}</strong>
+                      {targetEntity.areaSqKm ? ` • Area: ${targetEntity.areaSqKm.toLocaleString()} km²` : ""}
+                    </div>
+                  )}
+                  {hintLevel >= 3 && (
+                    <div className="border-t border-accent/20 pt-2 font-mono text-xs font-bold tracking-wider text-primary">
+                      Hint 3 (Pattern): {maskNameHint(targetEntity.name)} ({targetEntity.name.length} chars)
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -532,15 +570,39 @@ export default function GeographyGameContainer({
                     disabled={isRoundOver}
                     placeholder={`Type ${dataset.entityNoun} name... (e.g. ${dataset.entities[0]?.name || "France"})`}
                   />
-                  {!hintRevealed && (
+                  {hintLevel < 3 && (
                     <button
+                      type="button"
                       onClick={handleRevealHint}
-                      className="self-start text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1"
+                      className="self-start text-[11px] font-semibold text-accent hover:text-accent-hover transition-colors flex items-center gap-1"
                     >
-                      <span> Need a hint? (-50 pts)</span>
+                      <Sparkles className="h-3 w-3" />
+                      <span>
+                        {hintLevel === 0
+                          ? "Reveal Hint 1: Region (-25 pts)"
+                          : hintLevel === 1
+                          ? "Reveal Hint 2: Capital & Area (-40 pts)"
+                          : "Reveal Hint 3: Letter Pattern (-60 pts)"}
+                      </span>
                     </button>
                   )}
                 </div>
+              )}
+
+              {/* Hint button in Find on Map mode */}
+              {mode === "find-map" && hintLevel < 2 && (
+                <button
+                  type="button"
+                  onClick={handleRevealHint}
+                  className="self-start text-[11px] font-semibold text-accent hover:text-accent-hover transition-colors flex items-center gap-1"
+                >
+                  <Sparkles className="h-3 w-3" />
+                  <span>
+                    {hintLevel === 0
+                      ? "Reveal Hint 1: Continent & Subregion (-25 pts)"
+                      : "Reveal Hint 2: Capital & Area (-40 pts)"}
+                  </span>
+                </button>
               )}
             </div>
           )}

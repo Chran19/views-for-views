@@ -2,6 +2,12 @@ import { GeoDataset, DatasetId, GeographicEntity, Continent, DifficultyLevel } f
 import { WORLD_COUNTRIES } from "./worldCountries";
 import { US_STATES } from "./usStates";
 import { INDIA_STATES } from "./indiaStates";
+import { COUNTRY_CONTINENTS } from "./continents";
+
+const ENRICHED_WORLD_COUNTRIES = WORLD_COUNTRIES.map((c) => ({
+  ...c,
+  continent: COUNTRY_CONTINENTS[c.name] || "Global",
+}));
 
 export const DATASETS: Record<DatasetId, GeoDataset> = {
   "world-countries": {
@@ -15,7 +21,7 @@ export const DATASETS: Record<DatasetId, GeoDataset> = {
     defaultProjection: "naturalEarth",
     defaultCenter: [10, 20],
     defaultScale: 155,
-    entities: WORLD_COUNTRIES,
+    entities: ENRICHED_WORLD_COUNTRIES,
     continents: ["Africa", "Asia", "Europe", "North America", "South America", "Oceania"],
   },
   "us-states": {

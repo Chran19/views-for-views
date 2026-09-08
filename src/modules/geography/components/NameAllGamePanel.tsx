@@ -15,6 +15,7 @@ interface NameAllGamePanelProps {
   missedEntityIds: string[];
   isGivenUp: boolean;
   onEntityNamed: (entityId: string) => void;
+  onHintEntity?: (entityId: string | null) => void;
   onGiveUp: () => void;
   onReset: () => void;
 }
@@ -28,12 +29,14 @@ export default function NameAllGamePanel({
   missedEntityIds,
   isGivenUp,
   onEntityNamed,
+  onHintEntity,
   onGiveUp,
   onReset,
 }: NameAllGamePanelProps) {
   const [inputText, setInputText] = useState("");
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [hintTarget, setHintTarget] = useState<GeographicEntity | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const totalCount = entities.length;
@@ -91,8 +94,20 @@ export default function NameAllGamePanel({
 
     if (matched) {
       onEntityNamed(matched.id);
+      if (hintTarget?.id === matched.id) {
+        setHintTarget(null);
+      }
       setInputText(""); // Instantly clear input for rapid flow!
     }
+  };
+
+  const handleHintNext = () => {
+    const remaining = entities.filter((e) => !namedEntityIds.includes(e.id));
+    if (remaining.length === 0) return;
+    const pick = remaining[Math.floor(Math.random() * remaining.length)];
+    setHintTarget(pick);
+    onHintEntity?.(pick.id);
+    inputRef.current?.focus();
   };
 
   const handleShare = async () => {
@@ -122,15 +137,15 @@ export default function NameAllGamePanel({
       {/* Title & Progress Header */}
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-accent">
             Map Fill Challenge
           </span>
-          <h3 className="text-xl font-black text-foreground">
+          <h3 className="font-serif text-xl font-bold text-foreground">
             Name All {totalCount} {entityNounPlural}
           </h3>
         </div>
-        <div className="flex items-center gap-1.5 rounded-2xl border border-border bg-muted/40 px-3 py-1.5 text-xs font-bold text-foreground">
-          <Timer className="h-4 w-4 text-sky-400" />
+        <div className="flex items-center gap-1.5 rounded-xl border border-border bg-muted/40 px-3 py-1.5 text-xs font-bold text-foreground">
+          <Timer className="h-4 w-4 text-primary" />
           <span>{formatTime(elapsedSeconds)}</span>
         </div>
       </div>
@@ -138,14 +153,14 @@ export default function NameAllGamePanel({
       {/* Progress Bar */}
       <div className="space-y-1.5">
         <div className="flex justify-between text-xs font-bold">
-          <span className="text-emerald-400">
+          <span className="text-primary">
             {namedCount} / {totalCount} Named
           </span>
           <span className="text-muted-foreground">{percentage}%</span>
         </div>
         <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full bg-gradient-to-r from-indigo-500 via-emerald-500 to-teal-400 transition-all duration-300"
+            className="h-full bg-gradient-to-r from-primary via-accent to-primary transition-all duration-300"
             style={{ width: `${percentage}%` }}
           />
         </div>
@@ -161,27 +176,47 @@ export default function NameAllGamePanel({
               value={inputText}
               onChange={handleInputChange}
               placeholder={`Type any ${entityNoun} name...`}
-              className="w-full rounded-2xl border border-indigo-500/40 bg-surface px-4 py-3.5 text-sm font-semibold text-foreground placeholder:text-muted-foreground/60 shadow-inner focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all"
+              className="w-full rounded-xl border border-input-border bg-input px-4 py-3.5 text-sm font-semibold text-foreground placeholder:text-muted-foreground/70 shadow-inner focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
             />
             {namedCount > 0 && (
-              <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-400">
+              <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-primary">
                 +{namedCount}
               </div>
             )}
           </div>
 
-          <div className="flex gap-2">
+          {hintTarget && (
+            <div className="flex items-center gap-2 rounded-xl border border-accent/35 bg-accent/10 px-3 py-2 text-xs font-medium text-foreground animate-in fade-in duration-200">
+              <Sparkles className="h-3.5 w-3.5 text-accent shrink-0" />
+              <span>
+                Highlighted on map: Starts with <strong>&ldquo;{hintTarget.name[0]}&rdquo;</strong> • Capital: <strong>{hintTarget.capital}</strong>
+              </span>
+            </div>
+          )}
+
+          <div className="flex flex-wrap gap-2">
             <button
+              type="button"
+              onClick={handleHintNext}
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-accent/35 bg-accent/10 px-3 py-2 text-xs font-bold text-accent hover:bg-accent/20 transition-colors"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Hint Next</span>
+            </button>
+            <button
+              type="button"
               onClick={onGiveUp}
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-bold text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-bold text-muted-foreground hover:text-danger hover:bg-danger/10 transition-colors"
             >
               <Eye className="h-3.5 w-3.5" />
               <span>Give Up & Reveal</span>
             </button>
             <button
+              type="button"
               onClick={() => {
                 setElapsedSeconds(0);
                 setInputText("");
+                setHintTarget(null);
                 onReset();
               }}
               className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-bold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors ml-auto"
@@ -195,11 +230,11 @@ export default function NameAllGamePanel({
         /* Completed or Given Up Summary */
         <div className="rounded-2xl border border-border bg-muted/40 p-4 space-y-3 animate-in fade-in zoom-in-95 duration-200">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
-              {isCompleted ? <Trophy className="h-5 w-5 text-emerald-400" /> : <RotateCcw className="h-5 w-5" />}
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary">
+              {isCompleted ? <Trophy className="h-5 w-5 text-accent" /> : <RotateCcw className="h-5 w-5" />}
             </div>
             <div>
-              <h4 className="text-base font-black text-foreground">
+              <h4 className="font-serif text-lg font-bold text-foreground">
                 {isCompleted ? "Mastery Achieved!" : "Quiz Ended"}
               </h4>
               <p className="text-xs text-muted-foreground">
@@ -212,21 +247,24 @@ export default function NameAllGamePanel({
 
           <div className="flex gap-2 pt-1">
             <button
+              type="button"
               onClick={() => {
                 setElapsedSeconds(0);
                 setInputText("");
+                setHintTarget(null);
                 onReset();
               }}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2.5 text-xs font-bold text-white hover:bg-indigo-500 transition-colors shadow-md shadow-indigo-500/20"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary-hover transition-colors shadow-sm"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Play Again</span>
             </button>
             <button
+              type="button"
               onClick={handleShare}
               className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2.5 text-xs font-bold text-foreground hover:bg-muted transition-colors"
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Share2 className="h-3.5 w-3.5" />}
+              {copied ? <Check className="h-3.5 w-3.5 text-primary" /> : <Share2 className="h-3.5 w-3.5" />}
               <span>{copied ? "Copied!" : "Share"}</span>
             </button>
           </div>
