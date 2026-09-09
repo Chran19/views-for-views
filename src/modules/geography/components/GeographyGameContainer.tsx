@@ -48,6 +48,7 @@ import {
   CalendarDays,
   SkipForward,
   Compass,
+  Lightbulb,
 } from "lucide-react";
 
 const ALL_CONTINENTS: (Continent | "all")[] = [
@@ -529,52 +530,55 @@ export default function GeographyGameContainer({
       </div>
 
       {/* 2. Expansive Workbench: Map Stage (Left 7/12) + Command Drawer (Right 5/12) */}
-      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* Map Stage */}
         <div className="relative lg:col-span-7 xl:col-span-8">
-          {/* Floating Objective HUD */}
-          {!correctEntityId && (
-            <div className="pointer-events-none absolute left-4 top-4 z-20 flex items-center gap-2 rounded-xl border border-border/90 bg-surface/90 px-3.5 py-2 text-xs font-semibold text-foreground shadow-md backdrop-blur-md">
-              <Compass className="h-3.5 w-3.5 text-accent" />
-              <span>
-                {mode === "name-all"
-                  ? `Atlas Fill: ${namedEntityIds.length} / ${activeEntities.length} ${dataset.entityNounPlural}`
-                  : mode === "find-map" && targetEntity
-                  ? `Locate: ${targetEntity.name}`
-                  : mode === "shape-quiz"
-                  ? "Silhouette Inspection"
-                  : mode === "speed-run"
-                  ? `Speed Run • ${speedTimeLeft}s left • ${speedSolvedCount} solved`
-                  : mode === "daily"
-                  ? `Daily Challenge #${dailyPuzzleNumber}`
-                  : `Identify highlighted ${dataset.entityNoun}`}
-              </span>
-            </div>
-          )}
+          <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-2 shadow-xl">
+            {/* Floating Objective HUD */}
+            {!correctEntityId && (
+              <div className="pointer-events-none absolute left-5 top-5 z-20 flex items-center gap-2.5 rounded-full border border-border/90 bg-surface/95 px-4 py-2 text-xs font-semibold text-foreground shadow-lg backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+                <Compass className="h-3.5 w-3.5 text-accent" />
+                <span>
+                  {mode === "name-all"
+                    ? `Atlas Fill • ${namedEntityIds.length} / ${activeEntities.length} ${dataset.entityNounPlural}`
+                    : mode === "find-map" && targetEntity
+                    ? `Locate: ${targetEntity.name}`
+                    : mode === "shape-quiz"
+                    ? "Silhouette Inspection"
+                    : mode === "speed-run"
+                    ? `Speed Run • ${speedTimeLeft}s • ${speedSolvedCount} solved`
+                    : mode === "daily"
+                    ? `Daily Challenge #${dailyPuzzleNumber}`
+                    : `Identify highlighted ${dataset.entityNoun}`}
+                </span>
+              </div>
+            )}
 
-          {mode === "shape-quiz" && targetEntity ? (
-            <SilhouetteViewer
-              entity={targetEntity}
-              showHint={hintLevel > 0 || isRoundOver}
-              className="h-[460px] sm:h-[520px] lg:h-[580px]"
-            />
-          ) : (
-            <InteractiveGeoMap
-              entities={activeEntities}
-              datasetId={datasetId}
-              activeContinent={continent}
-              targetEntity={mode !== "find-map" || isRoundOver ? targetEntity : null}
-              guessedEntityIds={guesses.map((g) => g.guessId)}
-              filledEntityIds={namedEntityIds}
-              missedEntityIds={missedEntityIds}
-              correctEntityId={correctEntityId}
-              highlightedEntityId={hintedEntityId}
-              onEntityClick={handleMapEntityClick}
-              selectedClickPoint={findClickPoint}
-              interactive={true}
-              className="h-[460px] sm:h-[520px] lg:h-[580px]"
-            />
-          )}
+            {mode === "shape-quiz" && targetEntity ? (
+              <SilhouetteViewer
+                entity={targetEntity}
+                showHint={hintLevel > 0 || isRoundOver}
+                className="h-[460px] sm:h-[520px] lg:h-[580px]"
+              />
+            ) : (
+              <InteractiveGeoMap
+                entities={activeEntities}
+                datasetId={datasetId}
+                activeContinent={continent}
+                targetEntity={mode !== "find-map" || isRoundOver ? targetEntity : null}
+                guessedEntityIds={guesses.map((g) => g.guessId)}
+                filledEntityIds={namedEntityIds}
+                missedEntityIds={missedEntityIds}
+                correctEntityId={correctEntityId}
+                highlightedEntityId={hintedEntityId}
+                onEntityClick={handleMapEntityClick}
+                selectedClickPoint={findClickPoint}
+                interactive={true}
+                className="h-[460px] sm:h-[520px] lg:h-[580px]"
+              />
+            )}
+          </div>
         </div>
 
         {/* Right Command & Telemetry Drawer */}
@@ -594,9 +598,9 @@ export default function GeographyGameContainer({
               onReset={handleNameAllReset}
             />
           ) : mode === "speed-run" && speedIsOver ? (
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-md space-y-4">
+            <div className="rounded-3xl border border-border bg-card p-6 shadow-lg space-y-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent">
                   <Zap className="h-6 w-6" />
                 </div>
                 <div>
@@ -632,10 +636,11 @@ export default function GeographyGameContainer({
               onPlayAgain={() => startNewRound(true)}
             />
           ) : (
-            <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-5 shadow-lg sm:p-6">
+              {/* Top Prompt & Timer */}
+              <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-accent">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-accent">
                     {mode === "find-map"
                       ? "Pinpoint Target"
                       : mode === "shape-quiz"
@@ -646,7 +651,7 @@ export default function GeographyGameContainer({
                       ? `Daily #${dailyPuzzleNumber}`
                       : "Atlas Challenge"}
                   </span>
-                  <h3 className="font-serif text-2xl font-bold text-foreground">
+                  <h3 className="mt-2 font-serif text-2xl font-bold leading-tight text-foreground">
                     {mode === "find-map" && targetEntity
                       ? `Locate ${targetEntity.name}`
                       : mode === "shape-quiz"
@@ -654,98 +659,122 @@ export default function GeographyGameContainer({
                       : `Which ${dataset.entityNoun} is highlighted?`}
                   </h3>
                 </div>
-                <div className="flex items-center gap-1.5 rounded-xl border border-border bg-muted/40 px-2.5 py-1.5 text-xs font-bold text-foreground shrink-0">
+                <div className="flex items-center gap-1.5 rounded-xl border border-border bg-muted/50 px-3 py-1.5 text-xs font-bold text-foreground shrink-0">
                   <Timer className="h-3.5 w-3.5 text-primary" />
                   <span>{mode === "speed-run" ? `${speedTimeLeft}s` : `${timeSpentSeconds}s`}</span>
                 </div>
               </div>
 
-              <p className="text-xs text-muted-foreground">
+              {/* Visual Attempt Pips */}
+              {mode !== "speed-run" && (
+                <div className="flex items-center justify-between rounded-xl border border-border/70 bg-muted/30 px-3.5 py-2">
+                  <span className="text-[11px] font-semibold text-muted-foreground">
+                    Attempts Remaining
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    {Array.from({ length: mode === "find-map" ? 5 : 6 }).map((_, idx) => {
+                      const used = idx < guesses.length;
+                      return (
+                        <span
+                          key={idx}
+                          className={`h-2.5 w-5 rounded-full transition-all ${
+                            used ? "bg-danger/70" : "bg-primary/25 border border-primary/40"
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 {mode === "find-map"
                   ? "Click directly on the map to pinpoint its location."
-                  : "Type your answer below. Distance and cardinal bearing clues will guide you."}
+                  : "Type your answer below. Each guess reveals distance and directional bearing."}
               </p>
 
-              {/* Progressive 3-Tier Hints */}
-              {hintLevel > 0 && targetEntity && (
-                <div className="space-y-2 rounded-xl border border-accent/35 bg-accent/10 p-3 text-xs text-foreground">
-                  <div className="flex items-center gap-2 font-semibold text-accent">
-                    <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                    <span>
-                      Hint 1: <strong>{targetEntity.continent}</strong>
-                      {targetEntity.subregion ? ` • ${targetEntity.subregion}` : ""}
-                      {targetEntity.neighbors ? ` • ${targetEntity.neighbors.length} borders` : ""}
+              {mode !== "find-map" && (
+                <GuessInputBar
+                  entities={activeEntities}
+                  onGuessSubmit={handleGuessSubmit}
+                  disabled={isRoundOver}
+                  placeholder={`Type ${dataset.entityNoun} name...`}
+                />
+              )}
+
+              {/* Prominent Full-Width "Use Hint" Button */}
+              {((mode !== "find-map" && hintLevel < 3) || (mode === "find-map" && hintLevel < 2)) && (
+                <button
+                  type="button"
+                  onClick={handleRevealHint}
+                  className="group flex w-full items-center justify-between rounded-2xl border-2 border-accent/40 bg-accent/10 px-4 py-3 text-left transition-all hover:border-accent hover:bg-accent/20 active:scale-[0.99]"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent text-primary-foreground shadow-sm">
+                      <Lightbulb className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-foreground">
+                        {hintLevel === 0 ? "Use Hint" : "Use Another Hint"}
+                      </div>
+                      <div className="text-[11px] font-medium text-muted-foreground">
+                        {hintLevel === 0
+                          ? "Reveals continent, subregion & borders"
+                          : hintLevel === 1
+                          ? "Reveals capital city & land area"
+                          : "Reveals letter pattern & length"}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex flex-col items-end shrink-0">
+                    <span className="rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-bold text-accent border border-accent/30">
+                      {(mode === "find-map" ? 2 : 3) - hintLevel} left
+                    </span>
+                    <span className="mt-0.5 text-[10px] font-semibold text-muted-foreground">
+                      {hintLevel === 0 ? "-25 pts" : hintLevel === 1 ? "-40 pts" : "-60 pts"}
                     </span>
                   </div>
+                </button>
+              )}
+
+              {mode === "speed-run" && (
+                <button
+                  type="button"
+                  onClick={handleSpeedSkip}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-surface py-2 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                >
+                  <SkipForward className="h-3.5 w-3.5" />
+                  <span>Skip Target (-15 pts)</span>
+                </button>
+              )}
+
+              {/* Structured Hint Reveal Cards */}
+              {hintLevel > 0 && targetEntity && (
+                <div className="space-y-2 rounded-2xl border border-accent/30 bg-muted/30 p-3.5 text-xs">
+                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-accent">
+                    <span>Unlocked Hints</span>
+                    <span>{hintLevel} / {mode === "find-map" ? 2 : 3}</span>
+                  </div>
+                  <div className="rounded-xl border border-border bg-surface px-3 py-2">
+                    <span className="font-semibold text-accent">1. Region:</span>{" "}
+                    <strong className="text-foreground">{targetEntity.continent}</strong>
+                    {targetEntity.subregion ? ` • ${targetEntity.subregion}` : ""}
+                    {targetEntity.neighbors ? ` • ${targetEntity.neighbors.length} borders` : ""}
+                  </div>
                   {hintLevel >= 2 && (
-                    <div className="border-t border-accent/20 pt-1.5 text-foreground/90">
-                      Hint 2: Capital <strong>{targetEntity.capital}</strong>
+                    <div className="rounded-xl border border-border bg-surface px-3 py-2">
+                      <span className="font-semibold text-accent">2. Capital & Scale:</span>{" "}
+                      <strong className="text-foreground">{targetEntity.capital}</strong>
                       {targetEntity.areaSqKm ? ` • ${targetEntity.areaSqKm.toLocaleString()} km²` : ""}
                     </div>
                   )}
                   {hintLevel >= 3 && (
-                    <div className="border-t border-accent/20 pt-1.5 font-mono font-bold tracking-wider text-primary">
-                      Hint 3: {maskNameHint(targetEntity.name)} ({targetEntity.name.length})
+                    <div className="rounded-xl border border-border bg-surface px-3 py-2 font-mono font-bold tracking-wider text-primary">
+                      <span className="font-sans font-semibold text-accent">3. Pattern:</span>{" "}
+                      {maskNameHint(targetEntity.name)} ({targetEntity.name.length})
                     </div>
                   )}
                 </div>
-              )}
-
-              {mode !== "find-map" && (
-                <div className="flex flex-col gap-2.5">
-                  <GuessInputBar
-                    entities={activeEntities}
-                    onGuessSubmit={handleGuessSubmit}
-                    disabled={isRoundOver}
-                    placeholder={`Type ${dataset.entityNoun} name...`}
-                  />
-                  <div className="flex items-center justify-between gap-2">
-                    {hintLevel < 3 ? (
-                      <button
-                        type="button"
-                        onClick={handleRevealHint}
-                        className="flex items-center gap-1 text-[11px] font-semibold text-accent hover:text-accent-hover transition-colors"
-                      >
-                        <Sparkles className="h-3 w-3" />
-                        <span>
-                          {hintLevel === 0
-                            ? "Hint 1: Region (-25 pts)"
-                            : hintLevel === 1
-                            ? "Hint 2: Capital (-40 pts)"
-                            : "Hint 3: Letters (-60 pts)"}
-                        </span>
-                      </button>
-                    ) : (
-                      <span />
-                    )}
-
-                    {mode === "speed-run" && (
-                      <button
-                        type="button"
-                        onClick={handleSpeedSkip}
-                        className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        <SkipForward className="h-3 w-3" />
-                        <span>Skip (-15 pts)</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {mode === "find-map" && hintLevel < 2 && (
-                <button
-                  type="button"
-                  onClick={handleRevealHint}
-                  className="self-start flex items-center gap-1 text-[11px] font-semibold text-accent hover:text-accent-hover transition-colors"
-                >
-                  <Sparkles className="h-3 w-3" />
-                  <span>
-                    {hintLevel === 0
-                      ? "Hint 1: Continent & Subregion (-25 pts)"
-                      : "Hint 2: Capital & Area (-40 pts)"}
-                  </span>
-                </button>
               )}
             </div>
           )}
