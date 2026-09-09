@@ -90,6 +90,18 @@ export default function InteractiveGeoMap({
     }
   }, [datasetId, pathGenerator]);
 
+  // US Territories that geoAlbersUsa omits (FIPS: AS=60, GU=66, MP=69, PR=72, VI=78)
+  const US_TERRITORY_INSETS: Record<string, { abbr: string; x: number; y: number; w: number; h: number }> = useMemo(
+    () => ({
+      "72": { abbr: "PR", x: 545, y: 418, w: 72, h: 52 },
+      "78": { abbr: "VI", x: 623, y: 418, w: 72, h: 52 },
+      "66": { abbr: "GU", x: 701, y: 418, w: 72, h: 52 },
+      "69": { abbr: "MP", x: 779, y: 418, w: 72, h: 52 },
+      "60": { abbr: "AS", x: 857, y: 418, w: 72, h: 52 },
+    }),
+    []
+  );
+
   // Compute rendered SVG paths for all entities
   const paths = useMemo(() => {
     return entities.map((entity) => {
@@ -100,22 +112,42 @@ export default function InteractiveGeoMap({
         geometry: entity.geometry as any,
       };
 
-      const pathData = pathGenerator(feature as any) || "";
-      const projectedCenter = projection(entity.center) || [0, 0];
+      let pathData = pathGenerator(feature as any) || "";
+      let projectedCenter = projection(entity.center) || [0, 0];
+      let insetBox: { abbr: string; x: number; y: number; w: number; h: number } | null = null;
+
+      if (datasetId === "us-states" && !pathData) {
+        const box = US_TERRITORY_INSETS[entity.id] || US_TERRITORY_INSETS[String(Number(entity.id))];
+        if (box) {
+          insetBox = box;
+          const insetProj = geoMercator().fitExtent(
+            [
+              [box.x + 6, box.y + 6],
+              [box.x + box.w - 6, box.y + box.h - 16],
+            ],
+            feature as any
+          );
+          pathData = geoPath().projection(insetProj)(feature as any) || "";
+          projectedCenter = [box.x + box.w / 2, box.y + (box.h - 10) / 2];
+        }
+      }
 
       return {
         entity,
         pathData,
         projectedCenter,
+        insetBox,
       };
     });
-  }, [entities, pathGenerator, projection]);
+  }, [entities, pathGenerator, projection, datasetId, US_TERRITORY_INSETS]);
 
   // Target entity coordinates
   const targetProjectedCenter = useMemo(() => {
     if (!targetEntity) return null;
+    const matched = paths.find((p) => p.entity.id === targetEntity.id);
+    if (matched) return matched.projectedCenter;
     return projection(targetEntity.center) || null;
-  }, [targetEntity, projection]);
+  }, [targetEntity, paths, projection]);
 
   // Reset or auto-focus zoom & pan when dataset or continent filter changes
   useEffect(() => {
@@ -204,49 +236,49 @@ export default function InteractiveGeoMap({
 
   const palette = isDark
     ? {
-        oceanStart: "#0c1311",
-        oceanMid: "#090f0d",
-        oceanEnd: "#060a08",
-        graticule: "#27322b",
-        landBase: "#1c2420",
-        landStroke: "#38443c",
-        landHover: "#2a352f",
-        landHoverStroke: "#9c9487",
-        correctFill: "#2f7a5b",
-        correctStroke: "#68b894",
-        missedFill: "#8b2635",
-        missedStroke: "#d47683",
-        targetFill: "#b58e45",
-        targetStroke: "#ebd094",
-        guessedFill: "#2c4a6e",
-        guessedStroke: "#7da2ce",
-        highlightFill: "#3d6a63",
-        highlightStroke: "#8ec5bc",
-        labelText: "#ede8df",
-        compassStroke: "#c5a059",
-      }
+      oceanStart: "#0c1311",
+      oceanMid: "#090f0d",
+      oceanEnd: "#060a08",
+      graticule: "#27322b",
+      landBase: "#1c2420",
+      landStroke: "#38443c",
+      landHover: "#2a352f",
+      landHoverStroke: "#9c9487",
+      correctFill: "#2f7a5b",
+      correctStroke: "#68b894",
+      missedFill: "#8b2635",
+      missedStroke: "#d47683",
+      targetFill: "#b58e45",
+      targetStroke: "#ebd094",
+      guessedFill: "#2c4a6e",
+      guessedStroke: "#7da2ce",
+      highlightFill: "#3d6a63",
+      highlightStroke: "#8ec5bc",
+      labelText: "#ede8df",
+      compassStroke: "#c5a059",
+    }
     : {
-        oceanStart: "#efe9da",
-        oceanMid: "#e7dfc9",
-        oceanEnd: "#ded4ba",
-        graticule: "#c6b99c",
-        landBase: "#dfd5be",
-        landStroke: "#9c8b6e",
-        landHover: "#d2c5a8",
-        landHoverStroke: "#5c4f3c",
-        correctFill: "#1b4d3e",
-        correctStroke: "#12362b",
-        missedFill: "#8b2635",
-        missedStroke: "#5f1621",
-        targetFill: "#b88a36",
-        targetStroke: "#6f4e14",
-        guessedFill: "#2b4668",
-        guessedStroke: "#1b2e46",
-        highlightFill: "#315b50",
-        highlightStroke: "#1e3d35",
-        labelText: "#1b1917",
-        compassStroke: "#8a6d33",
-      };
+      oceanStart: "#efe9da",
+      oceanMid: "#e7dfc9",
+      oceanEnd: "#ded4ba",
+      graticule: "#c6b99c",
+      landBase: "#dfd5be",
+      landStroke: "#9c8b6e",
+      landHover: "#d2c5a8",
+      landHoverStroke: "#5c4f3c",
+      correctFill: "#1b4d3e",
+      correctStroke: "#12362b",
+      missedFill: "#8b2635",
+      missedStroke: "#5f1621",
+      targetFill: "#b88a36",
+      targetStroke: "#6f4e14",
+      guessedFill: "#2b4668",
+      guessedStroke: "#1b2e46",
+      highlightFill: "#315b50",
+      highlightStroke: "#1e3d35",
+      labelText: "#1b1917",
+      compassStroke: "#8a6d33",
+    };
 
   return (
     <div
@@ -424,7 +456,7 @@ export default function InteractiveGeoMap({
           )}
 
           {/* Render All Geographic Country/State Features */}
-          {paths.map(({ entity, pathData, projectedCenter }) => {
+          {paths.map(({ entity, pathData, projectedCenter, insetBox }) => {
             const isTarget = targetEntity?.id === entity.id;
             const isCorrect = correctEntityId === entity.id;
             const isGuessed = guessedEntityIds.includes(entity.id);
@@ -469,6 +501,41 @@ export default function InteractiveGeoMap({
 
             return (
               <g key={entity.id}>
+                {insetBox && (
+                  <g>
+                    <rect
+                      x={insetBox.x}
+                      y={insetBox.y}
+                      width={insetBox.w}
+                      height={insetBox.h}
+                      rx={6}
+                      fill={isDark ? "rgba(18, 24, 21, 0.72)" : "rgba(252, 250, 245, 0.72)"}
+                      stroke={isTarget ? palette.targetFill : palette.landStroke}
+                      strokeWidth={(isTarget ? 1.5 : 0.75) / Math.sqrt(zoom)}
+                      className="cursor-pointer"
+                      onMouseEnter={() => setHoveredEntity(entity)}
+                      onMouseLeave={() => setHoveredEntity(null)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (onEntityClick) {
+                          onEntityClick(entity, entity.center);
+                        }
+                      }}
+                    />
+                    <text
+                      x={insetBox.x + insetBox.w / 2}
+                      y={insetBox.y + insetBox.h - 4}
+                      textAnchor="middle"
+                      fill={palette.labelText}
+                      fontSize={7.5}
+                      fontWeight="bold"
+                      opacity={0.75}
+                      className="pointer-events-none"
+                    >
+                      {insetBox.abbr}
+                    </text>
+                  </g>
+                )}
                 <path
                   d={pathData}
                   fill={fillColor}
@@ -548,11 +615,10 @@ export default function InteractiveGeoMap({
           )}
 
           {/* Selected Click Pin Marker for Find-It Mode */}
-          {selectedClickPoint && (
+          {selectedClickPoint && projection(selectedClickPoint) && (
             <g
-              transform={`translate(${projection(selectedClickPoint)?.[0] || 0}, ${
-                projection(selectedClickPoint)?.[1] || 0
-              })`}
+              transform={`translate(${projection(selectedClickPoint)![0]}, ${projection(selectedClickPoint)![1]
+                })`}
             >
               <circle
                 r={6 / Math.sqrt(zoom)}
