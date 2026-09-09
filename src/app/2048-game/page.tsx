@@ -706,73 +706,79 @@ export default function Game2048Page() {
 
           {/* 4x4 Game Board */}
           <div
-            className={`relative aspect-square w-full touch-none select-none rounded-2xl border p-3 shadow-xl transition-colors duration-300 sm:p-3.5 ${
+            className={`relative aspect-square w-full touch-none select-none rounded-3xl border-2 p-3.5 shadow-[0_14px_38px_-12px_rgba(27,25,23,0.22)] transition-colors duration-300 sm:p-4 ${
               isBoardDark
-                ? "border-[#2f3630] bg-[#141915]"
-                : "border-[#cfc4ae] bg-[#d6cbb5]"
+                ? "border-[#363f37] bg-[#141915]"
+                : "border-[#c4b69b] bg-[#cfc3aa]"
             } ${isSwapping ? "ring-2 ring-accent ring-offset-2 ring-offset-background" : ""}`}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            {/* Background Grid Cells */}
-            <div className="grid h-full w-full grid-cols-4 grid-rows-4 gap-2.5 sm:gap-3">
-              {Array.from({ length: 16 }).map((_, i) => (
-                <div
-                  key={`bg-${i}`}
-                  className={`h-full w-full rounded-xl ${
-                    isBoardDark ? "bg-[#1f2620]" : "bg-[#e5dcc9]"
-                  }`}
-                />
-              ))}
-            </div>
-
-            {/* Foreground Animated Tiles */}
-            <div className="pointer-events-none absolute inset-0 p-3 sm:p-3.5">
-              {state.tiles.map((tile) => {
-                const style = getTileStyle(tile.value);
-                const left = `${tile.col * 25}%`;
-                const top = `${tile.row * 25}%`;
-                const isSwapSelected = isSwapping && swapFirstId === tile.id;
-
-                const fontSizeClass =
-                  tile.value >= 10000
-                    ? "text-xl sm:text-2xl"
-                    : tile.value >= 1000
-                    ? "text-2xl sm:text-3xl"
-                    : tile.value >= 100
-                    ? "text-3xl sm:text-4xl"
-                    : "text-4xl sm:text-[42px]";
-
-                return (
-                  <motion.div
-                    key={tile.id}
-                    layout
-                    initial={tile.isMerged ? { scale: 1.18 } : { scale: 0.25, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ type: "spring", stiffness: 360, damping: 26 }}
-                    className={`absolute h-[25%] w-[25%] p-1.5 ${
-                      isSwapping ? "pointer-events-auto cursor-pointer z-20" : "pointer-events-none"
+            {/* Inner Coordinate Stage (shared 12px gap geometry for 100% pixel-aligned cells & tiles) */}
+            <div className="relative h-full w-full">
+              {/* Background Recessed Grid Cells */}
+              <div className="grid h-full w-full grid-cols-4 grid-rows-4 gap-3">
+                {Array.from({ length: 16 }).map((_, i) => (
+                  <div
+                    key={`bg-${i}`}
+                    className={`h-full w-full rounded-xl shadow-[inset_0_2px_4px_rgba(0,0,0,0.08)] ${
+                      isBoardDark
+                        ? "bg-[#1d241e] border border-white/[0.04]"
+                        : "bg-[#dfd5c0] border border-black/[0.05]"
                     }`}
-                    style={{ top, left }}
-                    onClick={() => onTileClick(tile.id)}
-                  >
-                    <div
-                      className={`flex h-full w-full items-center justify-center rounded-xl font-bold shadow-sm transition-transform ${
-                        isSwapSelected
-                          ? "scale-105 ring-4 ring-accent shadow-lg"
-                          : isSwapping
-                          ? "hover:scale-105"
-                          : ""
+                  />
+                ))}
+              </div>
+
+              {/* Foreground Animated Tiles (exact match to 12px grid gap) */}
+              <div className="pointer-events-none absolute inset-0">
+                {state.tiles.map((tile) => {
+                  const style = getTileStyle(tile.value);
+                  const tileSize = "calc((100% - 36px) / 4)";
+                  const left = `calc(${tile.col} * ((100% - 36px) / 4 + 12px))`;
+                  const top = `calc(${tile.row} * ((100% - 36px) / 4 + 12px))`;
+                  const isSwapSelected = isSwapping && swapFirstId === tile.id;
+
+                  const fontSizeClass =
+                    tile.value >= 10000
+                      ? "text-xl sm:text-2xl"
+                      : tile.value >= 1000
+                      ? "text-2xl sm:text-3xl"
+                      : tile.value >= 100
+                      ? "text-3xl sm:text-4xl"
+                      : "text-4xl sm:text-[42px]";
+
+                  return (
+                    <motion.div
+                      key={tile.id}
+                      layout
+                      initial={tile.isMerged ? { scale: 1.16 } : { scale: 0.25, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ type: "spring", stiffness: 380, damping: 28 }}
+                      className={`absolute ${
+                        isSwapping ? "pointer-events-auto cursor-pointer z-20" : "pointer-events-none"
                       }`}
-                      style={{ backgroundColor: style.bg, color: style.text }}
+                      style={{ top, left, width: tileSize, height: tileSize }}
+                      onClick={() => onTileClick(tile.id)}
                     >
-                      <span className={`${fontSizeClass} tracking-tight leading-none`}>
-                        {tile.value}
-                      </span>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                      <div
+                        className={`flex h-full w-full items-center justify-center rounded-xl font-serif font-bold shadow-[0_3px_0_rgba(0,0,0,0.14),0_6px_14px_rgba(0,0,0,0.08)] ring-1 ring-inset ring-white/25 transition-transform ${
+                          isSwapSelected
+                            ? "scale-105 ring-4 ring-accent shadow-lg"
+                            : isSwapping
+                            ? "hover:scale-105"
+                            : ""
+                        }`}
+                        style={{ backgroundColor: style.bg, color: style.text }}
+                      >
+                        <span className={`${fontSizeClass} tracking-tight leading-none`}>
+                          {tile.value}
+                        </span>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Board Overlays */}
