@@ -331,47 +331,32 @@ function gameReducer(state: GameState, action: Action): GameState {
   }
 }
 
-// Old Money Heritage Tile Palettes
-const HERITAGE_LIGHT_TILES: Record<number, { bg: string; text: string }> = {
-  2: { bg: "#f6f1e6", text: "#3b352e" },
-  4: { bg: "#ebe1cd", text: "#3b352e" },
-  8: { bg: "#d9b97c", text: "#1b1917" },
-  16: { bg: "#c59b52", text: "#fffdf8" },
-  32: { bg: "#a46a3e", text: "#fffdf8" },
-  64: { bg: "#8b2635", text: "#fffdf8" },
-  128: { bg: "#2e5e4e", text: "#fffdf8" },
-  256: { bg: "#1b4d3e", text: "#fffdf8" },
-  512: { bg: "#23395d", text: "#fffdf8" },
-  1024: { bg: "#5b3256", text: "#fffdf8" },
-  2048: { bg: "#9a7b3e", text: "#fffdf8" },
+const TILE_COLORS: Record<number, { bg: string; text: string }> = {
+  2: { bg: "#eee4da", text: "#776e65" },
+  4: { bg: "#ede0c8", text: "#776e65" },
+  8: { bg: "#f2b179", text: "#f9f6f2" },
+  16: { bg: "#f59563", text: "#f9f6f2" },
+  32: { bg: "#f67c5f", text: "#f9f6f2" },
+  64: { bg: "#f65e3b", text: "#f9f6f2" },
+  128: { bg: "#edcf72", text: "#f9f6f2" },
+  256: { bg: "#edcc61", text: "#f9f6f2" },
+  512: { bg: "#edc850", text: "#f9f6f2" },
+  1024: { bg: "#edc53f", text: "#f9f6f2" },
+  2048: { bg: "#edc22e", text: "#f9f6f2" },
 };
 
-const HERITAGE_DARK_TILES: Record<number, { bg: string; text: string }> = {
-  2: { bg: "#262c27", text: "#ede8df" },
-  4: { bg: "#323a33", text: "#ede8df" },
-  8: { bg: "#6c5633", text: "#faf7f0" },
-  16: { bg: "#8f6f36", text: "#faf7f0" },
-  32: { bg: "#8b3a3a", text: "#faf7f0" },
-  64: { bg: "#751e2b", text: "#faf7f0" },
-  128: { bg: "#245746", text: "#faf7f0" },
-  256: { bg: "#1b4d3e", text: "#faf7f0" },
-  512: { bg: "#28446b", text: "#faf7f0" },
-  1024: { bg: "#5c335e", text: "#faf7f0" },
-  2048: { bg: "#c5a059", text: "#0f1210" },
-};
-
-const PLUS_TILES: Record<number, { bg: string; text: string }> = {
-  2: { bg: "#27302c", text: "#ede8df" },
-  4: { bg: "#1f2e29", text: "#ede8df" },
-  8: { bg: "#1b4d3e", text: "#faf7f0" },
-  16: { bg: "#2f6b56", text: "#faf7f0" },
-  32: { bg: "#8b2635", text: "#faf7f0" },
-  64: { bg: "#a43846", text: "#faf7f0" },
-  128: { bg: "#9a7b3e", text: "#faf7f0" },
-  256: { bg: "#b58e45", text: "#0f1210" },
-  512: { bg: "#2c4a6e", text: "#faf7f0" },
-  1024: { bg: "#4b3869", text: "#faf7f0" },
-  2048: { bg: "#c5a059", text: "#0f1210" },
+const PLUS_TILE_COLORS: Record<number, { bg: string; text: string }> = {
+  2: { bg: "#4a4e69", text: "#f2e9e4" },
+  4: { bg: "#22223b", text: "#f2e9e4" },
+  8: { bg: "#c9184a", text: "#fff" },
+  16: { bg: "#ff4d6d", text: "#fff" },
+  32: { bg: "#ff758f", text: "#fff" },
+  64: { bg: "#ff8fa3", text: "#fff" },
+  128: { bg: "#b5179e", text: "#fff" },
+  256: { bg: "#7209b7", text: "#fff" },
+  512: { bg: "#560bad", text: "#fff" },
+  1024: { bg: "#4361ee", text: "#fff" },
+  2048: { bg: "#4cc9f0", text: "#fff" },
 };
 
 export default function Game2048Page() {
@@ -533,12 +518,11 @@ export default function Game2048Page() {
 
   const getTileStyle = (value: number) => {
     if (state.mode === "plus") {
-      if (value > 2048) return { bg: "#c5a059", text: "#0f1210" };
-      return PLUS_TILES[value] || { bg: "#27302c", text: "#ede8df" };
+      if (value > 2048) return { bg: "#f72585", text: "#fff" };
+      return PLUS_TILE_COLORS[value] || { bg: "#4a4e69", text: "#f2e9e4" };
     }
-    const map = theme === "dark" ? HERITAGE_DARK_TILES : HERITAGE_LIGHT_TILES;
-    if (value > 2048) return { bg: "#1b1917", text: "#c5a059" };
-    return map[value] || map[2];
+    if (value > 2048) return { bg: "#3c3a32", text: "#f9f6f2" };
+    return TILE_COLORS[value] || { bg: "#eee4da", text: "#776e65" };
   };
 
   const uniqueValuesOnBoard = useMemo(
@@ -546,7 +530,7 @@ export default function Game2048Page() {
     [state.tiles]
   );
 
-  const isBoardDark = state.mode === "plus" || theme === "dark";
+  const isBoardDark = state.mode === "plus";
 
   return (
     <ToolLayout
@@ -704,33 +688,29 @@ export default function Game2048Page() {
             </div>
           )}
 
-          {/* 4x4 Game Board */}
+          {/* 4x4 Game Board (Original Box UI with 1:1 aligned tiles) */}
           <div
-            className={`relative aspect-square w-full touch-none select-none rounded-3xl border-2 p-3.5 shadow-[0_14px_38px_-12px_rgba(27,25,23,0.22)] transition-colors duration-300 sm:p-4 ${
-              isBoardDark
-                ? "border-[#363f37] bg-[#141915]"
-                : "border-[#c4b69b] bg-[#cfc3aa]"
-            } ${isSwapping ? "ring-2 ring-accent ring-offset-2 ring-offset-background" : ""}`}
+            className={`relative aspect-square w-full touch-none select-none rounded-[20px] p-3 sm:p-4 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] transition-colors duration-500 ${
+              isBoardDark ? "bg-[#2b2b2b]" : "bg-[#bbada0]"
+            } ${isSwapping ? "ring-4 ring-warning ring-offset-4 ring-offset-background" : ""}`}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            {/* Inner Coordinate Stage (shared 12px gap geometry for 100% pixel-aligned cells & tiles) */}
+            {/* Inner Coordinate Stage */}
             <div className="relative h-full w-full">
-              {/* Background Recessed Grid Cells */}
+              {/* Background Grid Cells */}
               <div className="grid h-full w-full grid-cols-4 grid-rows-4 gap-3">
                 {Array.from({ length: 16 }).map((_, i) => (
                   <div
                     key={`bg-${i}`}
-                    className={`h-full w-full rounded-xl shadow-[inset_0_2px_4px_rgba(0,0,0,0.08)] ${
-                      isBoardDark
-                        ? "bg-[#1d241e] border border-white/[0.04]"
-                        : "bg-[#dfd5c0] border border-black/[0.05]"
+                    className={`h-full w-full rounded-[14px] transition-colors duration-500 ${
+                      isBoardDark ? "bg-[#3b3b3b]" : "bg-[#cdc1b4]"
                     }`}
                   />
                 ))}
               </div>
 
-              {/* Foreground Animated Tiles (exact match to 12px grid gap) */}
+              {/* Foreground Animated Tiles */}
               <div className="pointer-events-none absolute inset-0">
                 {state.tiles.map((tile) => {
                   const style = getTileStyle(tile.value);
@@ -741,20 +721,20 @@ export default function Game2048Page() {
 
                   const fontSizeClass =
                     tile.value >= 10000
-                      ? "text-xl sm:text-2xl"
-                      : tile.value >= 1000
                       ? "text-2xl sm:text-3xl"
+                      : tile.value >= 1000
+                      ? "text-3xl sm:text-[40px]"
                       : tile.value >= 100
-                      ? "text-3xl sm:text-4xl"
-                      : "text-4xl sm:text-[42px]";
+                      ? "text-4xl sm:text-[48px]"
+                      : "text-[44px] sm:text-[54px]";
 
                   return (
                     <motion.div
                       key={tile.id}
                       layout
-                      initial={tile.isMerged ? { scale: 1.16 } : { scale: 0.25, opacity: 0 }}
+                      initial={tile.isMerged ? { scale: 1.15 } : { scale: 0.2, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      transition={{ type: "spring", stiffness: 380, damping: 28 }}
+                      transition={{ type: "spring", stiffness: 320, damping: 25 }}
                       className={`absolute ${
                         isSwapping ? "pointer-events-auto cursor-pointer z-20" : "pointer-events-none"
                       }`}
@@ -762,16 +742,16 @@ export default function Game2048Page() {
                       onClick={() => onTileClick(tile.id)}
                     >
                       <div
-                        className={`flex h-full w-full items-center justify-center rounded-xl font-serif font-bold shadow-[0_3px_0_rgba(0,0,0,0.14),0_6px_14px_rgba(0,0,0,0.08)] ring-1 ring-inset ring-white/25 transition-transform ${
+                        className={`flex h-full w-full items-center justify-center rounded-[14px] font-bold transition-all duration-200 ${
                           isSwapSelected
-                            ? "scale-105 ring-4 ring-accent shadow-lg"
+                            ? "scale-105 ring-4 ring-white shadow-xl"
                             : isSwapping
-                            ? "hover:scale-105"
+                            ? "hover:scale-105 shadow-md"
                             : ""
                         }`}
                         style={{ backgroundColor: style.bg, color: style.text }}
                       >
-                        <span className={`${fontSizeClass} tracking-tight leading-none`}>
+                        <span className={`${fontSizeClass} tracking-tighter leading-none`}>
                           {tile.value}
                         </span>
                       </div>
